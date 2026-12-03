@@ -1,0 +1,937 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#39266C"><title>FitFlow v2 — Interactive UI Demo</title><style>@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --violet:#7445d7;--deep:#5430ad;--ink:#272238;--muted:#827e91;--purple-50:#f9f7ff;
+  --lavender:#efe8ff;--lavender-2:#e2d4ff;--bg:#f8f7fc;--border:#eae6f1;
+  --green:#1b8a71;--red:#b44f62;--amber:#b57921;--shadow:0 10px 34px rgba(70,45,117,.045);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-size:14px;line-height:1.75}
+button,input,textarea,select{font:inherit}
+button,a,.button{transition:background .17s,color .17s,transform .17s,box-shadow .17s}
+button{border:0;border-radius:12px;background:var(--violet);color:white;padding:11px 18px;font-weight:700;cursor:pointer;white-space:normal}
+button:hover:not(:disabled){background:#6337c4;transform:translateY(-1px)}
+button:disabled{opacity:.56;cursor:wait}
+button.secondary,.button.secondary{background:#f0e9ff;color:#5a31b2}
+button.secondary:hover,.button.secondary:hover{background:#e3d7ff}
+button.danger{background:#fff0f2;color:#ba485c}
+button.danger:hover{background:#ffe6ea}
+button.quiet{background:transparent;color:var(--muted)}
+button.quiet:hover{background:#f3edff;color:var(--violet)}
+button.small,.button.small{padding:7px 13px;font-size:12px;border-radius:10px}
+a{color:var(--violet);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:var(--violet);padding:11px 18px;color:#fff;font-weight:700;text-decoration:none}
+.button:hover{text-decoration:none;background:#6337c4;transform:translateY(-1px)}
+.button.light{background:white;color:#6233bd}
+.button.outline-white{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.5)}
+.button.block{width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ad94f9;outline-offset:3px}
+label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:700}
+input:not([type=checkbox]):not([type=radio]),textarea,select{width:100%;min-height:45px;border:1px solid #dfdbe9;border-radius:12px;background:#fff;padding:10px 12px;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(119,70,215,.13);border-color:#9b7bea}
+textarea{resize:vertical;min-height:90px;line-height:1.85}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--violet);flex:0 0 auto}
+.check-row{display:flex;flex-direction:row;align-items:center;gap:10px;cursor:pointer}
+h1,h2,h3,h4{line-height:1.5;letter-spacing:-.3px}
+h1{font-size:clamp(24px,3vw,33px);margin:0;font-weight:900}
+h2{font-size:20px;margin:0 0 12px;font-weight:800}
+h3{font-size:16px;margin:0 0 9px;font-weight:800}
+p{margin:7px 0 0;line-height:1.9}
+.muted{color:var(--muted)}
+.tiny{font-size:11px}.small-text{font-size:12px}.center{text-align:center}
+.stack{display:flex;flex-direction:column;gap:17px}.stack.tight,.list.tight{gap:10px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row.between{justify-content:space-between}.row.top{align-items:flex-start}.row.end{justify-content:flex-end}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--border);border-radius:22px;padding:23px;box-shadow:var(--shadow);min-width:0}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+.card.action{display:block;transition:transform .18s,box-shadow .18s}.card.action:hover{transform:translateY(-3px);box-shadow:0 16px 45px rgba(84,48,173,.11);text-decoration:none}
+.card p{line-height:1.86}
+.section{margin-top:24px}.section-sm{margin-top:15px}
+.section-title{font-size:19px;margin:0 0 14px}
+.divider{height:1px;background:var(--border);margin:12px 0}
+.list{display:flex;flex-direction:column;gap:11px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border:1px solid #efeaf5;border-radius:15px;padding:13px 16px;background:white}
+.item:hover:is(a){border-color:#d6c7f7;background:#fcfaff;text-decoration:none}
+.item b{font-size:13px}.item small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:100px;background:#f1ebff;color:#673bb4;font-size:11px;font-weight:700;line-height:1.7}
+.pill.green{background:#e4f7f0;color:#148063}.pill.orange{background:#fff3e1;color:#aa7222}
+.error,.success,.info,.note{padding:13px 16px;border-radius:13px;line-height:1.85;margin:0}
+.error{color:#a4334e;background:#fff1f3}.success{color:#13765e;background:#e3f8ee}
+.info{background:#f0e9ff;color:#5b32aa}.note{background:#faf7ff;color:#5b5071;border-right:3px solid #9d7ae7}
+.empty{padding:27px 18px;text-align:center;color:var(--muted);background:#fbfaff;border:1px dashed #d7cbed;border-radius:14px}
+.eyebrow{color:#8563c6;letter-spacing:1.1px;font-size:11px;font-weight:900;text-transform:uppercase;display:block;margin-bottom:7px}
+.headline{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+.headline p{margin:5px 0 0;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.form-grid .wide{grid-column:1/-1}
+.inline-form{display:flex;align-items:end;flex-wrap:wrap;gap:14px}.inline-form label{flex:1;min-width:180px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#f6f2ff;border:1px solid transparent;color:#786891;padding:8px 13px;border-radius:100px;font-size:12px;font-weight:700}
+.chip:hover{background:#eee4ff}.chip.active{color:white;background:var(--violet);box-shadow:0 5px 15px rgba(111,62,201,.18)}
+.segmented{display:flex;align-items:center;gap:8px;background:#efebf7;border-radius:15px;padding:6px;flex-wrap:wrap}
+.segmented button{flex:1;background:transparent;color:#77688c;border-radius:11px}
+.segmented button.active{background:white;color:var(--deep);box-shadow:0 2px 8px #432b7615}
+.profile-row{border-bottom:1px solid var(--border);padding:8px 0}.profile-row b{max-width:70%;text-align:left;overflow-wrap:anywhere}
+.stat-card{background:white;min-height:128px;display:flex;flex-direction:column;gap:8px}
+.stat-card>span{font-size:12px;color:var(--muted);font-weight:700}
+.stat-card strong{font-size:34px;color:#3d2e6b;line-height:1.3;font-weight:900}
+.stat-card strong small{font-size:12px;color:var(--muted)}
+.stat-card small,.stat-card a{font-size:12px;color:var(--muted)}
+.stat{font-size:32px;font-weight:900;color:var(--violet)}
+.table-wrap{width:100%;overflow:auto}.table{width:100%;border-collapse:collapse;text-align:right;min-width:650px}
+.table th,.table td{padding:15px 12px;border-bottom:1px solid #f0edf5;text-align:right}
+.table th{font-size:12px;color:#918b9d;font-weight:700;background:#faf8ff}
+.table tr:last-child td{border-bottom:none}
+.search-input{min-width:240px;flex:1;position:relative}.search-input input{padding-right:40px!important;background:#fbfaff!important}.search-input span{position:absolute;right:13px;top:8px;font-size:24px;color:#8a75ad;font-weight:400}
+.avatar{background:#e8d9ff;color:#6b3dc6;display:inline-flex;justify-content:center;align-items:center;border-radius:15px;width:39px;height:39px;font-size:19px;font-weight:900;flex-shrink:0}.avatar.mini{width:35px;height:35px;border-radius:11px;font-size:14px}
+.shell{min-height:100vh}.coach-layout{display:flex}.shell-content{flex:1;min-width:0;display:flex;flex-direction:column}
+.sidebar{width:244px;background:white;border-left:1px solid var(--border);padding:26px 17px;display:flex;flex-direction:column;gap:32px;position:sticky;top:0;height:100vh;flex:0 0 244px}
+.brand{display:inline-flex;align-items:center;gap:6px;font-family:Arial,Tahoma,sans-serif;color:#5330ad;direction:ltr;font-size:24px;font-weight:900;line-height:1;letter-spacing:-1.3px;text-decoration:none}
+.brand:hover{text-decoration:none}.brand-mark{background:linear-gradient(135deg,#ae8cff,#6d37c4);border-radius:11px;color:white;display:inline-flex;justify-content:center;align-items:center;font-size:19px;width:35px;height:35px;box-shadow:0 7px 17px #8257d547}
+.sidebar-brand{display:flex;flex-direction:column;gap:15px}.sidebar-brand>span{font-weight:600;color:#9b96a7;font-size:12px;padding-right:7px}
+.nav-links{display:flex;align-items:center;gap:5px}.nav-links.vertical{flex-direction:column;align-items:stretch;gap:8px}
+.nav-links a{display:flex;align-items:center;gap:9px;border-radius:12px;color:#777386;padding:10px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.nav-links a:hover{background:#f6f1ff;color:#6333bd;text-decoration:none}.nav-links a.active{background:#ede5ff;color:#673bb4}
+.nav-links.vertical a{font-size:13px;padding:13px 12px}
+.nav-icon{font-size:20px;line-height:1.2;color:#9d8abc;font-weight:400}.nav-links a.active .nav-icon{color:#673bb4}
+.sidebar-foot{margin-top:auto}.sidebar-foot>p{font-size:11px;color:#b4aebf;padding-right:7px}
+.sidebar-tip{padding:16px;border-radius:17px;background:linear-gradient(135deg,#f1eaff,#faf7ff);color:#633e9d}.sidebar-tip span{font-size:24px}.sidebar-tip b{font-size:12px;display:block}.sidebar-tip p{font-size:11px;margin-top:3px}
+.topbar{height:80px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 28px}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:11px}.topbar-center{flex:1;display:flex;justify-content:center;min-width:0}
+.breadcrumbs{display:flex;flex-direction:column;gap:0}.breadcrumbs span{font-size:11px;color:var(--muted)}.breadcrumbs b{font-size:15px;color:#554080}
+.user-info{display:flex;flex-direction:column;line-height:1.3}.user-info b{font-size:12px}.user-info small{font-size:11px;color:var(--muted)}
+.page{width:100%;max-width:1250px;margin:0 auto;padding:31px 31px 65px;flex:1}.page.narrow{max-width:920px}
+.footer{font-size:11px;text-align:center;color:#aba5b5;padding:20px 15px}.mobile-nav{display:none}
+.coach-hero,.student-hero{border-radius:24px;padding:31px 35px;color:white;background:linear-gradient(115deg,#5632ae 0%,#8e5fde 75%,#ac8af0 100%);position:relative;overflow:hidden;min-height:215px;display:flex;align-items:center;justify-content:space-between}
+.coach-hero h2,.student-hero h2{font-size:25px;line-height:1.6;margin:10px 0 7px;color:white}
+.coach-hero p,.student-hero p{color:#eee4ff;max-width:560px;font-size:13px;margin-bottom:19px}
+.hero-chip{display:inline-flex;font-size:11px;color:#fff;background:#ffffff24;border:1px solid #ffffff40;border-radius:100px;padding:4px 12px;letter-spacing:.4px}
+.hero-orbit{position:absolute;left:42px;top:8px;width:290px;height:210px;opacity:.85;pointer-events:none}
+.hero-orbit span{position:absolute;width:100px;height:100px;display:grid;place-items:center;background:#ffffff2b;border:1px solid #ffffff55;border-radius:28px;font-size:44px;transform:rotate(-12deg)}
+.hero-orbit span:nth-child(1){left:70px;top:21px}.hero-orbit span:nth-child(2){left:3px;top:94px;width:80px;height:80px;font-size:34px;transform:rotate(12deg)}.hero-orbit span:nth-child(3){left:177px;top:109px;width:70px;height:70px;font-size:31px}
+.student-hero{background:linear-gradient(112deg,#4d2b9d,#7e4bd3 75%,#ac83ec)}
+.hero-circles{position:relative;min-width:250px;height:160px}.hero-circles span{position:absolute;border-radius:50%;background:#ffffff28;border:1px solid #ffffff50;font-size:68px;width:140px;height:140px;display:grid;place-items:center}.hero-circles span:first-child{top:-12px;right:10px}.hero-circles span:nth-child(2){left:10px;bottom:-15px;font-size:55px;width:108px;height:108px}
+.alert-card{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fffdf8}
+.editor-progress{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(115deg,#fff,#fbf8ff)}
+.editor-progress h2{font-size:20px;margin:0}.editor-progress p{max-width:630px;margin:5px 0}
+.editor-columns{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(310px,.84fr);align-items:start;gap:18px}
+.food-option{background:white;border:1px solid #eae5f1;border-radius:16px;padding:15px 17px;min-width:0}
+.food-option p{font-size:12px;margin-top:6px;white-space:pre-wrap}
+.food-option h3{font-size:14px;margin:0}.food-option .actions{margin-top:11px}
+.preview-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+.preview-line span{color:var(--muted)}
+.publish-bar{position:sticky;bottom:15px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 12px 50px #43258b20}
+.publish-bar p{font-size:12px}
+.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.comparison-grid>div{border-radius:15px;background:#f6f1ff;padding:15px}.comparison-grid strong{display:block;font-size:23px;color:var(--deep);margin-top:8px}.comparison-grid strong small{font-size:12px}
+.meal-planner-day{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.meal-choice{border:1px solid #eae6f1;border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:12px}.meal-choice select{font-size:12px}
+.meal-emoji{width:34px;height:34px;background:#f2ebff;border-radius:11px;display:grid;place-items:center;font-size:20px}
+.meal-detail{background:#faf7ff;padding:12px;border-radius:11px}.meal-detail p{font-size:12px;margin:0 0 6px}.meal-detail a{font-size:12px}
+.meal-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin-top:20px}
+.meal-group{min-width:0}.meal-group .food-option{margin-top:8px}.meal-group h3{margin:0}
+.toggle-wrapper{flex-direction:row;align-items:center;gap:7px;background:#f0eaff;padding:10px 14px;border-radius:12px;color:#5f39b0}
+.week-header{margin-top:15px;padding:12px;background:#faf8ff;border-radius:13px}
+.workout-card{display:flex;flex-direction:column;gap:10px}.workout-card h3{font-size:18px;margin:0}.workout-card.workout-done{border-color:#b3e4d0}
+.weight-bars{display:flex;align-items:end;height:240px;gap:10px;padding-top:20px;justify-content:center;border-bottom:1px solid #e6dff2}
+.weight-bar{flex:1;max-width:46px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:end}
+.weight-bar strong{font-size:11px}.weight-bar small{color:var(--muted)}.weight-bar-track{height:175px;width:24px;display:flex;align-items:end;border-radius:8px;background:#f2edfa;overflow:hidden}
+.weight-bar-track>div{background:linear-gradient(0deg,#7042d2,#ad87ec);width:100%;border-radius:8px}
+.auth-wrap{min-height:100vh;background:radial-gradient(circle at 10% 10%,#e2d2ff 0,transparent 34%),radial-gradient(circle at 80% 90%,#f0e5ff 0,transparent 42%),#f9f8fc;display:flex;align-items:center;justify-content:center;padding:30px 15px}
+.auth-card{width:min(100%,455px);background:white;border:1px solid #e8e1f2;border-radius:26px;padding:36px;box-shadow:0 25px 90px rgba(64,37,112,.12)}
+.auth-card .logo{margin-bottom:28px}.auth-card h1{font-size:27px;margin-bottom:8px}.auth-card p{font-size:13px;margin-bottom:20px}
+.tabs{display:flex;gap:7px;padding:6px;background:#f3edff;border-radius:13px;margin:16px 0}.tabs button{flex:1;background:transparent;color:var(--deep)}.tabs button.selected{background:white;box-shadow:0 3px 10px #452a7418}
+.auth-card form{margin-top:18px}.auth-card button[type=submit],.auth-card form button{width:100%}
+@media(max-width:1150px){.topbar-center .nav-links a{padding:9px}.topbar-center .nav-links a span:last-child{font-size:11px}.sidebar{width:214px;flex-basis:214px}.page{padding:27px 21px 56px}.hero-orbit{opacity:.4}}
+@media(max-width:970px){.topbar-center{display:none}.editor-columns{grid-template-columns:1fr}.grid.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.two{grid-template-columns:1fr}.hero-orbit{display:none}}
+@media(max-width:720px){body{font-size:13px}.sidebar{display:none}.coach-layout{display:block}.topbar{height:67px;padding:0 15px}.topbar .brand{font-size:20px}.user-info{display:none}.topbar-right .avatar{width:33px;height:33px;font-size:16px}.page{padding:23px 13px 95px}.grid.two{grid-template-columns:1fr}.card{padding:18px;border-radius:18px}.grid.stats-grid{gap:10px}.stat-card{min-height:105px;padding:15px}.stat-card strong{font-size:27px}.headline{margin-bottom:17px}.headline h1{font-size:25px}.section{margin-top:19px}.student-hero,.coach-hero{min-height:0;padding:24px 21px}.student-hero h2,.coach-hero h2{font-size:21px}.hero-circles{display:none}.grid{gap:13px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.meal-planner-day,.meal-options-grid{grid-template-columns:1fr}.editor-progress{align-items:start}.segmented button{font-size:12px;padding:10px 9px}.publish-bar{bottom:73px;flex-direction:column;align-items:stretch;padding:15px}.mobile-nav{display:block;position:fixed;bottom:0;right:0;left:0;z-index:20;background:rgba(255,255,255,.97);border-top:1px solid var(--border);padding:6px 5px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #47317410;backdrop-filter:blur(10px)}.mobile-nav .nav-links{justify-content:space-around}.mobile-nav .nav-links a{flex-direction:column;font-size:10px;padding:5px 6px;gap:1px;border-radius:11px}.mobile-nav .nav-icon{font-size:23px}.footer{display:none}.coach-layout .page{padding-bottom:55px}.alert-card{flex-direction:column;align-items:stretch}.auth-card{padding:25px}}
+@media(max-width:400px){.grid.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:7px 10px}.table{min-width:540px}.auth-card{padding:21px}.student-hero .row .button{flex:1;font-size:12px;padding:10px}.section-title{font-size:17px}}
+/* FitFlow v1.1 — fast curated catalog and independent weekly planner */
+.catalog-picker{background:#f9f6ff;border:1px solid #e4d8fb;border-radius:19px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.catalog-picker h3{margin:0;font-size:16px}.catalog-picker p{margin:4px 0 0}
+.catalog-filters{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.catalog-filters label{min-width:120px;flex:1}.catalog-filters label.grow{flex:2}
+.catalog-results{max-height:350px;overflow:auto;display:grid;gap:7px;padding-inline-end:4px}
+.catalog-item{background:white;border:1px solid #efe7f8;border-radius:13px;padding:10px;display:flex;align-items:center;gap:10px}
+.catalog-icon{background:#f0e8ff;padding:10px;border-radius:12px;font-size:20px}.grow{flex:1;min-width:0}
+.catalog-item b{font-size:13px;display:block}.catalog-item small{font-size:11px;color:#746888;display:block;margin-top:2px}
+.catalog-item .pill{font-size:10px;padding:2px 6px}
+.student-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hub-link{display:block;text-decoration:none;border:1px solid #e9e0f6;background:#fff;border-radius:18px;padding:22px;transition:transform .15s,box-shadow .15s}
+.hub-link:hover{transform:translateY(-2px);box-shadow:0 11px 25px #50339914}.hub-link h3{font-size:18px;margin:8px 0}.hub-link p{font-size:13px;color:#796a91}
+.hub-number{display:inline-block;background:#eee5ff;border-radius:100px;padding:6px 12px;color:#6741b3;font-size:12px}
+.weekly-workout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.inline-video-form{padding:15px;background:#f8f3ff;border:1px solid #e9dffc;border-radius:14px;margin-top:12px}
+.inline-video-form input[type=file]{width:100%}
+@media(max-width:690px){.catalog-filters{flex-direction:column;align-items:stretch}.student-hub-grid,.weekly-workout-grid{grid-template-columns:1fr}.catalog-results{max-height:300px}}
+.exercise-tutorial{padding:12px 0;margin:12px 0;border-top:1px solid #e9e1f8;border-bottom:1px solid #e9e1f8}
+.exercise-tutorial .note{margin-top:6px}.tutorial-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#120c24}
+.tutorial-video iframe{border:0;width:100%;height:100%;display:block}
+
+/* v1.2 — day-by-day workout creation */
+.workout-day-overview h2,.workout-day-header h2{margin:0 0 4px}
+.workout-day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:18px}
+.workout-day-tile{display:flex;align-items:center;text-align:right;gap:12px;width:100%;background:#f9f7ff;color:#332449;border:1px solid #e5dcf4;border-radius:15px;padding:15px}
+.workout-day-tile:hover{background:#f2ecff}.workout-day-tile.selected{background:#eee6ff;border-color:#9061dd;box-shadow:0 0 0 1px #9061dd44}
+.workout-day-number{display:grid;place-items:center;width:37px;height:37px;flex-shrink:0;background:#e6d9ff;color:#6b3ac0;border-radius:12px;font-weight:800}
+.workout-day-description{display:flex;flex-direction:column;gap:2px;min-width:0}.workout-day-description small{font-size:11px;font-weight:400;color:#7e7294}
+.workout-day-chevron{margin-right:auto;color:#754eb8;font-size:11px;white-space:nowrap}
+.workout-day-header,.workout-day-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.workout-day-empty{text-align:center;padding:35px 20px}.workout-day-context{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:#f6f0ff;padding:11px 14px;border-radius:12px}
+@media(max-width:680px){.workout-day-header,.workout-day-footer{align-items:stretch;flex-direction:column}.workout-day-header .row,.workout-day-footer .row{width:100%}.workout-day-header .row button,.workout-day-footer .row button{flex:1}.workout-day-grid{grid-template-columns:1fr}}
+/* v1.3: optional weekly planner empty, edit and saved states */
+.weekly-empty{text-align:center;padding:44px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.weekly-empty h2{margin:0}.weekly-empty p{max-width:450px;margin:0}.weekly-empty-icon{font-size:40px;background:#f0e7ff;border-radius:21px;padding:12px}
+.weekly-actions{margin-top:16px;flex-wrap:wrap}
+.weekly-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.weekly-summary-day{border:1px solid #e7ddf5;background:#fcfaff;border-radius:16px;padding:16px;min-width:0}
+.weekly-summary-day h3{font-size:14px;margin:0 0 12px;color:#6235b1}
+.weekly-summary-day p{font-size:12px;margin:3px 0}
+.weekly-summary-meal{display:flex;flex-direction:column;align-items:start;gap:3px;background:white;border-radius:11px;padding:11px 12px;border:1px solid #eee7f8;margin-top:8px;font-size:12px}
+.weekly-summary-meal>span,.weekly-summary-meal small{color:#796c8d}.weekly-summary-meal>b{font-size:13px}.weekly-summary-meal>a{font-size:12px;margin-top:4px}
+@media(max-width:720px){.weekly-summary-grid{grid-template-columns:1fr}.weekly-actions>*{flex:1}}
+
+/* FitFlow v1.4 — phone-first interaction and safe-area support */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+button,select,input,textarea{touch-action:manipulation}
+.pwa-install-banner{display:none}
+@media(max-width:720px){
+ html,body{max-width:100%;overflow-x:clip}
+ .shell-content{min-width:0}
+ .topbar{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);height:60px}
+ .topbar-right form button{min-height:40px}
+ .mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -10px 35px rgba(79,49,125,.10)}
+ .mobile-nav .nav-links{justify-content:space-between;gap:1px}
+ .mobile-nav .nav-links a{min-width:0;flex:1;padding:7px 3px 6px;gap:2px;min-height:54px;line-height:1.35;text-align:center;white-space:normal}
+ .mobile-nav .nav-links a.active{background:#eee6ff;color:#5729aa}
+ .mobile-nav .nav-links a .nav-icon{font-size:21px}
+ .page{padding:18px 13px calc(125px + env(safe-area-inset-bottom))}
+ .coach-layout .page{padding-bottom:calc(125px + env(safe-area-inset-bottom))}
+ .headline{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+ .headline .button,.headline button{max-width:100%}
+ .row{flex-wrap:wrap}
+ .card{min-width:0}
+ .card,.meal-choice,.food-option,.workout-card,.catalog-picker{overflow-wrap:anywhere}
+ .table-wrap,.table-container{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table{width:100%}
+ button,.button{min-height:44px}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+ .editor-columns,.meal-options-grid,.meal-planner-day,.student-hub-grid,.weekly-workout-grid{grid-template-columns:1fr}
+ .catalog-item{align-items:flex-start;flex-wrap:wrap}
+ .catalog-item .button,.catalog-item button{flex-shrink:0}
+ .publish-bar{position:sticky;bottom:calc(77px + env(safe-area-inset-bottom));margin-bottom:10px;box-shadow:0 10px 35px rgba(79,49,125,.13)}
+ .pwa-install-banner{display:flex;align-items:center;gap:9px;position:fixed;z-index:16;bottom:calc(80px + env(safe-area-inset-bottom));left:10px;right:10px;padding:11px 12px;background:#fff;border:1px solid #e7def6;border-radius:17px;box-shadow:0 12px 45px #37206022}
+ .pwa-install-symbol{flex-shrink:0;display:grid;place-items:center;width:35px;height:35px;background:#efe8ff;color:#6939c1;border-radius:10px;font-size:21px}
+ .pwa-install-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+ .pwa-install-content b{font-size:12px}.pwa-install-content span,.pwa-install-content p{font-size:11px;line-height:1.7;color:#776988;margin:0}
+ .pwa-install-banner .button{font-size:11px;padding:8px 10px;min-height:39px}
+ .pwa-install-dismiss{background:transparent;color:#887b99;padding:4px;min-height:30px;font-size:19px}
+}
+@media(max-width:380px){.mobile-nav .nav-links a{font-size:9px}.page{padding-inline:10px}.pwa-install-banner{left:5px;right:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* FitFlow Visual System 02 — approved art direction, layered over v1.4 for backwards-compatible behavior. */
+:root{
+ --violet:#694AD6;--deep:#39266C;--ink:#23212B;--muted:#716B77;
+ --purple-50:#f5f1ff;--lavender:#EAE3FF;--lavender-2:#DDD1FA;
+ --bg:#F7F5F1;--border:#E8E4E6;--green:#2F7957;--red:#B04359;--amber:#995A32;
+ --shadow:0 10px 35px rgba(50,36,62,.035);
+ --peach:#FFC6A8;--peach-light:#FFF0E7;--mint:#B8DCC7;--lime:#E3EC9C;
+ --radius-control:14px;--radius-card:20px;--radius-feature:26px;
+}
+html{background:var(--bg)}
+body{font-size:14px;background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
+::selection{background:#ded1ff;color:var(--deep)}
+h1,h2,h3,h4{color:inherit;letter-spacing:-.55px;line-height:1.5}
+h1{font-size:clamp(27px,3.25vw,38px)}h2{font-size:21px}h3{font-size:16px}
+p{line-height:1.9}
+button,.button{min-height:44px;border-radius:var(--radius-control);background:var(--violet);box-shadow:none;letter-spacing:-.05px;transition:transform .18s,background .18s,box-shadow .18s}
+button:hover:not(:disabled),.button:hover{background:#5035B3;transform:translateY(-1px);box-shadow:0 8px 22px #5035b326}
+button.secondary,.button.secondary{background:#EEE8FA;color:var(--deep)}button.secondary:hover,.button.secondary:hover{background:#e2d8fa}
+button.quiet{background:transparent;color:#62566a}button.quiet:hover{background:#EEE9F4}
+button.small,.button.small{min-height:36px;padding:7px 12px}
+.button.light{background:#fff;color:var(--deep)}.button.outline-white{border:1px solid #ffffff65;color:white;background:#ffffff1a}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #BBA9F4;outline-offset:3px}
+input:not([type=checkbox]):not([type=radio]),textarea,select{border-color:#DFDADF;border-radius:13px;background:#fff;min-height:46px;color:var(--ink)}
+input:focus,textarea:focus,select:focus{border-color:#997FE6;outline:3px solid #694AD625}
+.card,.preview-card{border:1px solid var(--border);box-shadow:var(--shadow);border-radius:var(--radius-card);padding:23px;background:var(--surface,#fff)}
+.card.action:hover,.hub-link:hover{border-color:#D8CBE9;box-shadow:0 16px 35px rgba(50,36,62,.08)}
+.item,.food-option,.meal-choice,.catalog-item,.demo-meal,.weekly-summary-day,.weekly-summary-meal{border-color:#E8E4E6;border-radius:16px}
+.item:hover:is(a){background:#faf8ff;border-color:#cbbaf8}
+.muted{color:var(--muted)}.eyebrow{color:#7152c5;letter-spacing:1.25px;font-size:10px;font-weight:900}
+.headline{margin-bottom:25px;align-items:end}.headline h1{font-size:clamp(27px,3vw,36px);line-height:1.48}.headline p{font-size:13px;max-width:640px;margin-top:5px}
+.section-title{font-size:22px;margin-bottom:15px}
+.note{background:#f7f2ff;color:#594e68;border-right:3px solid #9679db}
+.info{background:#F0EBFC;color:#49366d}.success{background:#eaf6ed;color:#235e45}.error{background:#fff0f2;color:#9e3550}
+.pill{background:#EEE8FA;color:#5F43A2;border:1px solid transparent;border-radius:100px;font-weight:800;padding:5px 12px}
+.pill.green{background:#E4F4E9;color:#237151}.pill.orange{background:#fff1e5;color:#93562f}
+.chip{background:#F5F0FC;color:#695482;border:1px solid #EDE5F5;min-height:40px}
+.chip.active,.preview-days button.active{background:var(--deep);color:white}
+.segmented{background:#F1EBF7}.segmented button.active{color:var(--deep)}
+.stat-card strong{color:var(--deep)}.stat-card{min-height:125px;position:relative;overflow:hidden}
+.stat-card:after{content:"";position:absolute;left:-22px;bottom:-43px;width:102px;height:102px;border-radius:50%;background:#f4f0fb;pointer-events:none}
+.stat-card>*{position:relative;z-index:1}
+.stat-card:nth-child(2):after{background:#fff0e8}.stat-card:nth-child(3):after{background:#eaf1e7}
+.avatar,.preview-avatar{background:#E8E0FA;color:#51329f;border-radius:14px;font-weight:900}
+.brand{font-size:25px;gap:11px;letter-spacing:-1.25px;color:var(--deep)}
+.brand-mark{position:relative;background:var(--deep);border-radius:13px;width:38px;height:38px;box-shadow:none;transform:rotate(-5deg);font-size:0!important;overflow:hidden}
+.brand-mark:before,.brand-mark:after{content:"";position:absolute;height:9px;border-radius:8px;transform:rotate(-23deg)}
+.brand-mark:before{width:34px;background:var(--peach);left:9px;top:10px}
+.brand-mark:after{width:32px;background:#D4C5FA;left:-4px;top:23px}
+.sidebar{background:#FFFEFC;border-left:1px solid var(--border);width:252px;flex:0 0 252px;padding:29px 18px}
+.sidebar-brand>span{color:#8D8295}.nav-links a{border-radius:13px;color:#6E6872;gap:12px}
+.nav-links a.active{background:var(--lavender);color:var(--deep)}.nav-links a:hover{background:#F3EDFC;color:var(--deep)}
+.nav-icon{display:inline-flex;align-items:center;justify-content:center;width:23px;color:#8C8199}.nav-links a.active .nav-icon{color:#6243b5}
+.nav-links a span:last-child{line-height:1.2}
+.sidebar-tip{background:#EDE6FA;color:var(--deep);border-radius:21px}.sidebar-tip p{color:#77638d}
+.topbar{height:78px;background:#fffefa;border-bottom:1px solid var(--border);padding-inline:36px}
+.page{max-width:1300px;padding:38px 40px 75px}
+.breadcrumbs b{color:var(--deep)}.footer{color:#aaa0ad}
+.coach-hero,.student-hero{min-height:240px;border-radius:28px;padding:35px 38px;background:#39266C;isolation:isolate;position:relative;overflow:hidden}
+.coach-hero:before,.student-hero:before{content:"";position:absolute;left:-95px;top:-170px;width:500px;height:500px;border:70px solid #ffffff0b;border-radius:50%;z-index:-1}
+.coach-hero:after,.student-hero:after{content:"";position:absolute;left:140px;bottom:-170px;width:310px;height:310px;border:1px solid #ffffff39;border-radius:50%;z-index:-1}
+.student-hero{background:linear-gradient(130deg,#35236c,#4A2B86)}
+.coach-hero h2,.student-hero h2{font-size:clamp(23px,2.6vw,35px);font-weight:900;line-height:1.55;margin:9px 0}
+.coach-hero p,.student-hero p{color:#DED3F4;font-size:13px}.hero-chip{background:#ffffff17;color:#F7EFFF;border-color:#ffffff3f;padding:6px 14px;font-weight:800}
+.hero-orbit span,.hero-circles span{background:#ffffff13;border-color:#ffffff38;backdrop-filter:blur(6px)}
+.auth-wrap{background:radial-gradient(circle at 12% 10%,#E9DFF7,transparent 36%),radial-gradient(circle at 83% 80%,#FBE7DD,transparent 36%),var(--bg)}
+.auth-card{box-shadow:0 27px 80px #34274a13;border-color:var(--border)}
+.catalog-picker{background:#FAF7FF;border-color:#E6DDF4}.catalog-icon{background:#EFE9FA}.catalog-results{scrollbar-color:#D5C9EB transparent}
+.catalog-item:hover{background:#FFFEFF;border-color:#CEBEEB}
+.workout-day-tile,.demo-day-card{background:#FBF9FF!important;border-color:#E4DCF1}
+.workout-day-tile.selected,.demo-day-card.selected{background:#EDE6FA!important;border-color:#9A81D9}
+.student-hub-grid,.weekly-workout-grid{gap:16px}.hub-link{border-color:#E9E2E8;border-radius:22px;padding:25px}.hub-link:hover{background:#fff;border-color:#C9B9F4}
+.hub-number{background:#EEE8FA;color:var(--deep)}
+.meal-emoji{background:var(--peach-light)}.meal-detail{background:#FFF6F1}
+.weekly-summary-day{background:#FBFAF8}.weekly-summary-meal{background:#FFF}.weekly-summary-day h3{color:var(--deep)}
+.weekly-empty{border:1px dashed #D3C5E8;background:#FFFEFC;border-radius:26px;padding:46px 20px}
+.weekly-empty-icon{background:#EEE8FA;color:var(--deep)}
+.weight-bar-track{background:#F1ECF4}.weight-bar-track>div{background:linear-gradient(0deg,#6041BB,#B6A1EF)}
+/* New reusable product surfaces */
+.fit-icon{vertical-align:middle;flex-shrink:0}.v2-student-page,.v2-coach-page{display:flex;flex-direction:column;gap:20px}
+.v2-student-page>.section,.v2-coach-page>.section{margin-top:0}
+.v2-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.v2-page-head .eyebrow{margin:0 0 7px}.v2-page-head h1{font-size:clamp(28px,3vw,37px);margin:0}
+.v2-page-head p{font-size:13px;color:var(--muted);margin-top:2px}
+.v2-head-tag{display:flex;align-items:center;gap:8px;color:#6a5581;background:#EDE7F8;border:1px solid #e0d6ef;border-radius:90px;padding:8px 13px;font-size:11px;font-weight:800}
+.v2-hero{color:#fff;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:265px;position:relative;isolation:isolate;overflow:hidden;border-radius:29px;padding:36px 40px;background:#39266C}
+.v2-hero:before{content:"";position:absolute;left:-100px;top:-180px;border:58px solid #ffffff0b;border-radius:50%;height:500px;width:500px;z-index:-1}
+.v2-hero:after{content:"";position:absolute;left:90px;bottom:-130px;height:280px;width:280px;border:1px solid #ffffff3a;border-radius:50%;z-index:-1}
+.v2-hero-content{max-width:620px;z-index:2}.v2-hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#DCCFF1;text-transform:uppercase;letter-spacing:1.1px;font-weight:800;font-size:10px}
+.v2-hero h2{color:#fff;font-size:clamp(26px,3vw,36px);margin:12px 0 8px;line-height:1.5;font-weight:900}
+.v2-hero p{font-size:13px;color:#E3D7F4;max-width:500px;margin:0 0 23px}
+.v2-hero-actions{display:flex;flex-wrap:wrap;gap:10px}.v2-hero-actions .button{display:inline-flex;gap:8px;min-height:44px}
+.v2-hero-art{width:255px;height:192px;position:relative;flex-shrink:0}
+.v2-hero-art::before,.v2-hero-art::after{content:"";position:absolute;border:1px solid #ffffff47;background:#ffffff16;border-radius:28px;transform:rotate(-13deg);backdrop-filter:blur(8px)}
+.v2-hero-art::before{width:160px;height:148px;top:3px;right:6px}.v2-hero-art::after{width:125px;height:110px;bottom:-15px;left:16px;transform:rotate(14deg)}
+.v2-orbit-food{position:absolute;right:21px;top:8px;z-index:1}.v2-orbit-weight{position:absolute;left:24px;bottom:16px;z-index:2;color:#fff;background:#ffffff24;padding:22px;border-radius:20px;transform:rotate(11deg)}
+.v2-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v2-stat{padding:19px 22px;background:#fff;border-radius:20px;border:1px solid var(--border);position:relative;overflow:hidden;display:flex;gap:12px;align-items:center}
+.v2-stat-symbol{border-radius:15px;background:#F0EBFC;color:var(--deep);width:48px;height:48px;display:grid;place-items:center;flex-shrink:0}
+.v2-stat:nth-child(2) .v2-stat-symbol{background:#FFF0E5;color:#AE6745}.v2-stat:nth-child(3) .v2-stat-symbol{background:#E8F3EB;color:#31714F}
+.v2-stat-caption{font-size:11px;color:#837984;display:block;font-weight:750}.v2-stat-value{display:block;color:var(--deep);font:900 clamp(24px,2.5vw,34px)/1.5 Vazirmatn,Tahoma,sans-serif}
+.v2-stat-value small{font-size:12px;color:var(--muted)}
+.v2-section-label{display:flex;justify-content:space-between;align-items:center;gap:10px}.v2-section-label h2{font-size:22px;margin:0}.v2-section-label a{font-size:12px}
+.v2-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.v2-feature-card{position:relative;display:flex;min-height:237px;padding:27px 25px;overflow:hidden;border-radius:25px;border:1px solid transparent;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.v2-feature-card:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 15px 30px #39266c12}
+.v2-feature-food{background:#FCE6D7;color:#54322F}.v2-feature-workout{background:#E9E3F9;color:#39266C}
+.v2-feature-copy{position:relative;z-index:2;max-width:67%}.v2-feature-index{font:800 10px/1.5 Arial,sans-serif;letter-spacing:1.3px;color:#8D6D78}
+.v2-feature-card h2{font-size:23px;margin:10px 0 5px}.v2-feature-card p{font-size:12px;color:#75616c;line-height:1.8;margin:0 0 20px}
+.v2-feature-cta{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;color:#3e2b69}
+.v2-feature-illustration{position:absolute;left:-8px;bottom:10px;transform:rotate(-7deg);pointer-events:none}
+.v2-feature-workout .v2-feature-illustration{left:14px;bottom:30px;transform:rotate(15deg)}
+.v2-weight-art{height:113px;width:125px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 12px 13px #39266c15)}
+.v2-weight-art:before{content:"";width:97px;height:21px;background:#6443B1;border-radius:10px;transform:rotate(-15deg)}
+.v2-weight-art span,.v2-weight-art b,.v2-weight-art i,.v2-weight-art em{position:absolute;width:17px;height:60px;border-radius:9px;background:#422875;transform:rotate(-15deg)}
+.v2-weight-art span{left:14px;top:29px}.v2-weight-art b{left:30px;top:33px;background:#AA90EC}.v2-weight-art i{right:29px;top:18px;background:#AA90EC}.v2-weight-art em{right:13px;top:14px}
+.v2-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.v2-quick-link{display:flex;gap:15px;align-items:center;padding:19px 21px;border-radius:20px;background:#fff;border:1px solid var(--border);color:var(--ink);text-decoration:none;transition:.2s}
+.v2-quick-link:hover{text-decoration:none;border-color:#cabbeb;background:#fffdfd;transform:translateY(-2px)}
+.v2-quick-icon{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;border-radius:15px;background:#F2ECFC;color:#6847B7}
+.v2-quick-link:nth-child(2) .v2-quick-icon{background:#EAF1E8;color:#3E8059}
+.v2-quick-link strong{font-size:14px;display:block}.v2-quick-link small{display:block;font-size:11px;line-height:1.8;color:var(--muted);margin-top:3px}
+.v2-quick-link .fit-icon:last-child{margin-right:auto;color:#A18BAF}
+.v2-coach-page .v2-hero{min-height:235px;background:#352462}
+.v2-coach-page .v2-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v2-coach-page .v2-stat{display:flex;gap:10px;padding:18px}
+.v2-coach-page .v2-stat-value{font-size:29px}
+.v2-coach-page .v2-stat-symbol{width:42px;height:42px}
+.v2-card-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#8065aa;font-weight:900}
+.v2-editor-indicator{background:#EEE8FA;border:1px solid #DDD0F4;border-radius:13px;padding:12px;display:flex;align-items:center;gap:9px;color:var(--deep);font-size:12px;font-weight:800}
+.v2-food-group{position:relative;padding-top:5px}.v2-food-group .card h2{border-bottom:1px solid var(--border);padding-bottom:10px}
+.v2-food-group .food-option{border:1px solid #ede1dc;background:#fffefd}
+.v2-food-group .food-option:before{content:"";display:block;background:#FBE3D6;width:38px;height:5px;border-radius:10px;margin-bottom:12px}
+.workout-card{border-top:3px solid #8D72CB}
+/* Motion stays optional; reduced-motion users never get nonessential transitions. */
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:1110px){.v2-coach-page .v2-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page{padding-inline:25px}.v2-hero-art{width:185px}}
+@media(max-width:720px){
+ body{font-size:13px}.page{padding:24px 16px 118px}.v2-student-page,.v2-coach-page{gap:17px}
+ .v2-page-head{align-items:start}.v2-page-head h1{font-size:29px}.v2-head-tag{display:none}
+ .v2-hero{min-height:240px;padding:26px 24px;border-radius:24px}.v2-hero h2{font-size:26px}.v2-hero p{font-size:12px;max-width:245px;margin-bottom:18px}
+ .v2-hero-art{position:absolute;left:-75px;bottom:-33px;opacity:.5;transform:scale(.8)}.v2-hero-content{position:relative;z-index:2}
+ .v2-hero-actions .button{min-height:44px;padding:10px 13px;font-size:12px}.v2-hero-actions{gap:7px}
+ .v2-stat-grid,.v2-coach-page .v2-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .v2-stat{padding:14px 12px;gap:9px;min-height:102px}.v2-stat-symbol{width:37px;height:37px;border-radius:12px}
+ .v2-stat-value{font-size:24px}.v2-stat-caption{font-size:10px}.v2-section-label h2{font-size:20px}
+ .v2-feature-grid{grid-template-columns:1fr;gap:11px}.v2-feature-card{min-height:192px;padding:24px 22px}
+ .v2-feature-copy{max-width:65%}.v2-feature-card h2{font-size:23px}.v2-feature-illustration{left:0;bottom:9px}
+ .v2-quick-grid{grid-template-columns:1fr;gap:10px}.v2-quick-link{padding:15px 17px}
+ .topbar{background:#fffefc;padding:0 16px}.topbar .brand{font-size:22px}.mobile-nav{border-top:1px solid #e4dae9;background:#fffefaef;box-shadow:0 -8px 32px #322a4310}
+ .mobile-nav .nav-links a{min-width:0;padding:8px 4px}.mobile-nav .nav-links a.active{background:#EDE6FA}
+ .mobile-nav .nav-icon{width:21px;height:21px}.mobile-nav .nav-links a span:last-child{font-size:10px}
+ .card{padding:18px}.section{margin-top:18px}.coach-hero,.student-hero{padding:26px 22px;border-radius:24px}
+ .table th,.table td{padding:11px 9px}
+}
+@media(max-width:390px){.v2-hero h2{font-size:23px}.v2-hero-actions .button{font-size:11px}.v2-feature-illustration{opacity:.68}.v2-feature-copy{max-width:71%}}
+/* Student program landing screens — different visual hierarchy for food vs workouts. */
+.v2-program-page{display:flex;flex-direction:column;gap:22px}
+.v2-program-intro{display:flex;align-items:center;justify-content:space-between;min-height:245px;padding:30px 39px;position:relative;overflow:hidden;border-radius:28px;gap:18px}
+.v2-program-intro>div:first-child{z-index:1;max-width:560px}.v2-program-intro .v2-card-label{color:#8D577A}
+.v2-program-intro h2{font-size:clamp(26px,2.6vw,33px);line-height:1.5;margin:7px 0}
+.v2-program-intro p{font-size:13px;max-width:500px;margin:0 0 15px;color:#6F5B6C}
+.v2-program-intro-food{background:linear-gradient(110deg,#FFE9DC,#FCE0D3)}
+.v2-program-intro-food>div:last-child{flex-shrink:0;filter:drop-shadow(0 20px 12px #9b664227);transform:rotate(-7deg)}
+.v2-program-intro-workout{background:#E9E2F5}.v2-program-intro-workout .v2-card-label{color:#7157B1}.v2-program-intro-workout p{color:#70647e}
+.v2-training-visual{display:grid;place-items:center;width:170px;height:170px;flex-shrink:0;background:#DAD0F2;transform:rotate(-9deg);border-radius:32px;color:#6245a3;box-shadow:inset 0 0 0 10px #ffffff50}
+.v2-meal-grid,.v2-session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.v2-meal-section{padding:22px}.v2-meal-section-head{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.v2-meal-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:16px;background:#FFF0E7;font-size:23px}
+.v2-meal-section h2{margin:0;font-size:20px}
+.v2-meal-section .food-option{background:#fffefa;border:1px solid #EEE4E0}
+.v2-meal-section .food-option h3{font-size:15px}.v2-meal-section .food-option p{color:#665d64}
+.v2-food-tip{display:flex;gap:9px;align-items:start;background:#FFF5EF;border-radius:12px;padding:10px 11px;font-size:12px;line-height:1.85;color:#83664f}
+.v2-food-tip svg{margin-top:3px;flex-shrink:0}.v2-meal-section .actions{margin-top:9px}.v2-meal-section .actions a{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.v2-session-card{color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:17px;min-height:248px;padding:25px;background:#FFFEFC;border:1px solid var(--border);border-radius:24px;transition:transform .18s,box-shadow .18s}
+.v2-session-card:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 13px 31px #39266c10;border-color:#d2c6ec}
+.v2-session-num{font:900 46px/1 Arial,sans-serif;letter-spacing:-2px;color:#C1AFEA}.v2-session-card:nth-child(2) .v2-session-num{color:#C8AD9F}.v2-session-card:nth-child(3) .v2-session-num{color:#9FC6B1}
+.v2-session-card h3{font-size:23px;margin:5px 0}.v2-session-card p{font-size:12px;margin:0;color:#7A6F7E}
+.v2-session-action{display:inline-flex;align-items:center;gap:7px;color:var(--deep);font-weight:850;font-size:12px;margin-left:auto}
+.v2-program-footer{display:flex;align-items:center;gap:9px;font-size:12px}.v2-program-footer svg{flex-shrink:0}
+@media(max-width:720px){.v2-program-page{gap:15px}.v2-program-intro{padding:23px 22px;min-height:210px;border-radius:23px}.v2-program-intro h2{font-size:25px}.v2-program-intro p{font-size:12px;max-width:245px}.v2-program-intro-food>div:last-child{width:120px;position:absolute;left:-28px;bottom:-15px;opacity:.73}.v2-training-visual{height:120px;width:120px;position:absolute;left:-23px;bottom:-17px;opacity:.65}.v2-meal-grid,.v2-session-grid{grid-template-columns:1fr;gap:12px}.v2-session-card{min-height:190px;padding:21px}.v2-meal-section{padding:18px}}
+/* Coach day-by-day editor: clear state, focused catalog and safe editing hierarchy. */
+.editor-progress{background:#FFFEFC;border:1px solid var(--border);border-radius:22px}
+.editor-progress h2{font-size:24px}.editor-progress .eyebrow{font-size:10px}
+.editor-columns{gap:18px;grid-template-columns:minmax(0,1fr) minmax(350px,.98fr)}
+.editor-columns>.card{padding:23px}
+.editor-columns .food-option{background:#FFFEFC;padding:17px 18px;border:1px solid #ECE5E6;box-shadow:none}
+.editor-columns .food-option:hover{border-color:#CCBDEB}
+.workout-day-overview{border:1px solid #e6ddec;background:#FFFEFC}
+.workout-day-grid{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:11px}
+.workout-day-tile{background:#F8F6FC!important;box-shadow:none!important;border:1px solid #E7DEEF;min-height:90px;padding:14px 17px;border-radius:17px;transition:.18s}
+.workout-day-tile:hover{background:#F2ECFB!important;transform:translateY(-1px)}
+.workout-day-tile.selected{background:#E9E0FA!important;border-color:#A28AE1;box-shadow:0 0 0 1px #C8B3F3!important}
+.workout-day-number{display:grid;place-items:center;height:41px;width:41px;border-radius:13px;background:#E6DDF6;color:#543B97;font-weight:900}
+.workout-day-tile.selected .workout-day-number{background:#39266C;color:white}
+.workout-day-description b{font-size:14px}.workout-day-description small{font-size:11px;color:#877C8E}
+.workout-day-header{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#F2EDFA;border:1px solid #E3D8F4}
+.workout-day-header h2{font-size:24px}.workout-day-context{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F1EBFA;padding:13px;border-radius:13px}
+.workout-day-footer{background:#FFFEFC;border:1px solid #E5DDEA;display:flex;align-items:center;justify-content:space-between;gap:17px}
+.workout-day-empty{padding:45px 20px;text-align:center;background:#FFFEFC;border:1px dashed #CDBDE5;border-radius:22px}
+.catalog-picker{background:#F8F5FC;border-radius:18px;padding:17px;border:1px solid #E4D9F1}
+.catalog-filters{gap:9px}.catalog-results{max-height:330px}
+.catalog-item{padding:12px;background:#fff;border:1px solid #E9E1E9;border-radius:14px}
+.catalog-item:hover{border-color:#CAB8E6;background:#FFFEFF}
+.catalog-icon{display:grid;place-items:center;height:44px;width:44px;flex-shrink:0;font-size:22px;background:#F2ECF9;border-radius:13px}
+.catalog-item .grow b{font-size:13px}.catalog-item .grow small{font-size:11px}
+.publish-bar{background:#FFFEFC;border:1px solid #DCCFED;border-radius:20px;box-shadow:0 18px 45px #39266c14}
+@media(max-width:1000px){.editor-columns{grid-template-columns:1fr}}
+@media(max-width:720px){.editor-columns>.card{padding:17px}.workout-day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workout-day-tile{padding:11px;min-height:82px}.workout-day-header,.workout-day-footer{flex-direction:column;align-items:stretch}.workout-day-header .row button,.workout-day-footer .row button{flex:1}.publish-bar{border-radius:18px}.catalog-filters label{min-width:0}.catalog-picker{padding:12px}}
+
+.preview-banner{background:#30205b;color:#fff;text-align:center;font-size:12px;padding:8px 10px}
+.preview-banner b{color:#e3ccff}.preview-grid{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 38px)}
+.preview-sidebar{background:#fff;border-left:1px solid #e9e2f3;padding:25px 15px;position:sticky;top:0;height:calc(100vh - 38px);display:flex;flex-direction:column;gap:30px}
+.preview-logo{padding:4px 10px}.preview-sidebar .nav-links{flex-direction:column;align-items:stretch}
+.preview-sidebar .nav-links a{font-size:13px;padding:13px 12px}.preview-sidebar .nav-links a.active{background:#eee6ff;color:#5c2ea8}
+.preview-sidefoot{margin-top:auto;border-radius:17px;background:#f5efff;padding:14px;color:#70519a;font-size:12px}
+.preview-main{min-width:0}.preview-top{height:72px;background:#fff;border-bottom:1px solid #eae5f3;padding:0 30px;display:flex;align-items:center;justify-content:space-between}
+.preview-top .row small{color:#888}.preview-body{max-width:1180px;padding:27px 28px 60px;margin:auto}
+.preview-hero{background:linear-gradient(112deg,#502d9e,#9368d8);border-radius:23px;padding:27px 32px;color:white;display:flex;justify-content:space-between;gap:25px;align-items:center;margin-bottom:20px}
+.preview-hero h1,.preview-hero h2{color:#fff}.preview-hero p{color:#e9ddff;margin-top:5px}.preview-hero .symbol{font-size:76px;filter:drop-shadow(0 6px 8px #2f18626b)}
+.preview-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(circle at 20% 20%,#e9dcff,transparent 45%),#faf8ff}
+.preview-login .auth-card{max-width:500px}.preview-login .brand{margin-bottom:24px}.preview-login .button{width:100%}
+.preview-login .login-option{display:flex;align-items:center;gap:17px;border:1px solid #e7dff2;border-radius:16px;padding:19px 20px;background:#fff;cursor:pointer;text-align:right;width:100%;margin:10px 0;color:#2d2342}
+.preview-login .login-option:hover{background:#f7f2ff;transform:translateY(-1px)}.login-option>span{font-size:32px}.login-option small{font-size:12px;color:#8b8699;font-weight:400;display:block;margin-top:3px}
+.preview-footer{padding:14px;text-align:center;color:#958aa7;font-size:11px}
+.demo-meal{border:1px solid #e9e4f1;border-radius:14px;padding:13px;margin-top:9px;background:#fff}.demo-meal p{font-size:12px;color:#736981}
+.demo-meal button{margin-top:8px}.demo-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.preview-card{border:1px solid #ece5f5;border-radius:18px;padding:21px;background:white;box-shadow:0 7px 22px #3f246e08}
+.preview-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0}
+.preview-summary .preview-card{min-height:118px}.preview-summary small{display:block;color:#8c849c}.preview-summary strong{display:block;font-size:30px;color:#5433aa;margin:7px 0}
+.preview-form-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.preview-form-cols .preview-card{min-width:0}
+.preview-food-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.preview-food-list .demo-meal{margin:0}
+.preview-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.preview-tabs button{background:#f2ecff;color:#6e4da7;padding:8px 12px}.preview-tabs button.active{background:#7445d7;color:white}
+.preview-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.preview-days button{background:#f3edfd;color:#6e598e;padding:8px 4px;font-size:11px}.preview-days button.active{background:#7445d7;color:white}
+.preview-workout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.preview-workout .preview-card{padding:17px}
+.preview-inline{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.preview-inline label{flex:1;min-width:110px}
+.preview-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.preview-mark{font-size:11px;background:#fff1df;color:#966013;padding:5px 10px;border-radius:100px}
+.preview-note{font-size:11px;color:#8d879c;padding:12px;border:1px dashed #d8cdef;border-radius:12px}
+.preview-progress{height:12px;background:#eee7fb;border-radius:8px;overflow:hidden}.preview-progress>span{display:block;background:linear-gradient(90deg,#7850d6,#b28cef);height:100%;border-radius:8px}
+.preview-toast{position:fixed;bottom:24px;left:24px;background:#372160;color:#fff;padding:11px 18px;border-radius:13px;box-shadow:0 10px 38px #21103c32;z-index:100;font-size:12px}
+.preview-table{width:100%;border-collapse:collapse;text-align:right}.preview-table td,.preview-table th{border-bottom:1px solid #eee6f7;padding:12px 8px;font-size:12px;text-align:right}
+.preview-table th{color:#898195}
+.preview-section{margin-top:22px}
+.preview-avatar{background:#e8ddff;border-radius:13px;width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;color:#5e34b7;font-weight:900;font-size:19px}
+.demo-photo{background:linear-gradient(135deg,#e9daff,#f5efff);width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:13px;font-size:23px;flex-shrink:0}
+@media(max-width:960px){.preview-grid{grid-template-columns:1fr}.preview-sidebar{position:static;height:auto;padding:13px;gap:12px}.preview-sidebar .nav-links{flex-direction:row;overflow:auto}.preview-sidebar .nav-links a{white-space:nowrap;font-size:11px;padding:8px}.preview-sidefoot{display:none}.preview-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.preview-body{padding:19px 13px 38px}.preview-top{padding:0 13px;height:63px}.preview-hero{padding:20px}.preview-hero .symbol{display:none}.preview-hero h1{font-size:23px}.preview-form-cols,.preview-food-list,.preview-workout{grid-template-columns:1fr}.preview-summary{gap:9px}.preview-summary .preview-card{padding:13px}.preview-summary strong{font-size:24px}.preview-days{display:flex;overflow-x:auto}.preview-days button{min-width:55px}.preview-login{padding:14px}}
+
+/* v1.1 benchmark-inspired browse-and-customize workflow */
+.demo-builder-grid{display:grid;grid-template-columns:minmax(280px,.83fr) minmax(420px,1.17fr);gap:18px}
+.demo-catalog{border:1px solid #e3d8f3;border-radius:17px;padding:15px;background:#f8f4ff;margin:10px 0 15px}
+.demo-catalog-controls{display:grid;grid-template-columns:minmax(150px,2fr) repeat(2,minmax(115px,1fr));gap:9px;align-items:end}
+.demo-catalog-controls input,.demo-catalog-controls select{width:100%}
+.demo-catalog-results{max-height:310px;overflow-y:auto;padding:4px;display:grid;gap:7px}
+.demo-catalog-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:white;border:1px solid #eee6f9;border-radius:12px}
+.demo-catalog-item .row{min-width:0}.demo-catalog-item b{font-size:13px}.demo-catalog-item small{display:block;color:#80728d;font-size:11px;margin-top:4px}
+.demo-catalog-emoji{font-size:21px;background:#f4edff;border-radius:10px;padding:8px}
+.inline-video-form{background:#faf7ff;border:1px solid #e4d6f7;padding:14px;border-radius:12px;margin-top:14px}
+@media(max-width:980px){.demo-builder-grid{grid-template-columns:1fr}}
+@media(max-width:690px){.demo-catalog-controls{grid-template-columns:1fr}.demo-catalog-results{max-height:240px}}
+
+/* v1.2: day-by-day coach workout builder */
+.demo-day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:18px}
+.demo-day-card{display:flex;align-items:center;gap:11px;text-align:right;background:#faf7ff!important;color:#2d2342!important;border:1px solid #e1d5f2;padding:15px;border-radius:15px;min-height:72px}
+.demo-day-card:hover{background:#f1eaff!important}.demo-day-card.selected{background:#ebdfff!important;border-color:#8960d0;box-shadow:0 0 0 1px #8960d055}
+.demo-day-number{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:12px;background:#e7d9ff;color:#5b32b2;font-size:17px;font-weight:900}
+.demo-day-card small{display:block;font-size:11px;font-weight:400;color:#8b8198}.demo-day-link{margin-right:auto;white-space:nowrap;color:#704ab3;font-size:11px}
+.demo-day-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}.demo-day-heading h2{margin-bottom:0}.demo-day-heading .preview-btns{justify-content:flex-end}
+.demo-day-empty{text-align:center;padding:40px 20px}.demo-day-empty button{margin-top:10px}
+@media(max-width:700px){.demo-day-heading{align-items:stretch;flex-direction:column}.demo-day-heading .preview-btns{justify-content:stretch}.demo-day-heading .preview-btns button{flex:1}.demo-day-grid{grid-template-columns:1fr}}
+/* v1.3 — optional weekly planning uses an intentional empty / edit / saved flow */
+.demo-week-empty{text-align:center;padding:48px 24px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.demo-week-empty h2{margin:0}.demo-week-empty p{max-width:500px;margin:0}
+.demo-week-empty-icon{display:grid;place-items:center;width:74px;height:74px;border-radius:22px;background:#f0e8ff;font-size:35px}
+.demo-week-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}
+.demo-week-day{background:#fcfaff;border:1px solid #e7ddf5;padding:15px;border-radius:15px;min-width:0}
+.demo-week-day h3{font-size:14px;color:#6334b4;margin:0 0 8px}
+.demo-week-day p{font-size:12px}
+.demo-week-meal{background:white;border:1px solid #eee7f7;border-radius:11px;padding:11px;display:flex;align-items:flex-start;flex-direction:column;gap:4px;margin-top:7px}
+.demo-week-meal b{font-size:13px}.demo-week-meal small{font-size:11px;color:#7b718a}.demo-week-meal a{font-size:12px}
+@media(max-width:690px){.demo-week-summary{grid-template-columns:1fr}.demo-week-empty{padding:36px 16px}}
+
+/* v1.4 — dedicated mobile layout for both roles */
+.preview-mobile-tabs{display:none}
+@media(max-width:700px){
+ html,body{max-width:100%;overflow-x:clip}
+ .preview-banner{font-size:10px;padding:6px 12px;line-height:1.55}
+ .preview-grid{display:block;min-height:100dvh}
+ .preview-sidebar{display:none}
+ .preview-top{position:sticky;top:0;z-index:15;backdrop-filter:blur(14px);background:rgba(255,255,255,.96);height:62px;padding-inline:12px}
+ .preview-top .row{flex-wrap:nowrap;gap:7px}
+ .preview-top .preview-btns{gap:3px;flex-wrap:nowrap}
+ .preview-top .preview-btns button{font-size:11px;padding:7px 9px;min-height:37px}
+ .preview-top .preview-avatar{width:34px;height:34px;flex-shrink:0;font-size:15px}
+ .preview-top b{font-size:12px}.preview-top small{font-size:10px}
+ .preview-body{width:100%;max-width:100%;padding:18px 12px calc(116px + env(safe-area-inset-bottom))}
+ .preview-main{min-width:0}
+ .preview-hero{border-radius:19px;padding:21px 17px;margin-bottom:14px}
+ .preview-hero h1{font-size:21px}
+ .preview-hero p{font-size:12px}
+ .preview-card{min-width:0;padding:16px;border-radius:16px}
+ .preview-table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .preview-summary{gap:9px;margin:13px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .preview-summary .preview-card{min-height:110px;padding:12px}
+ .preview-summary strong{font-size:24px}
+ .preview-tabs{flex-wrap:nowrap;overflow:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+ .preview-tabs button{flex-shrink:0;scroll-snap-align:start}
+ .preview-form-cols,.preview-workout,.preview-food-list,.demo-builder-grid,.demo-week-summary{grid-template-columns:1fr}
+ .demo-catalog-controls{grid-template-columns:1fr}
+ .demo-day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .demo-day-card{padding:10px;min-height:75px}
+ .demo-day-number{width:32px;height:32px;font-size:14px}
+ .demo-day-link{display:none}
+ .preview-days{scroll-snap-type:x mandatory;gap:7px;padding-bottom:8px}
+ .preview-days button{min-width:69px;scroll-snap-align:start;min-height:43px}
+ .preview-btns{max-width:100%}
+ .preview-btns button{flex:0 1 auto}
+ .demo-week-day{padding:12px}
+ .preview-footer{display:none}
+ .preview-toast{bottom:calc(87px + env(safe-area-inset-bottom));left:12px;right:12px;text-align:center}
+ .preview-mobile-tabs{display:flex;position:fixed;inset:auto 0 0 0;z-index:30;align-items:stretch;justify-content:space-around;gap:1px;background:rgba(255,255,255,.97);border-top:1px solid #e6ddf2;box-shadow:0 -9px 32px #37206018;padding:7px 7px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}
+ .preview-mobile-tabs a{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:53px;flex-direction:column;gap:1px;border-radius:12px;color:#766b83;text-decoration:none}
+ .preview-mobile-tabs a span{font-size:21px;line-height:1.2}
+ .preview-mobile-tabs a small{font-size:10px;white-space:nowrap}
+ .preview-mobile-tabs a.active{background:#eee6ff;color:#6232b7}
+ .headline{align-items:flex-start;gap:11px;flex-wrap:wrap}
+ .headline .button{max-width:100%}
+ .preview-body .row{flex-wrap:wrap}
+ button,.button{min-height:43px;touch-action:manipulation}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+}
+@media(max-width:390px){.preview-body{padding-inline:9px}.demo-day-grid{grid-template-columns:1fr}.preview-mobile-tabs a small{font-size:9px}}
+
+/* Demo-only visual layer. The demo retains the v1.4 event handlers and local demo data. */
+.preview-banner{background:#29203d;color:#e7ddf4;font-size:10px;padding:7px 12px;line-height:1.6}
+.preview-banner b{color:#FADDBF}
+.preview-grid{grid-template-columns:248px minmax(0,1fr);background:#F7F5F1}
+.preview-sidebar{background:#FFFEFC;border-left:1px solid #e7e0e5;padding:30px 17px;gap:30px}
+.preview-logo{padding:4px 12px}.preview-logo .brand{font-size:25px}
+.preview-sidebar .nav-links a{border-radius:12px;padding:14px 13px;color:#726b78;gap:12px}
+.preview-sidebar .nav-links a.active{background:#EAE3FF;color:#39266C}
+.preview-sidebar .nav-links a:hover{background:#F3EDFC}
+.preview-sidefoot{border-radius:20px;background:#EFE7FA;color:#604d80;border:1px solid #e2d6f4;padding:17px;line-height:2.05}
+.preview-main{background:#F7F5F1}.preview-top{height:78px;padding:0 32px;background:#FFFEFC;border-color:#E8E4E6}
+.preview-body{max-width:1320px;padding:33px 40px 65px}.preview-avatar{border-radius:14px;background:#EAE3FF;color:#39266C;width:43px;height:43px}
+.preview-footer{color:#A399AA}.preview-card{border-color:#E8E4E6;border-radius:21px;box-shadow:0 8px 24px #37214808;padding:23px;background:#fff}
+.preview-card:hover:is(a){border-color:#CFC1ED;text-decoration:none;box-shadow:0 16px 38px #37214811;transform:translateY(-2px)}
+.preview-card h2{font-size:20px}.preview-summary{gap:13px;margin:19px 0}.preview-summary .preview-card{position:relative;overflow:hidden;min-height:115px}
+.preview-summary .preview-card:after{content:"";position:absolute;left:-26px;bottom:-45px;height:116px;width:116px;background:#F4F0FA;border-radius:50%;pointer-events:none}
+.preview-summary .preview-card:nth-child(2):after{background:#FCEEE4}.preview-summary .preview-card:nth-child(3):after{background:#ECF2E9}
+.preview-summary .preview-card strong{color:#39266C;font-size:30px}.preview-summary .preview-card small{color:#716B77}
+.preview-hero{border-radius:27px;background:#39266C;isolation:isolate;position:relative;overflow:hidden;min-height:234px;padding:32px 38px}
+.preview-hero:before,.v2-demo-hero:before{content:"";position:absolute;z-index:-1;left:-110px;top:-185px;height:540px;width:540px;border:68px solid #ffffff0c;border-radius:50%}
+.preview-hero h1{font-size:31px}.preview-hero p{color:#e9dcf6}.preview-hero .symbol{background:#ffffff1c;border-radius:27px;padding:11px;transform:rotate(-12deg);font-size:58px}
+.preview-tabs{gap:8px}.preview-tabs button{background:#F2ECFC;color:#6E528D}.preview-tabs button.active{background:#39266C;color:#fff}
+.preview-days button{background:#F4EFF9;color:#654f7d}.preview-days button.active{background:#39266C}
+.demo-catalog{background:#F8F5FC;border:1px solid #E8E0F1;border-radius:20px;padding:19px}
+.demo-catalog-item{background:#fff;border:1px solid #EAE5EA;border-radius:14px;padding:12px}
+.demo-catalog-item:hover{border-color:#ccb8ee}.demo-catalog-emoji{background:#F2EAF9}
+.demo-day-card{border-radius:17px;background:#FAF8FE!important}.demo-day-card.selected{background:#EAE3FF!important}
+.demo-day-number{background:#e9e0fb;color:#39266C}
+.demo-week-day{background:#FFFEFC;border-color:#E9E4E6}.demo-week-day h3{color:#39266C}
+.demo-week-meal{border-color:#EDE6E4;border-radius:14px}
+.demo-week-empty{border:1px dashed #D5C9E4;border-radius:25px;min-height:320px;justify-content:center;background:#FFFEFC}
+.demo-week-empty-icon{background:#EFE6FB;color:#39266C}
+.preview-note{border-color:#E7DFF0;color:#695C78;background:#FAF8FC;border-radius:14px}
+.preview-mark{background:#FFEBDC;color:#A06843}.demo-meal{border-color:#ECE5E4;border-radius:16px;padding:16px}
+.demo-meal h3,.demo-meal b{color:#2E2736}
+.preview-progress>span{background:linear-gradient(90deg,#694AD6,#AF9DE2)}
+.preview-toast{background:#39266C;color:white;border-radius:17px;bottom:24px}
+.preview-table th{color:#8B8190;background:#F9F6FB}.preview-table td,.preview-table th{border-color:#EEE9EF}
+.preview-login{background:radial-gradient(ellipse at 12% 25%,#E4D7FB,transparent 39%),radial-gradient(ellipse at 90% 85%,#FEE8D8,transparent 43%),#F7F5F1}
+.preview-login .auth-card{width:min(520px,100%);max-width:520px;border-radius:29px;border:1px solid #E8E4E6;box-shadow:0 26px 80px #34274a1b;padding:38px}
+.preview-login .auth-card h1{font-size:32px}.preview-login .auth-card p{font-size:14px}
+.preview-login .login-option{border:1px solid #E8E4E6;border-radius:18px;padding:20px;margin:12px 0;min-height:100px;text-align:right}
+.preview-login .login-option:hover{background:#F9F5FF;border-color:#CAB5F1;box-shadow:0 8px 20px #39266c0a}
+.preview-login .login-option>span{background:#F2EBFE;border-radius:14px;width:52px;height:52px;display:grid;place-items:center;flex-shrink:0}
+.v2-demo-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.v2-demo-head h1{font-size:34px;margin:4px 0 0;letter-spacing:-.6px}.v2-demo-head p{color:#77707A;font-size:13px;margin:4px 0}
+.v2-demo-tag{font-size:11px;color:#59447a;background:#EEE7F8;border:1px solid #E4D9F1;border-radius:100px;padding:7px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.v2-demo-hero{color:#fff;position:relative;isolation:isolate;overflow:hidden;min-height:267px;padding:34px 39px;border-radius:29px;background:#39266C;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.v2-demo-hero h2{color:#fff;font-size:clamp(26px,3vw,37px);line-height:1.45;margin:14px 0 9px}
+.v2-demo-hero p{color:#E7DDF4;font-size:13px;max-width:490px;margin:0 0 20px}
+.v2-demo-kicker{font:800 11px Arial,sans-serif;letter-spacing:1.5px;color:#E4D6FA}
+.v2-demo-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.v2-demo-actions .button{min-height:44px;gap:7px}
+.v2-demo-hero-art{position:relative;width:218px;height:198px;flex-shrink:0;display:grid;place-items:center}
+.v2-demo-hero-art:before{content:"";position:absolute;background:#ffffff16;transform:rotate(-13deg);border:1px solid #ffffff45;width:180px;height:170px;border-radius:29px}
+.v2-demo-hero-art .v2-food-illustration{position:relative;z-index:2;filter:drop-shadow(0 14px 15px #1b112742)}
+.v2-demo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0 20px}
+.v2-demo-metric{border:1px solid #E8E4E6;border-radius:21px;background:#fff;padding:17px 19px;display:flex;gap:13px;align-items:center}
+.v2-demo-metric-icon{height:46px;width:46px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;color:#6444ae;background:#EFE9FB;font-size:22px}
+.v2-demo-metric:nth-child(2) .v2-demo-metric-icon{color:#AC6441;background:#FFF0E4}.v2-demo-metric:nth-child(3) .v2-demo-metric-icon{color:#37704D;background:#EAF4E9}
+.v2-demo-metric small{display:block;font-size:11px;color:#857b86}.v2-demo-metric strong{display:block;font-size:29px;color:#39266C;line-height:1.5}
+.v2-demo-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 13px}.v2-demo-section-head h2{font-size:22px;margin:0}.v2-demo-section-head small{color:#867B8A}
+.v2-demo-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.v2-demo-feature{min-height:229px;overflow:hidden;position:relative;border-radius:25px;padding:25px 25px;background:#FBE5D7;border:1px solid transparent;color:#443042;text-decoration:none;display:flex;transition:.2s}
+.v2-demo-feature.workout{background:#EAE3F9}.v2-demo-feature:hover{transform:translateY(-3px);box-shadow:0 15px 32px #3c225815;text-decoration:none}
+.v2-demo-feature-copy{position:relative;z-index:1;max-width:66%}.v2-demo-feature-label{font:800 10px Arial,sans-serif;letter-spacing:1.5px;color:#8C6A7D}
+.v2-demo-feature h3{font-size:23px;margin:12px 0 7px}.v2-demo-feature p{font-size:12px;color:#745e72;margin:0 0 17px;line-height:1.75}.v2-demo-feature strong{font-size:12px;color:#39266C}
+.v2-demo-feature-art{position:absolute;left:-8px;bottom:2px;width:160px;height:165px;display:grid;place-items:center;transform:rotate(-10deg)}
+.v2-demo-feature-art svg{width:155px;height:155px}.v2-demo-feature.workout .v2-demo-feature-art{transform:rotate(12deg);left:17px;bottom:16px}
+.v2-demo-feature.workout .v2-demo-feature-art svg{width:120px;height:120px;stroke:#513184;fill:#c4b2ef}
+.v2-demo-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.v2-demo-quick{border:1px solid #E8E4E6;border-radius:20px;padding:17px 21px;display:flex;align-items:center;gap:13px;background:#fff;text-decoration:none;color:#272231;transition:.2s}
+.v2-demo-quick:hover{border-color:#C9B8EE;transform:translateY(-2px);text-decoration:none}
+.v2-demo-quick-icon{border-radius:14px;color:#694AD6;background:#EEE7F9;width:46px;height:46px;flex-shrink:0;display:grid;place-items:center}
+.v2-demo-quick b{font-size:14px}.v2-demo-quick small{display:block;color:#827987;font-size:11px;margin-top:4px}
+.v2-demo-quick-arrow{margin-right:auto;color:#8B75AD}
+.v2-demo-coach .v2-demo-hero{background:#35235F;min-height:241px}
+.v2-demo-coach .v2-demo-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v2-demo-coach .v2-demo-metric{padding:15px 12px;gap:8px}.v2-demo-coach .v2-demo-metric strong{font-size:27px}
+.v2-demo-coach .v2-demo-metric-icon{width:40px;height:40px}
+.v2-demo-coach .preview-card{border-radius:21px}
+.v2-demo-coach .preview-table{overflow:hidden;border-radius:12px}
+.v2-demo-food-illustration{background:#ffe8d9;color:#8A5A48;padding:13px 15px;border-radius:13px;font-size:25px}
+@media(max-width:1100px){.preview-body{padding:30px 24px}.v2-demo-hero-art{width:156px}.v2-demo-feature-copy{max-width:70%}.v2-demo-coach .v2-demo-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .preview-grid{display:block}.preview-top{padding:0 14px;height:65px;background:#fffefa}
+ .preview-body{padding:21px 14px calc(120px + env(safe-area-inset-bottom))}
+ .v2-demo-head{margin-bottom:15px}.v2-demo-head h1{font-size:28px}.v2-demo-head p{font-size:12px}
+ .v2-demo-tag{display:none}
+ .v2-demo-hero{min-height:242px;padding:25px 23px;border-radius:24px}.v2-demo-hero h2{font-size:27px;max-width:245px}.v2-demo-hero p{font-size:12px;max-width:240px}
+ .v2-demo-hero-art{position:absolute;left:-76px;bottom:-47px;transform:scale(.8);opacity:.62}
+ .v2-demo-hero>div:first-child{z-index:2;position:relative}.v2-demo-actions{gap:7px}.v2-demo-actions .button{padding:10px 13px;font-size:11px}
+ .v2-demo-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+ .v2-demo-metric{min-height:99px;padding:12px 11px;gap:7px}.v2-demo-metric-icon{width:35px;height:35px;border-radius:11px}
+ .v2-demo-metric strong{font-size:24px}.v2-demo-metric small{font-size:10px}
+ .v2-demo-section-head h2{font-size:20px}
+ .v2-demo-feature-grid,.v2-demo-quick-grid{grid-template-columns:1fr;gap:11px}
+ .v2-demo-feature{min-height:188px;padding:22px 21px}.v2-demo-feature-copy{max-width:69%}.v2-demo-feature h3{font-size:23px}
+ .v2-demo-feature-art{left:-5px;bottom:3px}.v2-demo-quick{padding:15px 16px}
+ .v2-demo-coach .v2-demo-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .preview-mobile-tabs{background:#fffefaed;border-color:#E8E4E6;box-shadow:0 -9px 25px #32214812}
+ .preview-mobile-tabs a{color:#7e7482}.preview-mobile-tabs a.active{background:#EAE3FF;color:#39266C}
+ .preview-mobile-tabs a span{display:flex;align-items:center;justify-content:center;height:24px}.preview-mobile-tabs a svg{width:21px;height:21px}
+ .preview-toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+ .preview-login .auth-card{padding:25px}
+}
+@media(max-width:370px){.v2-demo-hero h2{font-size:24px}.v2-demo-feature-copy{max-width:74%}.v2-demo-feature-art{opacity:.65}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style></head><body><div id="app"></div><script>/* FitFlow interactive preview. ONLY fictional local demo data; NOT real authentication. */
+(()=>{
+'use strict';
+const KEY='fitflow-demo-v1.4';
+const builtInCatalog={"foods":[{"id":"food-001","name":"اوتمیل با موز","meal_type":"breakfast","portion":"جو دوسر، شیر یا جایگزین مناسب، موز","instructions":"جو را با شیر گرم کن؛ موز را در پایان اضافه کن.","icon":"🥣","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-002","name":"تخم‌مرغ و نان سنگک","meal_type":"breakfast","portion":"تخم‌مرغ، نان سنگک، سبزی تازه","instructions":"تخم‌مرغ را آب‌پز یا با روغن کم آماده کن.","icon":"🍳","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-003","name":"پنیر و گردو و نان","meal_type":"breakfast","portion":"پنیر، گردو، نان سبوس‌دار","instructions":"همراه با خیار و گوجه سرو کن.","icon":"🧀","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-004","name":"املت گوجه","meal_type":"breakfast","portion":"تخم‌مرغ، گوجه، نان","instructions":"گوجه را کمی بپز و سپس تخم‌مرغ را اضافه کن.","icon":"🍅","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-005","name":"ماست یونانی و میوه","meal_type":"breakfast","portion":"ماست یونانی، میوه تازه","instructions":"میوه خردشده را با ماست ترکیب کن.","icon":"🫐","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-006","name":"فرنی جو دوسر","meal_type":"breakfast","portion":"جو دوسر، شیر، دارچین","instructions":"مواد را روی حرارت ملایم غلیظ کن.","icon":"🥣","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-007","name":"تست آووکادو و تخم‌مرغ","meal_type":"breakfast","portion":"نان تست، آووکادو، تخم‌مرغ","instructions":"آووکادو را له کن و روی نان با تخم‌مرغ سرو کن.","icon":"🥑","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-008","name":"عدسی","meal_type":"breakfast","portion":"عدس پخته، پیاز، ادویه","instructions":"عدس را با پیاز تفت‌داده و آب بپز.","icon":"🥘","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-009","name":"اسموتی موز و شیر","meal_type":"breakfast","portion":"موز، شیر، دارچین","instructions":"مواد را مخلوط کن و بدون شکر افزوده سرو کن.","icon":"🥤","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-010","name":"ساندویچ پنیر و سبزی","meal_type":"breakfast","portion":"نان، پنیر، سبزی تازه","instructions":"پنیر و سبزی را در نان قرار بده.","icon":"🥪","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-011","name":"سیب و مغزها","meal_type":"snack1","portion":"سیب، بادام یا گردو","instructions":"میوه را تازه و مغزها را طبق سهم مجاز مصرف کن.","icon":"🍎","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-012","name":"موز و کره بادام‌زمینی","meal_type":"snack1","portion":"موز، کره بادام‌زمینی","instructions":"کره بادام‌زمینی را روی موز پخش کن.","icon":"🍌","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-013","name":"ماست و توت‌فرنگی","meal_type":"snack1","portion":"ماست، توت‌فرنگی","instructions":"توت‌فرنگی تازه را به ماست اضافه کن.","icon":"🍓","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-014","name":"خرما و گردو","meal_type":"snack1","portion":"خرما، گردو","instructions":"تعداد خرما و گردو را طبق برنامه مربی انتخاب کن.","icon":"🌰","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-015","name":"پرتقال و بادام","meal_type":"snack1","portion":"پرتقال، بادام","instructions":"میوه را با سهم مجاز مغزها سرو کن.","icon":"🍊","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-016","name":"شیر و موز","meal_type":"snack1","portion":"شیر، موز","instructions":"در صورت تمایل خنک و مخلوط مصرف کن.","icon":"🥛","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-017","name":"ماست چکیده و خیار","meal_type":"snack2","portion":"ماست چکیده، خیار، نعنا","instructions":"خیار ریزشده را با ماست و نعنا ترکیب کن.","icon":"🥒","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-018","name":"میوه فصل","meal_type":"snack2","portion":"میوه فصل","instructions":"از بین میوه‌های مجاز و طبق سهم مربی انتخاب کن.","icon":"🍐","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-019","name":"شیر و دارچین","meal_type":"snack2","portion":"شیر، دارچین","instructions":"شیر را گرم کن و کمی دارچین اضافه کن.","icon":"🥛","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-020","name":"سبزیجات و حمص","meal_type":"snack2","portion":"هویج، خیار، حمص","instructions":"سبزیجات شسته‌شده را کنار حمص سرو کن.","icon":"🥕","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-021","name":"نخود برشته","meal_type":"snack2","portion":"نخود پخته، پاپریکا","instructions":"نخود را با ادویه در فر برشته کن.","icon":"🫘","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-022","name":"پودینگ چیا","meal_type":"snack2","portion":"دانه چیا، شیر، میوه","instructions":"چیا را در شیر خیس کن و با میوه سرو کن.","icon":"🥣","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-023","name":"مرغ گریل و برنج","meal_type":"lunch","portion":"سینه مرغ، برنج پخته، سبزیجات","instructions":"مرغ را با آبلیمو و ادویه گریل و کنار برنج سرو کن.","icon":"🍗","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-024","name":"گوشت و سیب‌زمینی","meal_type":"lunch","portion":"گوشت کم‌چرب، سیب‌زمینی، سبزیجات","instructions":"گوشت و سیب‌زمینی را با حرارت متوسط بپز.","icon":"🥩","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-025","name":"خوراک لوبیا چیتی","meal_type":"lunch","portion":"لوبیا چیتی، گوجه، پیاز","instructions":"لوبیا را از قبل خیس کن و با گوجه بپز.","icon":"🫘","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-026","name":"عدس‌پلو با گوشت","meal_type":"lunch","portion":"برنج، عدس، گوشت","instructions":"عدس را جدا بپز و با برنج و گوشت مخلوط کن.","icon":"🍚","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-027","name":"زرشک‌پلو با مرغ","meal_type":"lunch","portion":"برنج، مرغ، زرشک","instructions":"مرغ را با ادویه بپز و برنج و زرشک را جدا آماده کن.","icon":"🍛","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-028","name":"ماکارونی با گوشت","meal_type":"lunch","portion":"ماکارونی، گوشت کم‌چرب، گوجه","instructions":"سس گوشت را با گوجه آماده و با ماکارونی مخلوط کن.","icon":"🍝","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-029","name":"برنج و تن ماهی","meal_type":"lunch","portion":"برنج، تن ماهی، لیمو","instructions":"تن را مطابق دستور بسته‌بندی ایمن آماده کن.","icon":"🐟","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-030","name":"ماهی کبابی و برنج","meal_type":"lunch","portion":"ماهی، برنج، سبزیجات","instructions":"ماهی را با آبلیمو مزه‌دار و کاملاً بپز.","icon":"🐟","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-031","name":"کباب تابه‌ای و سبزیجات","meal_type":"lunch","portion":"گوشت چرخ‌کرده، گوجه، سبزیجات","instructions":"کباب را با روغن کم کاملاً بپز.","icon":"🍢","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-032","name":"خوراک مرغ و سیب‌زمینی","meal_type":"lunch","portion":"مرغ، سیب‌زمینی، هویج","instructions":"مواد را با ادویه ملایم در فر بپز.","icon":"🥘","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-033","name":"رپ مرغ","meal_type":"lunch","portion":"نان لواش، مرغ پخته، کاهو","instructions":"مواد را در نان بپیچ؛ سس را جدا نگه دار.","icon":"🌯","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-034","name":"پاستا مرغ و قارچ","meal_type":"lunch","portion":"پاستا، مرغ، قارچ","instructions":"قارچ و مرغ را تفت بده و با پاستا مخلوط کن.","icon":"🍝","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-035","name":"سالاد مرغ","meal_type":"dinner","portion":"مرغ پخته، کاهو، خیار، گوجه","instructions":"سبزیجات را خرد و مرغ پخته را اضافه کن.","icon":"🥗","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-036","name":"املت سبزیجات","meal_type":"dinner","portion":"تخم‌مرغ، فلفل دلمه‌ای، قارچ","instructions":"سبزیجات را تفت بده و تخم‌مرغ را اضافه کن.","icon":"🍳","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-037","name":"سوپ جو و مرغ","meal_type":"dinner","portion":"جو، مرغ، هویج","instructions":"مواد را با آب بپز تا نرم و یکدست شوند.","icon":"🍲","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-038","name":"سالاد تن ماهی","meal_type":"dinner","portion":"تن ماهی، سبزیجات، لیمو","instructions":"تن آماده‌شده را با سبزیجات مخلوط کن.","icon":"🥗","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-039","name":"ماهی و سبزیجات بخارپز","meal_type":"dinner","portion":"ماهی، کدو، بروکلی","instructions":"ماهی را کاملاً بپز و سبزیجات را بخارپز کن.","icon":"🐟","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-040","name":"خوراک قارچ و مرغ","meal_type":"dinner","portion":"مرغ، قارچ، پیاز","instructions":"مواد را با حرارت ملایم کاملاً بپز.","icon":"🍄","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-041","name":"کوکو سبزی","meal_type":"dinner","portion":"سبزی کوکو، تخم‌مرغ","instructions":"کوکو را در تابه نچسب با روغن کم بپز.","icon":"🌿","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-042","name":"خوراک تخم‌مرغ و اسفناج","meal_type":"dinner","portion":"تخم‌مرغ، اسفناج","instructions":"اسفناج را تفت بده و تخم‌مرغ را اضافه کن.","icon":"🍳","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-043","name":"ساندویچ مرغ خانگی","meal_type":"dinner","portion":"مرغ، نان، سبزیجات","instructions":"مرغ پخته را ریش‌ریش و با سبزیجات سرو کن.","icon":"🥪","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-044","name":"سالاد کینوا و حبوبات","meal_type":"dinner","portion":"کینوا، نخود، سبزیجات","instructions":"کینوا و نخود پخته را با سبزیجات مخلوط کن.","icon":"🥗","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-045","name":"موز قبل تمرین","meal_type":"preworkout","portion":"موز","instructions":"زمان و مقدار را طبق برنامه مربی مشخص کن.","icon":"🍌","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-046","name":"نان و عسل","meal_type":"preworkout","portion":"نان، عسل","instructions":"در صورت مجاز بودن، مقدار را طبق نسخه مربی مصرف کن.","icon":"🍯","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-047","name":"ماست و موز","meal_type":"preworkout","portion":"ماست، موز","instructions":"مخلوط کن و بر اساس تحمل گوارشی مصرف کن.","icon":"🥣","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-048","name":"شیر بعد تمرین","meal_type":"preworkout","portion":"شیر","instructions":"بر اساس حساسیت و مقدار تعیین‌شده مصرف کن.","icon":"🥛","recipe_url":null,"instagram_url":null,"max_per_week":null},{"id":"food-049","name":"ساندویچ مرغ بعد تمرین","meal_type":"preworkout","portion":"نان، مرغ پخته","instructions":"مواد را از قبل آماده کن.","icon":"🥪","recipe_url":null,"instagram_url":null,"max_per_week":null}],"exercises":[{"id":"ex-001","name_fa":"اسکوات هالتر","name_en":"Barbell Squat","muscle":"پا و باسن","equipment":"هالتر","instructions":"پاها پایدار؛ تنه را سفت نگه دار و در دامنه قابل کنترل بنشین.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":"https://www.youtube.com/watch?v=8060FZiT5TA"},{"id":"ex-002","name_fa":"گابلت اسکوات","name_en":"Goblet Squat","muscle":"پا و باسن","equipment":"دمبل","instructions":"وزنه را نزدیک سینه نگه دار و زانو را هم‌جهت پنجه حرکت بده.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-003","name_fa":"پرس پا","name_en":"Leg Press","muscle":"پا و باسن","equipment":"دستگاه","instructions":"لگن و کمر روی تکیه‌گاه بماند؛ زانوها را بدون قفل‌کردن باز کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-004","name_fa":"جلو پا دستگاه","name_en":"Leg Extension","muscle":"چهارسر","equipment":"دستگاه","instructions":"محور زانو با محور دستگاه تنظیم باشد و وزنه را با کنترل بالا ببر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-005","name_fa":"پشت پا خوابیده","name_en":"Lying Leg Curl","muscle":"پشت پا","equipment":"دستگاه","instructions":"لگن روی نیمکت ثابت بماند؛ از تاب دادن وزنه دوری کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-006","name_fa":"پشت پا نشسته","name_en":"Seated Leg Curl","muscle":"پشت پا","equipment":"دستگاه","instructions":"زانو و بالشتک را تنظیم کن؛ حرکت را آهسته برگردان.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-007","name_fa":"ددلیفت رومانیایی","name_en":"Romanian Deadlift","muscle":"پشت پا","equipment":"هالتر","instructions":"لگن را عقب ببر؛ ستون فقرات خنثی و وزنه نزدیک پا بماند.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-008","name_fa":"ددلیفت دمبل","name_en":"Dumbbell Deadlift","muscle":"پا و باسن","equipment":"دمبل","instructions":"وزنه را نزدیک بدن نگه دار و با فشار پاها برخیز.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-009","name_fa":"لانج جلو","name_en":"Forward Lunge","muscle":"پا و باسن","equipment":"وزن بدن","instructions":"با گام کنترل‌شده پایین برو و تعادل را حفظ کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-010","name_fa":"لانج معکوس","name_en":"Reverse Lunge","muscle":"پا و باسن","equipment":"دمبل","instructions":"گام به عقب، تنه پایدار؛ از فشار ناگهانی روی زانو پرهیز کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-011","name_fa":"اسپلیت اسکوات بلغاری","name_en":"Bulgarian Split Squat","muscle":"پا و باسن","equipment":"دمبل","instructions":"پای عقب روی تکیه‌گاه؛ حرکت آرام و تعادل ثابت.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-012","name_fa":"استپ آپ","name_en":"Step-Up","muscle":"پا و باسن","equipment":"وزن بدن","instructions":"با پای روی پله بالا برو؛ از پرتاب بدن کمک نگیر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-013","name_fa":"هیپ تراست","name_en":"Hip Thrust","muscle":"باسن","equipment":"هالتر","instructions":"چانه کمی جمع؛ لگن را با فشار باسن بالا ببر، نه با قوس کمر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-014","name_fa":"پل باسن","name_en":"Glute Bridge","muscle":"باسن","equipment":"وزن بدن","instructions":"پاشنه روی زمین؛ لگن را بالا ببر و کمر را بیش از حد قوس نده.","category":"mobility","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-015","name_fa":"کیک‌بک سیم‌کش","name_en":"Cable Glute Kickback","muscle":"باسن","equipment":"سیم‌کش","instructions":"لگن را ثابت نگه دار و پا را با کنترل عقب ببر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-016","name_fa":"ابداکتور دستگاه","name_en":"Hip Abduction Machine","muscle":"باسن","equipment":"دستگاه","instructions":"حرکت را بدون ضربه و با دامنه کنترل‌شده اجرا کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-017","name_fa":"جمع‌کننده ران دستگاه","name_en":"Hip Adduction Machine","muscle":"داخل ران","equipment":"دستگاه","instructions":"پشت به تکیه‌گاه؛ پاها را آهسته جمع و باز کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-018","name_fa":"ساق پا ایستاده","name_en":"Standing Calf Raise","muscle":"ساق","equipment":"دستگاه","instructions":"پاشنه را بالا ببر؛ در بالا مکث کوتاه کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-019","name_fa":"ساق پا نشسته","name_en":"Seated Calf Raise","muscle":"ساق","equipment":"دستگاه","instructions":"مچ پا را در دامنه کامل و کنترل‌شده حرکت بده.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-020","name_fa":"پرس سینه هالتر","name_en":"Barbell Bench Press","muscle":"سینه","equipment":"هالتر","instructions":"شانه‌ها را روی نیمکت ثابت نگه دار؛ میله را با کنترل پایین بیاور.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-021","name_fa":"پرس سینه دمبل","name_en":"Dumbbell Bench Press","muscle":"سینه","equipment":"دمبل","instructions":"مچ خنثی و کتف‌ها پایدار؛ هر دو دمبل را هماهنگ حرکت بده.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-022","name_fa":"پرس بالا سینه دمبل","name_en":"Incline Dumbbell Press","muscle":"سینه","equipment":"دمبل","instructions":"نیمکت شیب‌دار؛ آرنج‌ها را با کنترل پایین بیاور.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-023","name_fa":"قفسه سینه دمبل","name_en":"Dumbbell Fly","muscle":"سینه","equipment":"دمبل","instructions":"آرنج کمی خم؛ تا دامنه راحت شانه پایین بیاور.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-024","name_fa":"فلای دستگاه","name_en":"Pec Deck Fly","muscle":"سینه","equipment":"دستگاه","instructions":"کمر ثابت؛ دست‌ها را بدون فشار ناگهانی جمع کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-025","name_fa":"شنا سوئدی","name_en":"Push-Up","muscle":"سینه","equipment":"وزن بدن","instructions":"بدن در یک خط؛ آرنج‌ها را با کنترل خم کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-026","name_fa":"لت سیم‌کش","name_en":"Lat Pulldown","muscle":"پشت","equipment":"سیم‌کش","instructions":"میله را سمت بالای سینه بکش؛ شانه‌ها را بالا نینداز.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-027","name_fa":"قایقی سیم‌کش","name_en":"Seated Cable Row","muscle":"پشت","equipment":"سیم‌کش","instructions":"تنه ثابت؛ آرنج‌ها را به عقب ببر و کتف‌ها را جمع کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-028","name_fa":"زیربغل دمبل تک‌دست","name_en":"One Arm Dumbbell Row","muscle":"پشت","equipment":"دمبل","instructions":"تنه را ثابت نگه دار؛ دمبل را به سمت لگن بکش.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-029","name_fa":"پارویی هالتر خم","name_en":"Bent Over Barbell Row","muscle":"پشت","equipment":"هالتر","instructions":"کمر خنثی؛ با آرنج‌ها وزنه را به سمت شکم بکش.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-030","name_fa":"بارفیکس","name_en":"Pull-Up","muscle":"پشت","equipment":"وزن بدن","instructions":"بدن را بدون تاب‌دادن بالا بکش؛ دامنه قابل‌کنترل.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-031","name_fa":"بارفیکس کمکی","name_en":"Assisted Pull-Up","muscle":"پشت","equipment":"دستگاه","instructions":"کمک دستگاه را تنظیم و حرکت را آهسته اجرا کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-032","name_fa":"پول‌اور سیم‌کش","name_en":"Straight Arm Pulldown","muscle":"پشت","equipment":"سیم‌کش","instructions":"آرنج کمی خم و ثابت؛ دسته را تا نزدیکی ران پایین بکش.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-033","name_fa":"فیس پول","name_en":"Face Pull","muscle":"شانه","equipment":"سیم‌کش","instructions":"طناب را سمت صورت بکش؛ کتف‌ها را کنترل کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-034","name_fa":"پرس سرشانه دمبل","name_en":"Dumbbell Shoulder Press","muscle":"شانه","equipment":"دمبل","instructions":"دنده‌ها پایین و تنه محکم؛ دست‌ها را بالای سر پرس کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-035","name_fa":"پرس آرنولدی","name_en":"Arnold Press","muscle":"شانه","equipment":"دمبل","instructions":"چرخش دست‌ها را آرام و بدون قوس کمر انجام بده.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-036","name_fa":"نشر جانب دمبل","name_en":"Dumbbell Lateral Raise","muscle":"شانه","equipment":"دمبل","instructions":"شانه را بالا نده؛ دست‌ها را با آرنج کمی خم بالا بیاور.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-037","name_fa":"نشر جلو دمبل","name_en":"Dumbbell Front Raise","muscle":"شانه","equipment":"دمبل","instructions":"بدون تاب دادن تنه دست‌ها را تا ارتفاع مناسب بالا ببر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-038","name_fa":"نشر خم دمبل","name_en":"Bent Over Reverse Fly","muscle":"شانه","equipment":"دمبل","instructions":"از لگن خم شو و کتف‌ها را آرام به عقب ببر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-039","name_fa":"شراگ دمبل","name_en":"Dumbbell Shrug","muscle":"پشت","equipment":"دمبل","instructions":"شانه‌ها را مستقیم بالا ببر؛ گردن را بی‌حرکت نگه دار.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-040","name_fa":"جلو بازو دمبل","name_en":"Dumbbell Biceps Curl","muscle":"بازو","equipment":"دمبل","instructions":"آرنج نزدیک بدن؛ ساعد را بدون حرکت دادن تنه بالا ببر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-041","name_fa":"جلو بازو هالتر","name_en":"Barbell Curl","muscle":"بازو","equipment":"هالتر","instructions":"تنه ثابت؛ از پرتاب وزنه کمک نگیر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-042","name_fa":"جلو بازو چکشی","name_en":"Hammer Curl","muscle":"بازو","equipment":"دمبل","instructions":"کف دست‌ها رو به هم؛ آرنج ثابت بماند.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-043","name_fa":"پشت بازو سیم‌کش","name_en":"Cable Triceps Pushdown","muscle":"بازو","equipment":"سیم‌کش","instructions":"آرنج کنار بدن؛ طناب را با کنترل پایین ببر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-044","name_fa":"پشت بازو دمبل بالای سر","name_en":"Overhead Dumbbell Triceps Extension","muscle":"بازو","equipment":"دمبل","instructions":"آرنج‌ها نزدیک سر؛ وزنه را آهسته پایین ببر.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-045","name_fa":"دیپ نیمکت","name_en":"Bench Dip","muscle":"بازو","equipment":"وزن بدن","instructions":"در دامنه راحت شانه و با کنترل پایین برو.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-046","name_fa":"کرانچ شکم","name_en":"Crunch","muscle":"مرکزی","equipment":"وزن بدن","instructions":"تنه را کمی جمع کن؛ گردن را با دست نکش.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-047","name_fa":"پلانک","name_en":"Plank","muscle":"مرکزی","equipment":"وزن بدن","instructions":"شکم و باسن فعال؛ بدن در امتداد ثابت بماند.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-048","name_fa":"پلانک بغل","name_en":"Side Plank","muscle":"مرکزی","equipment":"وزن بدن","instructions":"لگن را بالا نگه دار و شانه را روی آرنج قرار بده.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-049","name_fa":"ددباگ","name_en":"Dead Bug","muscle":"مرکزی","equipment":"وزن بدن","instructions":"کمر در وضعیت پایدار؛ دست و پای مخالف را آهسته دور کن.","category":"mobility","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-050","name_fa":"برد داگ","name_en":"Bird Dog","muscle":"مرکزی","equipment":"وزن بدن","instructions":"چهاردست‌وپا؛ دست و پای مخالف را بدون چرخش لگن بکش.","category":"mobility","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-051","name_fa":"پالوف پرس","name_en":"Pallof Press","muscle":"مرکزی","equipment":"کش","instructions":"در برابر کشش جانبی مقاومت کن و تنه را نچرخان.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-052","name_fa":"چرخش روسی","name_en":"Russian Twist","muscle":"مرکزی","equipment":"وزن بدن","instructions":"چرخش از تنه با دامنه قابل کنترل انجام شود.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-053","name_fa":"کرانچ معکوس","name_en":"Reverse Crunch","muscle":"مرکزی","equipment":"وزن بدن","instructions":"لگن را به‌آرامی بالا بیاور؛ از تاب دادن پاها دوری کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-054","name_fa":"راه رفتن روی تردمیل","name_en":"Treadmill Walk","muscle":"هوازی","equipment":"تردمیل","instructions":"سر بالا و قدم‌ها طبیعی؛ شدت طبق برنامه مربی باشد.","category":"warmup","sets":1,"reps":"۵ دقیقه","rest_seconds":null,"video_url":null},{"id":"ex-055","name_fa":"دوچرخه ثابت","name_en":"Stationary Cycling","muscle":"هوازی","equipment":"دوچرخه","instructions":"زین را تنظیم و با شدت تدریجی شروع کن.","category":"warmup","sets":1,"reps":"۵ دقیقه","rest_seconds":null,"video_url":null},{"id":"ex-056","name_fa":"الپتیکال","name_en":"Elliptical","muscle":"هوازی","equipment":"دستگاه","instructions":"قدم‌ها روان و تنه پایدار؛ مقاومت را تدریجی زیاد کن.","category":"warmup","sets":1,"reps":"۵ دقیقه","rest_seconds":null,"video_url":null},{"id":"ex-057","name_fa":"طناب زدن","name_en":"Jump Rope","muscle":"هوازی","equipment":"طناب","instructions":"پرش‌های کوتاه و فرود نرم انجام بده.","category":"warmup","sets":1,"reps":"۵ دقیقه","rest_seconds":null,"video_url":null},{"id":"ex-058","name_fa":"حرکت گربه گاو","name_en":"Cat Cow","muscle":"موبیلیتی","equipment":"وزن بدن","instructions":"ستون فقرات را با تنفس آرام و دامنه راحت حرکت بده.","category":"mobility","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-059","name_fa":"بازکردن لگن","name_en":"Hip Mobility Flow","muscle":"موبیلیتی","equipment":"وزن بدن","instructions":"دامنه بدون درد و کنترل لگن؛ حرکات را با عجله اجرا نکن.","category":"mobility","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-060","name_fa":"کشش خم‌کننده لگن","name_en":"Hip Flexor Stretch","muscle":"موبیلیتی","equipment":"وزن بدن","instructions":"لگن را به‌آرامی جلو ببر و کمر را قوس نده.","category":"mobility","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-061","name_fa":"کشش همسترینگ","name_en":"Hamstring Stretch","muscle":"موبیلیتی","equipment":"وزن بدن","instructions":"کشش ملایم پشت ران بدون درد و جهش.","category":"cooldown","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-062","name_fa":"کشش سینه","name_en":"Chest Stretch","muscle":"موبیلیتی","equipment":"وزن بدن","instructions":"شانه را پایین نگه دار و کشش را بدون درد انجام بده.","category":"cooldown","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-063","name_fa":"کشش ساق","name_en":"Calf Stretch","muscle":"موبیلیتی","equipment":"وزن بدن","instructions":"پاشنه روی زمین؛ کشش ملایم ساق را نگه دار.","category":"cooldown","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-064","name_fa":"چرخش شانه با کش","name_en":"Band Shoulder Rotation","muscle":"موبیلیتی","equipment":"کش","instructions":"آرنج کنار بدن؛ چرخش را آرام و با کش سبک انجام بده.","category":"mobility","sets":1,"reps":"۳۰ ثانیه","rest_seconds":null,"video_url":null},{"id":"ex-065","name_fa":"اسکوات روی باکس","name_en":"Box Squat","muscle":"پا و باسن","equipment":"وزن بدن","instructions":"لگن را به باکس نزدیک کن و با کنترل بلند شو.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-066","name_fa":"بالا آوردن زانو خوابیده","name_en":"Lying Knee Raise","muscle":"مرکزی","equipment":"وزن بدن","instructions":"کمر را پایدار نگه دار و زانوها را کنترل‌شده بالا بیاور.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-067","name_fa":"لانج راه رفتنی","name_en":"Walking Lunge","muscle":"پا و باسن","equipment":"دمبل","instructions":"گام‌های کنترل‌شده و تعادل در هر تکرار حفظ شود.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null},{"id":"ex-068","name_fa":"ددلیفت تک‌پا","name_en":"Single Leg Romanian Deadlift","muscle":"پشت پا","equipment":"دمبل","instructions":"لگن را مربع نگه دار و از تاب دادن پای آزاد پرهیز کن.","category":"main","sets":3,"reps":"۱۰–۱۲","rest_seconds":75,"video_url":null}]};
+const days=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const mealTypes=[['breakfast','☀️ صبحانه'],['snack1','🍎 میان‌وعده اول'],['lunch','🥗 ناهار'],['snack2','🍊 میان‌وعده دوم'],['dinner','🌙 شام'],['preworkout','⚡ اطراف تمرین']];
+const E=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const id=()=>('x'+Math.random().toString(36).slice(2,10));
+const validUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return''}};
+const jump=s=>{location.hash=s;render()};
+const alertToast=s=>{const old=document.querySelector('.preview-toast');old?.remove();const el=document.createElement('div');el.className='preview-toast';el.textContent=s;document.body.appendChild(el);setTimeout(()=>el.remove(),2700)};
+const seed=()=>({role:'',current:'p2',
+ coach:'مربی نمونه',student:'شاگرد آزمایشی',
+ profile:{name:'شاگرد آزمایشی',age:'۲۷',height:'۱۷۰',weight:'۷۷',goal:'افزایش قدرت و بهبود تناسب اندام',experience:'بیش از یک سال',weekly:'۳',location:'باشگاه',injuries:'موردی گزارش نشده',allergies:'موردی گزارش نشده',sleep:'۷',medications:'ندارم',notes:''},
+ checkins:[{id:'c1',month:'ماه اول',weight:79,weekly:3,goalChanged:false,limitsChanged:false,note:'شروع دوره'},{id:'c2',month:'ماه دوم',weight:77,weekly:3,goalChanged:false,limitsChanged:false,note:'انرژی بهتر و اجرای منظم تمرین'}],
+ foodsLibrary:[{id:'l1',name:'مرغ و برنج',portion:'۱۵۰ گرم مرغ + ۱۲۰ گرم برنج',instructions:'با ادویه و روغن کم گریل شود.'},{id:'l2',name:'املت تخم‌مرغ',portion:'۲ عدد تخم‌مرغ + نان سبوس‌دار',instructions:'همراه با سبزی تازه.'}],
+ workoutsLibrary:[{id:'w1',name:'پرس پا',en:'Leg Press',tips:'کمر روی پشتی دستگاه ثابت باشد.'},{id:'w2',name:'گابلت اسکوات',en:'Goblet Squat',tips:'زانو هم‌راستای پنجه بماند.'}],
+ programs:[
+  {id:'p1',title:'برنامه ماه اول',status:'published',meals:[
+   {id:'f1',type:'breakfast',name:'املت تخم‌مرغ',portion:'۲ تخم‌مرغ + نان سبوس‌دار',recipe:'سبزی تازه اضافه کن.',instagram:'',cap:0},
+   {id:'f2',type:'lunch',name:'مرغ و برنج',portion:'۱۵۰ گرم مرغ + ۱۲۰ گرم برنج',recipe:'گریل با ادویه ملایم.',instagram:'',cap:0},
+   {id:'f3',type:'dinner',name:'سالاد پروتئینی',portion:'طبق مقدار تعیین‌شده مربی',recipe:'سبزیجات و پروتئین آماده را ترکیب کن.',instagram:'',cap:0}],
+   exercises:[{id:'e1',day:0,name:'پرس پا',en:'Leg Press',sets:3,reps:'۱۲',category:'main',tips:'کنترل حرکت مهم‌تر از وزنه است.',video:'https://www.youtube.com/watch?v=oujca3_Shgw'},{id:'e2',day:1,name:'قایقی سیم‌کش',en:'Seated Cable Row',sets:3,reps:'۱۲',category:'main',tips:'شانه‌ها بالا نرود.',video:'https://www.youtube.com/watch?v=vwHG9Jfu4sw'},{id:'e3',day:2,name:'پلانک',en:'Plank',sets:3,reps:'۳۰ ثانیه',category:'main',tips:'ستون فقرات خنثی باشد.',video:'https://www.youtube.com/watch?v=kSNboUqHmhU'}]},
+  {id:'p2',title:'برنامه ماه دوم',status:'published',meals:[
+   {id:'f4',type:'breakfast',name:'اوتمیل و موز',portion:'جو دوسر + شیر + موز طبق برنامه',recipe:'جو را با شیر گرم کن و میوه اضافه کن.',instagram:'',cap:0},
+   {id:'f5',type:'breakfast',name:'تخم‌مرغ و نان',portion:'۲ تخم‌مرغ + نان سبوس‌دار',recipe:'آب‌پز یا بدون روغن زیاد.',instagram:'',cap:0},
+   {id:'f6',type:'snack1',name:'ماست یونانی و میوه',portion:'۱ لیوان ماست + میوه',recipe:'میوه را تازه اضافه کن.',instagram:'',cap:0},
+   {id:'f7',type:'lunch',name:'مرغ گریل و برنج',portion:'۱۵۰ گرم مرغ + ۱۲۰ گرم برنج پخته',recipe:'مرغ را با آبلیمو و ادویه گریل کن.',instagram:'',cap:0},
+   {id:'f8',type:'lunch',name:'گوشت و سیب‌زمینی',portion:'۱۲۰ گرم گوشت + ۱ سیب‌زمینی',recipe:'در فر بپز و روغن کمی استفاده کن.',instagram:'',cap:2},
+   {id:'f9',type:'snack2',name:'میوه و مغزها',portion:'۱ میوه + سهم تعیین‌شده مغزها',recipe:'ترجیحاً تازه مصرف شود.',instagram:'',cap:0},
+   {id:'f10',type:'dinner',name:'ماهی و سبزیجات',portion:'ماهی + سبزیجات طبق برنامه',recipe:'ماهی را بخارپز یا گریل کن.',instagram:'',cap:0},
+   {id:'f11',type:'dinner',name:'سالاد مرغ',portion:'مرغ پخته + سبزیجات مجاز',recipe:'سس کم‌چرب را جدا سرو کن.',instagram:'',cap:0}],
+   exercises:[
+    {id:'e4',day:0,name:'گرم‌کردن و موبیلیتی لگن',en:'Hip Mobility',sets:1,reps:'۱۰ دقیقه',category:'warmup',tips:'با دامنه راحت انجام شود.',video:''},
+    {id:'e5',day:0,name:'پرس پا',en:'Leg Press',sets:4,reps:'۱۲',category:'main',tips:'کنترل حرکت و دامنه راحت.',video:'https://www.youtube.com/watch?v=oujca3_Shgw'},
+    {id:'e6',day:0,name:'گابلت اسکوات',en:'Goblet Squat',sets:3,reps:'۱۲',category:'main',tips:'پشت صاف و زانو هم‌راستای پنجه.',video:'https://www.youtube.com/watch?v=7-80HiXX1K8'},
+    {id:'e7',day:1,name:'پرس سینه دمبل',en:'Dumbbell Press',sets:3,reps:'۱۲',category:'main',tips:'کنترل پایین آوردن وزنه.',video:''},
+    {id:'e8',day:1,name:'لت سیم‌کش',en:'Lat Pulldown',sets:3,reps:'۱۲',category:'main',tips:'با کنترل و بدون تاب دادن بدن.',video:'https://www.youtube.com/watch?v=SALxEARiMkw'},
+    {id:'e9',day:2,name:'ددلیفت رومانیایی',en:'Romanian Deadlift',sets:3,reps:'۱۰',category:'main',tips:'حرکت از مفصل لگن و پشت خنثی.',video:'https://www.youtube.com/watch?v=3VXmecChYYM'},
+    {id:'e10',day:2,name:'پلانک',en:'Plank',sets:3,reps:'۳۰ ثانیه',category:'cooldown',tips:'بدون قوس کمر.',video:'https://www.youtube.com/watch?v=kSNboUqHmhU'}]}
+ ],selection:{},workoutLog:{},videos:[],mealWeekEditing:false,mealWeekDraft:{},workoutWeekEditing:false,workoutWeekDraft:{},day:0,workoutDay:0,workoutDayOpen:false,pendingExerciseCatalog:'',workoutWeek:{},inlineVideoExercise:'',catalogQuery:'',catalogGroup:'all',catalogSource:'all',selectedFoodCatalog:'',selectedExerciseCatalog:'',editMeal:'',editExercise:''});
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))??seed()}catch{state=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{/* Some browsers disallow file:// storage; keep in-memory demo functional. */}};
+const program=()=>state.programs.find(p=>p.id===state.current)||state.programs.at(-1);
+const latestPublished=()=>[...state.programs].reverse().find(p=>p.status==='published');
+const mealLabel=k=>mealTypes.find(x=>x[0]===k)?.[1]||k;
+const statusP=(s)=>s==='published'?'<span class="pill green">منتشرشده</span>':'<span class="pill orange">پیش‌نویس</span>';
+const pill=(s,cls='')=>`<span class="pill ${cls}">${E(s)}</span>`;
+const btn=(label,action,cls='secondary small',extra='')=>`<button class="${cls}" data-action="${E(action)}" ${extra}>${label}</button>`;
+const navItem=(label,hash,icon)=>`<a class="${location.hash===hash?'active':''}" href="${hash}"><span class="nav-icon">${demoIcon(iconForRoute(hash))}</span>${label}</a>`;
+const demoIcon=(name,size=21)=>{
+ const paths={home:'m3 10 9-7 9 7v10H3z M9 21v-7h6v7',food:'M4 3v11m4-11v11M4 9h4m-2 5v7M14 3v18M20 3c-4 2-5 8-3 12h3',dumbbell:'M3 8v8M6 6v12M18 6v12M21 8v8M6 12h12',calendar:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',chart:'M4 20v-9M10 20V5M16 20v-8M22 20V9',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0',users:'M9 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 21a6 6 0 0 1 12 0M17 7a3 3 0 0 1 0 6M18 16a6 6 0 0 1 4 5',video:'M2 5h15v14H2zM17 10l5-3v10l-5-3',book:'M12 6c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v15',check:'m4 12 5 5 11-11',layers:'m12 3 10 6-10 6L2 9zM2 14l10 6 10-6',arrow:'m15 18-6-6 6-6',sparkles:'m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z',target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10',weight:'M3 8v8M6 6v12M18 6v12M21 8v8M6 12h12'};
+ return `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]||paths.sparkles}"/></svg>`;
+};
+const iconForRoute=(link)=>link.includes('library')?'book':link.includes('reviews')||link.includes('videos')?'video':link.includes('meals')?'food':link.includes('workouts')||link.includes('editor')?'dumbbell':link.includes('progress')?'chart':link.includes('checkin')?'calendar':link.includes('profile')||link.includes('student')&&state.role==='coach'?'user':'home';
+const demoFoodSvg=()=>`<svg class="v2-food-illustration" aria-hidden="true" viewBox="0 0 180 180" width="165" height="165" fill="none"><ellipse cx="90" cy="106" rx="76" ry="65" fill="#D3B0A2" opacity=".25"/><ellipse cx="90" cy="93" rx="74" ry="62" fill="#FFF"/><ellipse cx="90" cy="93" rx="62" ry="51" fill="#F6E8D4"/><path d="M32 91c6-26 19-39 38-32 9 4 12 19 26 18 21-2 34 1 46 18-9 26-37 39-70 29-28-8-44-19-40-33Z" fill="#83A76D"/><path d="M41 81c6-20 24-27 37-17 8 7 12 16 20 15 11-2 19 7 25 20-15 13-28 16-45 8-15-7-28-7-37-26Z" fill="#C7D17D"/><ellipse cx="68" cy="98" rx="17" ry="14" fill="#E8A04D"/><ellipse cx="107" cy="81" rx="20" ry="16" fill="#D5735F"/><ellipse cx="116" cy="110" rx="17" ry="13" fill="#F3C66D"/><circle cx="66" cy="75" r="5" fill="#F4E3A8"/><circle cx="131" cy="97" r="7" fill="#FAE1B2"/><path d="m56 102 24 10m16-33 16 14m-23 20 21-7" stroke="#62925A" stroke-width="5" stroke-linecap="round"/></svg>`;
+const demoWeightSvg=()=>`<svg aria-hidden="true" viewBox="0 0 120 120" width="130" height="130" fill="none"><g transform="rotate(-18 60 60)"><rect x="24" y="53" width="72" height="14" rx="6" fill="#6041AC"/><rect x="17" y="37" width="14" height="45" rx="6" fill="#39266C"/><rect x="34" y="43" width="14" height="33" rx="6" fill="#A88CE6"/><rect x="72" y="43" width="14" height="33" rx="6" fill="#A88CE6"/><rect x="90" y="37" width="14" height="45" rx="6" fill="#39266C"/></g></svg>`;
+
+function layout(content){
+ const coach=state.role==='coach';const links=coach?[
+  ['داشبورد','#coach','◫'],['پروفایل شاگرد','#coach/student','◉'],['برنامه‌ساز','#coach/editor','▤'],['کتابخانه','#coach/library','▦'],['بازخورد ویدیو','#coach/reviews','▷']
+ ]:[['خانه','#student','⌂'],['برنامه غذایی','#student/meals','♧'],['برنامه تمرینی','#student/workouts','◇'],['چک‌این','#student/checkin','✓'],['پیشرفت','#student/progress','▥'],['ویدیوها','#student/videos','▷'],['پروفایل','#student/profile','◉']];
+ return `<div class="preview-banner">نسخه نمایشی FitFlow · داده‌های ساختگی در مرورگر ذخیره می‌شوند · <b>این بخش لاگین واقعی یا فضای امن نگهداری اطلاعات نیست.</b></div><div class="preview-grid">
+ <aside class="preview-sidebar"><div class="preview-logo"><span class="brand"><span class="brand-mark">✦</span> FitFlow</span><p class="muted small-text">${coach?'پنل مربی':'فضای شخصی شاگرد'}</p></div><nav class="nav-links vertical">${links.map(x=>navItem(...x)).join('')}</nav><div class="preview-sidefoot">✦ این دمو برای بررسی فلو و طراحی ساخته شده. در پروژه اصلی، ورود و داده‌ها به Supabase متصل می‌شوند.</div></aside>
+ <div class="preview-main"><header class="preview-top"><div class="row"><span class="preview-avatar">${coach?'م':'ش'}</span><div><b>${coach?E(state.coach):E(state.student)}</b><small style="display:block">${coach?'مربی':'شاگرد'} · نسخه آزمایشی</small></div></div><div class="preview-btns">${btn('تغییر نقش','switch-role','secondary small')}${btn('بازنشانی دمو','reset-demo','quiet small')}</div></header>
+ <div class="preview-body">${content}</div><div class="preview-footer">FitFlow — دمو تعاملی. صرفاً جهت مشاهده تجربه کاربری و تست اولیه.</div></div></div><nav class="preview-mobile-tabs" aria-label="ناوبری موبایل">${(coach?[links[0],links[1],links[2],links[3],links[4]]:[links[0],links[1],links[2],links[4],links[6]]).map(x=>`<a href="${x[1]}" class="${location.hash===x[1]||location.hash.startsWith(x[1]+'/')?'active':''}" ${location.hash===x[1]?'aria-current="page"':''}><span aria-hidden="true">${demoIcon(iconForRoute(x[1]),22)}</span><small>${x[0]}</small></a>`).join('')}</nav>`;
+}
+const banner=(title,desc,emoji='✨')=>`<div class="preview-hero"><div><span class="hero-chip">FITFLOW</span><h1>${title}</h1><p>${desc}</p></div><span class="symbol">${emoji}</span></div>`;
+const headline=(title,desc,extra='')=>`<div class="headline"><div><span class="eyebrow">FitFlow workspace</span><h1>${title}</h1><p>${desc}</p></div>${extra}</div>`;
+const mealHtml=(f,editable=false)=>`<div class="demo-meal"><div class="row between"><b>${E(f.name)}</b>${f.cap?pill('حداکثر '+f.cap+' بار در هفته','orange'):''}</div><p><b>مقدار:</b> ${E(f.portion)}</p>${f.recipe?`<p>${E(f.recipe)}</p>`:''}${f.instagram&&validUrl(f.instagram)?`<a href="${E(validUrl(f.instagram))}" target="_blank" rel="noopener noreferrer">پست مربی ↗</a>`:''}${editable?`<div class="preview-btns">${btn('ویرایش','edit-meal','secondary small',`data-id="${E(f.id)}"`)}${btn('حذف','delete-meal','danger small',`data-id="${E(f.id)}"`)}</div>`:''}</div>`;
+
+const availableWorkoutDays=()=>{const p=latestPublished();return p?[...new Set(p.exercises.map(x=>x.day))].sort((a,b)=>a-b):[]};
+function activeCatalog(mode){const starter=mode==='food'?builtInCatalog.foods:builtInCatalog.exercises;
+ const mine=mode==='food'?state.foodsLibrary:state.workoutsLibrary;
+ const own=mine.map(x=>mode==='food'?{id:x.id,name:x.name,meal_type:x.meal_type||'lunch',portion:x.portion,instructions:x.instructions,source:'mine'}:{id:x.id,name_fa:x.name,name_en:x.en,instructions:x.tips,category:x.category||'main',video_url:x.video||null,source:'mine',sets:3,reps:'۱۰–۱۲'});
+ return [...(state.catalogSource==='mine'?[]:starter.map(x=>({...x,source:'starter'}))),...(state.catalogSource==='starter'?[]:own)];}
+function catalogResults(mode){const term=(state.catalogQuery||'').trim().toLowerCase();const group=state.catalogGroup||'all';
+ const rows=activeCatalog(mode).filter(x=>{
+  const haystack=[x.name,x.name_fa,x.name_en,x.muscle,x.equipment].join(' ').toLowerCase();
+  return (!term||haystack.includes(term))&&(group==='all'||(mode==='food'?x.meal_type===group||x.source==='mine':x.muscle===group||x.source==='mine'));
+ });
+ return `<div class="row between"><b>${rows.length} مورد پیدا شد</b>${pill(mode==='food'?'غذاهای آماده':'حرکات آماده')}</div><div class="demo-catalog-results">${rows.map(x=>`<div class="demo-catalog-item"><div class="row"><span class="demo-catalog-emoji">${mode==='food'?E(x.icon||'🍽️'):'🏋️'}</span><div><b>${E(mode==='food'?x.name:x.name_fa)}</b><small>${E(mode==='food'?x.portion:(x.name_en||'')+' · '+(x.muscle||''))}</small></div></div><button class="secondary small" data-action="${mode==='food'?'pick-catalog-food':'pick-catalog-exercise'}" data-id="${E(x.id)}" data-source="${E(x.source)}">انتخاب +</button></div>`).join('')||'<div class="empty">موردی پیدا نشد. مورد اختصاصی بساز.</div>'}</div>`;
+}
+function catalogUI(mode){const food=mode==='food';const cats=food?mealTypes.map(x=>[x[0],x[1]]):[...new Set(builtInCatalog.exercises.map(x=>x.muscle))].map(x=>[x,x]);
+ return `<div class="demo-catalog"><div class="row between"><h3>${food?'🍽 کتابخانه ۴۹ غذا':'🏋️ کتابخانه ۶۸ حرکت'}</h3>${pill('آماده + شخصی')}</div><div class="demo-catalog-controls"><label>جست‌وجو<input type="search" data-change="catalog-search" value="${E(state.catalogQuery||'')}" placeholder="${food?'مرغ، اوتمیل، عدسی...':'پرس، اسکوات، Dumbbell...'}"/></label><label>دسته<select data-change="catalog-group"><option value="all">همه</option>${cats.map(x=>`<option value="${E(x[0])}" ${state.catalogGroup===x[0]?'selected':''}>${E(x[1])}</option>`).join('')}</select></label><label>منبع<select data-change="catalog-source"><option value="all" ${state.catalogSource==='all'?'selected':''}>همه</option><option value="starter" ${state.catalogSource==='starter'?'selected':''}>آماده FitFlow</option><option value="mine" ${state.catalogSource==='mine'?'selected':''}>کتابخانه من</option></select></label></div><div id="catalog-results">${catalogResults(mode)}</div><div class="preview-note">نمونه‌های آماده برای شروع سریع‌اند. مقدار غذا و ست‌ها باید توسط مربی برای هر شاگرد تأیید شوند.</div></div>`;}
+function exerciseVideo(w){if(w.video&&validUrl(w.video))return `<a href="${E(validUrl(w.video))}" target="_blank" rel="noopener noreferrer">▶ مشاهده ویدیوی آموزشی معتبر ↗</a>`;
+ return '<div class="preview-note">ویدیوی تأییدشده این حرکت هنوز ثبت نشده؛ مربی می‌تونه لینک آموزش خودش رو اضافه کنه.</div>';}
+
+function login(){return `<div class="preview-login"><section class="auth-card"><div class="brand"><span class="brand-mark">✦</span> FitFlow</div><span class="eyebrow">FITFLOW / YOUR SPACE</span><h1>یه قدم تازه،<br/>به سبک خودت.</h1><p class="muted">این پیش‌نمایش تعاملیه؛ برای بررسی فلوها یکی از دو نقش رو انتخاب کن.</p><button class="login-option" data-action="login-student"><span>${demoIcon('user',28)}</span><div><b>ورود به فضای شاگرد</b><small>غذاها، تمرین، تقویم اختیاری و پیگیری پیشرفت</small></div>${demoIcon('arrow')}</button><button class="login-option" data-action="login-coach"><span>${demoIcon('users',28)}</span><div><b>ورود به استودیو مربی</b><small>برنامه‌ساز روزبه‌روز، کتابخانه و مدیریت شاگردها</small></div>${demoIcon('arrow')}</button><div class="preview-note">این دمو ورود امن واقعی ندارد و اطلاعاتش ساختگی است. احراز هویت نسخه Next.js از طریق Supabase انجام می‌شود.</div></section></div>`}
+function coachHome(){const p=program();const stats=[['شاگردهای من','۱','پروفایل متصل','users'],['برنامه‌های ساخته‌شده',state.programs.length,'تاریخچه نسخه‌ها','book'],['پیش‌نویس‌ها',state.programs.filter(x=>x.status==='draft').length,'قابل ویرایش','layers'],['ویدیوی در انتظار',state.videos.filter(x=>!x.feedback).length,'نیازمند بازخورد','video']];return layout(`<div class="v2-demo-coach">
+ <div class="v2-demo-head"><div><span class="eyebrow">COACH STUDIO / FITFLOW</span><h1>صبح بخیر، مربی ✳</h1><p>برنامه‌ها، شاگردها و کارهای امروزت در یک نمای مرتب.</p></div><span class="v2-demo-tag">${demoIcon('sparkles',15)} فضای مدیریت</span></div>
+ <section class="v2-demo-hero"><div><span class="v2-demo-kicker">FITFLOW STUDIO</span><h2>زمانت برای مربیگریه،<br/>نه فایل‌های تکراری.</h2><p>از کتابخانه انتخاب کن، مقادیر رو اختصاصی کن و برنامه ماه قبل رو به‌جای ساختن دوباره کپی کن.</p><div class="v2-demo-actions"><a href="#coach/library" class="button light">${demoIcon('book',17)} کتابخانه مربی</a><a href="#coach/editor" class="button outline-white">${demoIcon('dumbbell',17)} برنامه‌ساز</a></div></div><div class="v2-demo-hero-art" aria-hidden="true">${demoWeightSvg()}</div></section>
+ <section class="v2-demo-metrics">${stats.map(x=>`<div class="v2-demo-metric"><span class="v2-demo-metric-icon">${demoIcon(x[3],22)}</span><div><small>${x[0]}</small><strong>${x[1]}</strong></div></div>`).join('')}</section>
+ <div class="v2-demo-section-head"><h2>شاگردهای من</h2>${btn('+ دعوت شاگرد','invite','secondary small')}</div>
+ <section class="preview-card"><table class="preview-table"><thead><tr><th>شاگرد</th><th>برنامه جاری</th><th>وضعیت</th><th></th></tr></thead><tbody><tr><td><b>${E(state.student)}</b></td><td>${E(latestPublished()?.title||'—')}</td><td>${statusP(p.status)}</td><td><a class="button secondary small" href="#coach/student">مشاهده ${demoIcon('arrow',16)}</a></td></tr></tbody></table></section>
+ <div class="v2-demo-quick-grid preview-section"><a class="v2-demo-quick" href="#coach/editor"><span class="v2-demo-quick-icon">${demoIcon('dumbbell',22)}</span><span><b>برنامه‌ساز روزبه‌روز</b><small>از کتابخانه انتخاب کن و تمرین هر روز رو جدا ببند</small></span><span class="v2-demo-quick-arrow">${demoIcon('arrow')}</span></a><a class="v2-demo-quick" href="#coach/reviews"><span class="v2-demo-quick-icon">${demoIcon('video',22)}</span><span><b>ویدیوهای شاگرد</b><small>اجرای حرکات رو ببین و بازخورد خصوصی بده</small></span><span class="v2-demo-quick-arrow">${demoIcon('arrow')}</span></a></div>
+ </div>`)}
+function coachStudent(){const cs=state.checkins,now=cs.at(-1),prev=cs.at(-2);return layout(headline(E(state.student),'پروفایل دائمی، گزارش تغییرات و تاریخچه برنامه‌ها.')+
+ `<div class="preview-summary">${[['وزن ماه قبل',(prev?.weight??'—')+' kg','از چک‌این قبلی'],['وزن جدید',(now?.weight??'—')+' kg','چک‌این جاری'],['تغییر وزن',prev?((now.weight-prev.weight).toFixed(1)+' kg'):'—','مقایسه دو ماه'],['جلسات هفتگی',now?.weekly??'—','خوداظهاری شاگرد']].map(x=>`<div class="preview-card"><small>${x[0]}</small><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('')}</div>
+ <div class="preview-form-cols"><div class="preview-card"><h2>پروفایل پایه</h2>${[['سن',state.profile.age],['قد',state.profile.height+' سانتی‌متر'],['هدف',state.profile.goal],['سابقه تمرین',state.profile.experience],['جلسات',state.profile.weekly],['محل تمرین',state.profile.location],['خواب',state.profile.sleep+' ساعت'],['آسیب یا محدودیت',state.profile.injuries],['غذا / حساسیت',state.profile.allergies],['دارو',state.profile.medications]].map(x=>`<div class="row between profile-row"><span class="muted">${x[0]}</span><b>${E(x[1])}</b></div>`).join('')}</div>
+ <div class="preview-card"><h2>تغییرات ثبت‌شده</h2>${cs.slice().reverse().map(c=>`<div class="item"><div><b>${E(c.month)}</b><small>وزن: ${E(c.weight)} کیلوگرم · ${E(c.weekly)} جلسه</small><small>${E(c.note)}</small></div>${pill('ثبت‌شده','green')}</div>`).join('')}<p class="muted">مربی لازم نیست پرسشنامه ماه اول رو دوباره جمع‌آوری کنه.</p></div></div>
+ <section class="preview-card preview-section"><div class="row between"><h2>تاریخچه برنامه‌ها</h2>${btn('+ کپی و ساخت ماه بعد','new-program')}</div>${state.programs.slice().reverse().map(p=>`<div class="item"><div><b>${E(p.title)}</b><small>${p.meals.length} غذا · ${p.exercises.length} حرکت</small></div><div class="row">${statusP(p.status)}${btn('باز کردن','open-program','secondary small',`data-id="${E(p.id)}"`)}</div></div>`).join('')}</section>`)}
+function coachWorkoutBuilder(p,editable,selectedEx,catExercise,w){
+ const active=Number(state.workoutDay||0),opened=state.workoutDayOpen===true;
+ const maxExisting=Math.max(-1,...p.exercises.map(x=>Number(x.day)));
+ const available=Array.from({length:Math.min(7,Math.max(1,maxExisting+2))},(_,i)=>i);
+ const sessionExercises=p.exercises.filter(x=>Number(x.day)===active);
+ const dayCards=available.map(n=>{
+  const count=p.exercises.filter(x=>Number(x.day)===n).length,isActive=opened&&active===n;
+  return `<button type="button" class="demo-day-card ${isActive?'selected':''}" data-action="select-workout-day" data-day="${n}" aria-expanded="${isActive}"><span class="demo-day-number">${n+1}</span><span><b>روز تمرینی ${n+1}</b><small>${count?`${count} حرکت ثبت‌شده`:'روز جدید · بدون حرکت'}</small></span><span class="demo-day-link">${isActive?'در حال ویرایش':'باز کردن ←'}</span></button>`;
+ }).join('');
+ const actions=`<div class="preview-btns">${btn('بستن روز','close-workout-day','secondary small')}${active<6?btn(`بستن و شروع روز ${active+2} ←`,'next-workout-day','small'):''}</div>`;
+ return `<div class="preview-section"><section class="preview-card"><div class="row between"><div><h2>۱. انتخاب روز تمرینی</h2><p class="muted">اول یک روز را باز کن، حرکات را از کتابخانه اضافه کن، بعد روز را ببند و برو روز بعد.</p></div>${pill(p.exercises.length+' حرکت در کل برنامه')}</div><div class="demo-day-grid">${dayCards}</div></section>
+ ${!opened?`<section class="preview-card demo-day-empty preview-section"><h2>اول روز تمرین را انتخاب کن</h2><p class="muted">هر روز جداگانه و قابل ویرایش است؛ هیچ حرکتی با بستن روز حذف نمی‌شود.</p>${btn('شروع روز تمرینی '+(available[0]+1),'select-workout-day','',`data-day="${available[0]}"`)}</section>`:
+ `<div class="preview-card preview-section demo-day-heading"><div><small class="muted">۲. اضافه‌کردن حرکت‌ها</small><h2>روز تمرینی ${active+1}</h2><p class="muted">${sessionExercises.length} حرکت ثبت شده · با افزودن هر حرکت، همان لحظه ذخیره می‌شود.</p></div>${actions}</div>
+ <div class="demo-builder-grid preview-section"><section class="preview-card"><div class="row between"><h2>حرکات روز ${active+1}</h2>${pill(sessionExercises.length+' حرکت')}</div>${sessionExercises.map((x,i)=>`<div class="demo-meal"><div class="row between"><b>${i+1}. ${E(x.name)}</b>${pill(x.sets+' ست × '+x.reps)}</div><p>${E(x.en)} · ${E(x.tips)}</p>${editable?`<div class="preview-btns">${btn('ویرایش','edit-exercise','secondary small',`data-id="${E(x.id)}"`)}${btn('حذف','delete-exercise','danger small',`data-id="${E(x.id)}"`)}</div>`:''}</div>`).join('')||'<p class="muted">برای این روز هنوز حرکتی ثبت نشده. از کتابخانه انتخاب کن.</p>'}</section>
+ <section class="preview-card"><h2>${selectedEx?'ویرایش حرکت':catExercise?'تنظیم حرکت انتخابی':`انتخاب حرکت برای روز ${active+1}`}</h2>${editable?`${!selectedEx?catalogUI('exercise'):''}<form data-form="exercise" class="stack section-sm"><div class="preview-note">این حرکت به <b>روز تمرینی ${active+1}</b> اضافه می‌شود.</div><div class="form-grid"><label>نام فارسی<input name="name" required value="${E(w?.name||'')}" placeholder="یا حرکت اختصاصی بنویس"/></label><label>نام انگلیسی<input name="en" dir="ltr" value="${E(w?.en||'')}"/></label><label>بخش تمرین<select name="category">${[['warmup','گرم‌کردن'],['mobility','اصلاحی'],['main','اصلی'],['cooldown','سردکردن']].map(x=>`<option value="${x[0]}" ${x[0]===(w?.category||'main')?'selected':''}>${x[1]}</option>`).join('')}</select></label><label>ست<input type="number" min="1" max="20" name="sets" value="${E(w?.sets||3)}" required/></label><label>تکرار / زمان<input name="reps" required value="${E(w?.reps||'۱۰–۱۲')}"/></label></div><label>نکات اجرای صحیح<textarea name="tips" rows="2">${E(w?.tips||'')}</textarea></label><label>لینک ویدیو (اختیاری)<input name="video" type="url" dir="ltr" value="${E(w?.video||'')}" placeholder="https://..."/></label>${!selectedEx?'<label class="check-row"><input name="saveLibrary" type="checkbox"/> این حرکت اختصاصی را در کتابخانه من هم ذخیره کن</label>':''}<div class="preview-btns"><button>${selectedEx?'ثبت ویرایش':`افزودن به روز ${active+1}`}</button>${selectedEx||catExercise?btn('شروع از صفر','clear-exercise','secondary small'):''}</div></form>`:'<p class="muted">برای ویرایش، برنامه جدید بساز.</p>'}</section></div>
+ <section class="preview-card preview-section demo-day-heading"><div><b>حرکات روز ${active+1} تمام شد؟</b><p class="muted">نیازی به ذخیره مجدد نیست؛ حرکت‌ها به‌صورت مستقل ذخیره شده‌اند.</p></div>${actions}</section>`}
+ </div>`;
+}
+function editor(){const p=program(),editable=p.status==='draft';const selected=state.editMeal?p.meals.find(f=>f.id===state.editMeal):null;
+ const selectedEx=state.editExercise?p.exercises.find(f=>f.id===state.editExercise):null;
+ const catFood=activeCatalog('food').find(x=>x.id===state.selectedFoodCatalog);
+ const catExercise=activeCatalog('exercise').find(x=>x.id===state.selectedExerciseCatalog);
+ const f=selected|| (catFood?{type:catFood.meal_type||'lunch',name:catFood.name,portion:catFood.portion,recipe:catFood.instructions,instagram:catFood.instagram_url||'',cap:0}:null);
+ const w=selectedEx|| (catExercise?{day:state.workoutDay||0,name:catExercise.name_fa,en:catExercise.name_en,sets:catExercise.sets||3,reps:catExercise.reps||'۱۰–۱۲',tips:catExercise.instructions,video:catExercise.video_url||'',category:catExercise.category||'main'}:null);
+ return layout(headline(E(p.title),'کتابخانه آماده، تنظیم مقدار و ست و تکرار، و افزودن موارد اختصاصی.',statusP(p.status))+
+ `<div class="preview-card"><div class="row between"><div><b>برنامه‌ساز سریع مربی</b><p class="muted">از بین غذاها و حرکات انتخاب کن؛ مقدار، روز، ست، تکرار و نکات رو برای این شاگرد تنظیم کن.</p></div><div class="preview-btns">${btn('کپی برای ماه بعد','new-program','secondary small')}${editable?btn('انتشار برای شاگرد','publish-program','small'):''}</div></div><div class="preview-tabs"><button class="${(state.editorTab||'food')==='food'?'active':''}" data-action="editor-tab" data-tab="food">🍽 برنامه غذایی · ${p.meals.length}</button><button class="${state.editorTab==='exercise'?'active':''}" data-action="editor-tab" data-tab="exercise">🏋️ برنامه تمرینی · ${p.exercises.length}</button></div></div>
+ ${(state.editorTab||'food')==='food'?`<div class="demo-builder-grid preview-section"><section class="preview-card"><h2>غذاهای مجاز شاگرد</h2>${p.meals.map(x=>mealHtml(x,editable)).join('')||'<div class="empty">هنوز موردی انتخاب نکردی.</div>'}</section><section class="preview-card"><h2>${selected?'ویرایش غذا':catFood?'تنظیم غذای انتخابی':'انتخاب غذای آماده'}</h2>${editable?`${!selected?catalogUI('food'):''}<form data-form="food" class="stack section-sm"><div class="form-grid"><label>وعده<select name="type">${mealTypes.map(x=>`<option value="${x[0]}" ${x[0]===(f?.type||'lunch')?'selected':''}>${x[1]}</option>`).join('')}</select></label><label>نام غذا<input name="name" required value="${E(f?.name||'')}" placeholder="یا غذای اختصاصی وارد کن"/></label><label>مقدار مجاز اختصاصی<input name="portion" required value="${E(f?.portion||'')}" placeholder="مقدار تأییدشده مربی"/></label><label>حداکثر مصرف در هفته<input name="cap" type="number" min="1" max="7" value="${E(f?.cap||'')}" placeholder="اختیاری"/></label></div><label>دستور پخت<textarea name="recipe" rows="2">${E(f?.recipe||'')}</textarea></label><label>لینک ریلز مربی<input name="instagram" dir="ltr" type="url" value="${E(f?.instagram||'')}" placeholder="https://instagram.com/reel/..."/></label><label class="check-row"><input name="saveLibrary" type="checkbox"/> این غذا را برای برنامه‌های بعدی در کتابخانه شخصی هم ذخیره کن</label><div class="preview-btns"><button>${selected?'ثبت ویرایش':'افزودن به برنامه'}</button>${selected||catFood?btn('شروع از صفر','clear-food','secondary small'):''}</div></form>`:'<p class="muted">برای ویرایش، برنامه جدید بساز.</p>'}</section></div>`:
+ coachWorkoutBuilder(p,editable,selectedEx,catExercise,w)}`)}
+
+function library(){return layout(headline('کتابخانه مشترک مربی','موارد پرتکرار رو یک بار تعریف کن و در برنامه‌های بعدی استفاده کن.')+
+ `<div class="preview-form-cols"><section class="preview-card"><h2>غذاها (${state.foodsLibrary.length})</h2>${state.foodsLibrary.map(x=>`<div class="item"><div><b>${E(x.name)}</b><small>${E(x.portion)}</small></div>${btn('استفاده در برنامه','use-library-food','secondary small',`data-id="${x.id}"`)}</div>`).join('')}<form data-form="library-food" class="stack section-sm"><h3>غذای جدید</h3><label>نام غذا<input name="name" required /></label><label>مقدار پیش‌فرض<input name="portion" /></label><label>دستور پخت<textarea name="instructions" rows="2"></textarea></label><button>ذخیره در کتابخانه</button></form></section>
+ <section class="preview-card"><h2>حرکت‌ها (${state.workoutsLibrary.length})</h2>${state.workoutsLibrary.map(x=>`<div class="item"><div><b>${E(x.name)}</b><small>${E(x.en)}</small></div>${btn('استفاده در برنامه','use-library-exercise','secondary small',`data-id="${x.id}"`)}</div>`).join('')}<form data-form="library-exercise" class="stack section-sm"><h3>حرکت جدید</h3><label>نام فارسی<input name="name" required /></label><label>نام انگلیسی<input name="en"/></label><label>نکات اجرای صحیح<textarea name="tips" rows="2"></textarea></label><button>ذخیره در کتابخانه</button></form></section></div>`)}
+function coachReviews(){return layout(headline('بازخورد ویدیویی','شاگردها اجرای حرکتشون رو ارسال می‌کنند و مربی پاسخ می‌دهد.')+
+ `${!state.videos.length?'<div class="preview-card empty">هنوز ویدیویی دریافت نشده. از نقش شاگرد یک ویدیوی نمایشی ثبت کن.</div>':state.videos.slice().reverse().map(v=>`<div class="preview-card preview-section"><div class="row between"><h3>${E(v.exercise)} · ${E(state.student)}</h3>${pill(v.feedback?'بازخورد ثبت شد':'در انتظار بررسی',v.feedback?'green':'orange')}</div><p>${E(v.note)}</p><div class="preview-note">در دمو فقط نام فایل و درخواست ذخیره می‌شود؛ ویدیو به سرور آپلود نمی‌شود. نسخه واقعی آپلود خصوصی دارد.</div><p class="muted">فایل: ${E(v.file)}</p><form class="stack section-sm" data-form="feedback" data-id="${E(v.id)}"><label>بازخورد مربی<textarea name="feedback" rows="2" required>${E(v.feedback??'')}</textarea></label><button>ثبت بازخورد</button></form></div>`).join('')}`)}
+function studentHome(){const p=latestPublished(),sessions=p?new Set(p.exercises.map(x=>x.day)).size:0;return layout(`<div class="v2-demo-student">
+ <div class="v2-demo-head"><div><span class="eyebrow">YOUR SPACE / FITFLOW</span><h1>سلام، ${E(state.student.split(' ')[0])} ✳</h1><p>هر روز، یک قدم با برنامه خودت.</p></div><span class="v2-demo-tag">${demoIcon('check',15)} برنامه شخصی</span></div>
+ <section class="v2-demo-hero"><div><span class="v2-demo-kicker">● ${p?'برنامه فعال':'در انتظار برنامه'}</span><h2>${p?'هر روز یک قدم،<br/>به سبک خودت.':'برنامه‌ات در راهه.'}</h2><p>${p?E(p.title)+' · غذاها و جلسه‌های تمرینی در دسترس تو هستن. چیدن تقویم هفتگی کاملاً اختیاریه.':'بعد از انتشار برنامه مربی، همه گزینه‌ها اینجا نمایش داده می‌شن.'}</p><div class="v2-demo-actions"><a href="#student/workouts" class="button light">${demoIcon('dumbbell',16)} تمرین‌ها</a><a href="#student/meals" class="button outline-white">${demoIcon('food',16)} غذاهای مجاز</a></div></div><div class="v2-demo-hero-art" aria-hidden="true">${demoFoodSvg()}</div></section>
+ <section class="v2-demo-metrics"><div class="v2-demo-metric"><span class="v2-demo-metric-icon">${demoIcon('target')}</span><div><small>آخرین وزن ثبت‌شده</small><strong>${E(state.checkins.at(-1)?.weight??'—')} <span style="font-size:12px">kg</span></strong></div></div><div class="v2-demo-metric"><span class="v2-demo-metric-icon">${demoIcon('food')}</span><div><small>گزینه غذایی مجاز</small><strong>${p?.meals.length??0}</strong></div></div><div class="v2-demo-metric"><span class="v2-demo-metric-icon">${demoIcon('dumbbell')}</span><div><small>جلسه تمرینی</small><strong>${sessions}</strong></div></div></section>
+ <div class="v2-demo-section-head"><h2>برنامه‌های من</h2><small>هرچی لازم داری، یک جا</small></div><section class="v2-demo-feature-grid"><a class="v2-demo-feature" href="#student/meals"><div class="v2-demo-feature-copy"><span class="v2-demo-feature-label">NUTRITION / 01</span><h3>برنامه غذایی</h3><p>غذاهای مجاز، دستور پخت و تقویم اختیاری هفته</p><strong>مشاهده غذاها ${demoIcon('arrow',15)}</strong></div><span class="v2-demo-feature-art">${demoFoodSvg()}</span></a><a class="v2-demo-feature workout" href="#student/workouts"><div class="v2-demo-feature-copy"><span class="v2-demo-feature-label">TRAINING / 02</span><h3>برنامه تمرینی</h3><p>حرکات هر روز، آموزش و ارسال ویدیو به مربی</p><strong>شروع تمرین ${demoIcon('arrow',15)}</strong></div><span class="v2-demo-feature-art">${demoWeightSvg()}</span></a></section>
+ <div class="v2-demo-section-head"><h2>دسترسی سریع</h2></div><section class="v2-demo-quick-grid"><a class="v2-demo-quick" href="#student/checkin"><span class="v2-demo-quick-icon">${demoIcon('calendar')}</span><span><b>چک‌این ماهانه</b><small>فقط تغییراتت رو ثبت کن</small></span><span class="v2-demo-quick-arrow">${demoIcon('arrow')}</span></a><a class="v2-demo-quick" href="#student/videos"><span class="v2-demo-quick-icon">${demoIcon('video')}</span><span><b>بررسی فرم حرکت</b><small>ارسال ویدیو و دریافت بازخورد مربی</small></span><span class="v2-demo-quick-arrow">${demoIcon('arrow')}</span></a></section>
+ </div>`)}
+function studentMeals(){const p=latestPublished();if(!p)return layout('<div class="empty">برنامه منتشرشده‌ای وجود ندارد.</div>');const chosen=Object.keys(state.selection||{}).length;
+ return layout(headline('برنامه کلی غذایی من','همه گزینه‌های تأییدشده مربی، بدون نیاز به چیدن هفته.',`<a class="button secondary" href="#student/meals/week">${chosen?'🗓 مشاهده برنامه غذایی هفته':'🗓 اگه خواستی غذای هفته‌ات رو بچین'}</a>`)+
+ `<div class="preview-note">هر وعده چند گزینه مجاز دارد. تو می‌تونی بدون تقویم هفتگی از آن‌ها استفاده کنی. مقدارها فقط از طرف مربی تأیید می‌شن.</div><div class="preview-food-list preview-section">${mealTypes.filter(t=>p.meals.some(f=>f.type===t[0])).map(t=>`<section class="preview-card"><h3>${t[1]}</h3>${p.meals.filter(f=>f.type===t[0]).map(f=>mealHtml(f)).join('')}</section>`).join('')}</div>`)}
+function studentMealWeek(){const p=latestPublished();if(!p)return layout('<div class="empty">برنامه‌ای وجود ندارد.</div>');const d=Number(state.day||0);const saved=state.selection||{};const editing=Boolean(state.mealWeekEditing);const draft=state.mealWeekDraft||{};const chosen=Object.keys(saved).length;
+ const title=headline('برنامه غذایی هفته من','اختیاری؛ غذاها و اندازه هر وعده را فقط مربی تعیین می‌کند.',`<a class="button secondary" href="#student/meals">← برنامه کلی غذا</a>`);
+ if(!editing&&!chosen)return layout(title+`<section class="preview-card demo-week-empty"><span class="demo-week-empty-icon">🗓️</span><h2>هنوز برای این هفته برنامه غذایی نچیدی</h2><p class="muted">اگه دوست داری، از بین غذاهای تأییدشده مربی وعده‌های هفته‌ات رو انتخاب کن. برنامه‌ریزی اختیاریه.</p>${btn('چیدن برنامه این هفته','start-meal-week','primary')}</section>`);
+ if(!editing){return layout(title+`<section class="preview-card"><div class="row between"><div><span class="pill green">برنامه ذخیره‌شده</span><h2>غذاهای این هفته</h2><p class="muted">${chosen} وعده انتخاب کردی؛ هر زمان خواستی می‌تونی ویرایشش کنی.</p></div>${btn('✎ ویرایش برنامه','edit-meal-week','secondary')}</div><div class="demo-week-summary">${days.map((day,i)=>{const values=mealTypes.map(t=>({type:t,food:p.meals.find(f=>f.id===saved[i+'|'+t[0]]&&f.type===t[0])})).filter(x=>x.food);return `<div class="demo-week-day"><h3>${day}</h3>${values.length?values.map(({type,food})=>`<div class="demo-week-meal"><small>${type[1]}</small><b>${E(food.name)}</b><small>${E(food.portion)}</small>${food.instagram&&validUrl(food.instagram)?`<a href="${E(validUrl(food.instagram))}" target="_blank" rel="noopener noreferrer">ویدیوی مربی ↗</a>`:''}</div>`).join(''):'<p class="muted">هنوز وعده‌ای انتخاب نشده</p>'}</div>`}).join('')}</div></section>`);}
+ return layout(title+`<section class="preview-card"><div class="row between"><div><h2>چیدن برنامه غذایی هفته</h2><p class="muted">روی هر روز بزن و فقط وعده‌هایی رو که می‌خوای انتخاب کن.</p></div>${pill(Object.keys(draft).length+' وعده انتخابی')}</div><div class="preview-days preview-section">${days.map((x,i)=>`<button class="${d===i?'active':''}" data-action="select-day" data-day="${i}">${x}</button>`).join('')}</div><div class="preview-food-list preview-section">${mealTypes.filter(t=>p.meals.some(f=>f.type===t[0])).map(t=>{const opts=p.meals.filter(f=>f.type===t[0]);const key=d+'|'+t[0],selected=draft[key]||'',item=opts.find(x=>x.id===selected);return `<section class="demo-meal"><b>${t[1]}</b><select data-change="meal-choice" data-day="${d}" data-meal="${t[0]}"><option value="">برای این روز انتخاب نکردم</option>${opts.map(x=>`<option value="${E(x.id)}" ${selected===x.id?'selected':''}>${E(x.name)} — ${E(x.portion)}</option>`).join('')}</select>${item?mealHtml(item):'<p class="muted">می‌تونی خالی بذاری.</p>'}</section>`}).join('')}</div><div class="preview-btns preview-section">${btn('ذخیره برنامه هفته','save-meal-week','primary')}${btn('انصراف','cancel-meal-week','secondary')}</div></section>`)}
+
+function studentWorkouts(){const p=latestPublished();if(!p)return layout('<div class="empty">برنامه‌ای وجود ندارد.</div>');const workoutDays=availableWorkoutDays();return layout(headline('برنامه کلی تمرینی من','هر جلسه را جدا باز کن؛ ست‌ها، آموزش و ویدیوی ارسالی در همان صفحه‌اند.',`<a class="button secondary" href="#student/workouts/week">🗓 چیدن اختیاری هفته تمرینی</a>`)+
+ `<div class="preview-note">جلسه‌های تمرینی توسط مربی مشخص شده‌اند. برنامه هفتگی فقط زمان اجرا را تعیین می‌کند و حرکات را تغییر نمی‌دهد.</div><div class="preview-food-list preview-section">${workoutDays.map(d=>`<a class="preview-card link-inherit" href="#student/workouts/day/${d}"><span class="pill">جلسه ${d+1}</span><h2>تمرین روز ${d+1}</h2><p class="muted">${p.exercises.filter(x=>x.day===d).length} حرکت · ${p.exercises.filter(x=>x.day===d&&x.category==='main').length} حرکت اصلی</p><p>مشاهده تمرین‌ها، نکات اجرا و ارسال ویدیو ↗</p></a>`).join('')}</div>`)}
+function studentWorkoutWeek(){const p=latestPublished();if(!p)return layout('<div class="empty">برنامه‌ای وجود ندارد.</div>');const available=availableWorkoutDays();const selected=state.workoutWeek||{};const editing=Boolean(state.workoutWeekEditing);const draft=state.workoutWeekDraft||{};const count=Object.keys(selected).length;
+ const title=headline('برنامه تمرینی هفته من','اختیاری؛ فقط روز اجرای جلسات مربی رو تعیین می‌کنی.',`<a class="button secondary" href="#student/workouts">← برنامه کلی تمرین</a>`);
+ if(!editing&&!count)return layout(title+`<section class="preview-card demo-week-empty"><span class="demo-week-empty-icon">🏋️</span><h2>هنوز برنامه تمرین این هفته رو نچیدی</h2><p class="muted">اگه دوست داری مشخص کن چه روزهایی کدوم جلسه مربی رو انجام می‌دی. برنامه کلی بدون این مرحله همیشه در دسترسه.</p>${btn('چیدن تمرین‌های این هفته','start-workout-week','primary')}</section>`);
+ if(!editing)return layout(title+`<section class="preview-card"><div class="row between"><div><span class="pill green">برنامه ذخیره‌شده</span><h2>تقویم تمرینی من</h2><p class="muted">${count} جلسه زمان‌بندی شده</p></div>${btn('✎ ویرایش برنامه','edit-workout-week','secondary')}</div><div class="demo-week-summary">${days.map((day,i)=>`<div class="demo-week-day"><h3>${day}</h3>${selected[i]!==undefined?`<div class="demo-week-meal"><b>تمرین روز ${Number(selected[i])+1}</b><small>${p.exercises.filter(x=>Number(x.day)===Number(selected[i])).length} حرکت</small><a href="#student/workouts/day/${Number(selected[i])}">دیدن جزئیات تمرین ↗</a></div>`:'<p class="muted">استراحت / تعیین نشده</p>'}</div>`).join('')}</div></section>`);
+ return layout(title+`<section class="preview-card"><div class="row between"><div><h2>چیدن تمرین‌های هفته</h2><p class="muted">هر جلسه مربی فقط یک بار در هفته انتخاب می‌شه.</p></div>${pill(Object.keys(draft).length+' روز انتخابی')}</div><div class="preview-food-list preview-section">${days.map((day,i)=>`<div class="preview-card"><label>${day}<select data-change="workout-week-choice" data-day="${i}"><option value="">استراحت / بدون تعیین</option>${available.map(d=>`<option value="${d}" ${draft[i]===d?'selected':''}>جلسه ${d+1} · ${p.exercises.filter(x=>x.day===d).length} حرکت</option>`).join('')}</select></label></div>`).join('')}</div><div class="preview-btns preview-section">${btn('ذخیره برنامه هفته','save-workout-week','primary')}${btn('انصراف','cancel-workout-week','secondary')}</div></section>`)}
+
+function studentWorkoutDay(){const p=latestPublished();if(!p)return layout('<div class="empty">برنامه‌ای وجود ندارد.</div>');const route=location.hash.replace(/^#/,'');const day=Number(route.split('/').at(-1));const list=p.exercises.filter(x=>x.day===day);if(!Number.isInteger(day)||!list.length)return studentWorkouts();
+ return layout(headline('تمرین روز '+(day+1),'جزئیات اجرای هر حرکت، آموزش و ثبت عملکرد.',`<a class="button secondary" href="#student/workouts">← برنامه کلی تمرین</a>`)+
+ `<div class="preview-workout">${list.map(w=>`<div class="preview-card"><div class="row between">${pill(w.category==='main'?'حرکت اصلی':w.category==='warmup'?'گرم‌کردن':'حرکت تکمیلی')}${pill(w.sets+' ست × '+w.reps)}</div><h3>${E(w.name)}</h3><p class="muted" dir="ltr">${E(w.en)}</p><div class="note"><b>نکات اجرای صحیح</b><p>${E(w.tips)}</p></div><div class="section-sm">${exerciseVideo(w)}</div><label class="check-row section-sm"><input type="checkbox" data-change="exercise-done" data-id="${E(w.id)}" ${state.workoutLog[w.id]?'checked':''}/> انجام شد (در دمو ذخیره می‌شود)</label><button class="secondary small" data-action="toggle-inline-video" data-id="${E(w.id)}">${state.inlineVideoExercise===w.id?'بستن':'📹 ارسال ویدیوی همین حرکت'}</button>${state.inlineVideoExercise===w.id?`<form class="inline-video-form stack" data-form="video"><input type="hidden" name="exercise" value="${E(w.name)}"/><label>فایل ویدیوی اجرای ${E(w.name)}<input name="file" type="file" accept="video/mp4,video/webm,video/quicktime"/></label><label>سؤال از مربی<textarea name="note" rows="2" placeholder="مثلاً دامنه حرکت در تکرار آخر"></textarea></label><p class="preview-note">در این دمو فقط نام فایل ذخیره می‌شود و ویدیو آپلود نمی‌شود.</p><button>ثبت درخواست نمایشی</button></form>`:''}</div>`).join('')}</div>`)}
+
+function studentCheckin(){const last=state.checkins.at(-1);return layout(headline('چک‌این ماهانه','اطلاعات قبلی رو از اول نمی‌پرسیم؛ فقط موارد جدید رو ثبت کن.')+
+ `<div class="preview-card"><div class="info">پروفایل و پرسشنامه ماه اول ذخیره شده. وزن، تعداد جلسه و تغییر هدف یا محدودیت رو به‌روزرسانی کن.</div><form class="stack section-sm" data-form="checkin"><div class="form-grid"><label>وزن فعلی (کیلوگرم)<input type="number" step="0.1" name="weight" value="${E(last?.weight??'')}" required/></label><label>تعداد جلسات هفته<input type="number" name="weekly" min="0" max="14" value="${E(last?.weekly??3)}"/></label></div><label class="check-row"><input type="checkbox" name="goalChanged"/> هدفم تغییر کرده</label><label>توضیح درباره هدف جدید (در صورت تغییر)<input name="newGoal" placeholder="بدون تغییر"/></label><label class="check-row"><input type="checkbox" name="limitsChanged"/> آسیب، حساسیت یا داروی جدیدی دارم</label><label>جزئیات تغییرات<input name="newLimits" placeholder="اگر چیزی تغییر کرده بنویس"/></label><label>بازخورد درباره برنامه قبلی<textarea name="note" rows="3" placeholder="تمرین‌ها مناسب بودن؟"></textarea></label><button>ثبت چک‌این جدید</button></form></div><section class="preview-card preview-section"><h2>تاریخچه</h2>${state.checkins.slice().reverse().map(c=>`<div class="item"><div><b>${E(c.month)}</b><small>وزن: ${E(c.weight)} کیلوگرم · ${E(c.weekly)} جلسه</small><small>${E(c.note)}</small></div>${pill('ثبت شده','green')}</div>`).join('')}</section>`)}
+function studentProgress(){const weights=state.checkins.map(x=>x.weight);const mn=Math.min(...weights),mx=Math.max(...weights);const done=Object.values(state.workoutLog).filter(Boolean).length;return layout(headline('گزارش پیشرفت من','ثبت‌های خودت در طول دوره؛ بدون تحلیل پزشکی خودکار.')+
+ `<div class="preview-summary">${[['وزن شروع',weights[0]+' kg','چک‌این اولیه'],['وزن اخیر',weights.at(-1)+' kg','آخرین چک‌این'],['تغییر وزن',(weights.at(-1)-weights[0]).toFixed(1)+' kg','در طول دوره'],['تمرین انجام‌شده',done,'حرکت ثبت‌شده']].map(x=>`<div class="preview-card"><small>${x[0]}</small><strong>${E(x[1])}</strong><small>${x[2]}</small></div>`).join('')}</div><div class="preview-card"><h2>روند وزن ثبت‌شده</h2><div class="weight-bars">${weights.map((v,i)=>`<div class="weight-bar"><strong>${E(v)}</strong><div class="weight-bar-track"><div style="height:${Math.max(13,((v-mn)/(mx-mn||1)*75+18))}%"></div></div><small>ماه ${i+1}</small></div>`).join('')}</div><p class="muted">نمودار فقط از وزن‌های ثبت‌شده ساخته شده؛ نتیجه پزشکی یا پیش‌بینی نیست.</p></div>`)}
+function studentProfile(){const p=state.profile;return layout(headline('پروفایل و پرسشنامه اولیه','اطلاعات پایه یک بار ذخیره می‌شوند و ماه‌های بعد تغییرات رو ثبت می‌کنی.')+
+ `<form class="preview-card stack" data-form="profile"><div class="form-grid">${[['name','نام و نام خانوادگی'],['age','سن'],['height','قد (cm)'],['weight','وزن اولیه (kg)'],['goal','هدف'],['experience','سابقه تمرین'],['weekly','تعداد جلسات'],['location','محل تمرین'],['sleep','ساعت خواب'],['injuries','آسیب یا محدودیت'],['allergies','حساسیت و غذاهای غیرمجاز'],['medications','داروها']].map(x=>`<label>${x[1]}<input name="${x[0]}" value="${E(p[x[0]]??'')}"/></label>`).join('')}</div><label>توضیحات تکمیلی<textarea name="notes" rows="3">${E(p.notes??'')}</textarea></label><button>ذخیره تغییرات پروفایل</button></form>`)}
+function studentVideos(){const p=latestPublished();return layout(headline('ارسال اجرای حرکت','ویدیوی خودت رو برای دریافت بازخورد مربی بفرست.')+
+ `<div class="preview-form-cols"><div class="preview-card"><h2>ویدیوی جدید</h2><form data-form="video" class="stack"><label>حرکت<select name="exercise">${p?.exercises.map(x=>`<option>${E(x.name)}</option>`).join('')||'<option>بدون حرکت</option>'}</select></label><label>فایل ویدیو<input type="file" name="file" accept="video/mp4,video/webm,video/quicktime"/></label><label>سؤال از مربی<textarea name="note" rows="2" placeholder="مثلاً وضعیت زانو در پرس پا"></textarea></label><div class="preview-note">در نسخه نمایشی فایل آپلود نمی‌شه و فقط نام فایل ذخیره می‌شه؛ نسخه اصلی از Storage خصوصی استفاده می‌کنه.</div><button>ارسال نمایشی برای مربی</button></form></div>
+ <div class="preview-card"><h2>ویدیوها و بازخوردها</h2>${state.videos.length?state.videos.slice().reverse().map(v=>`<div class="demo-meal"><b>${E(v.exercise)}</b><p>${E(v.note)}</p>${pill(v.feedback?'پاسخ مربی ثبت شد':'در انتظار مربی',v.feedback?'green':'orange')}${v.feedback?`<div class="note section-sm">${E(v.feedback)}</div>`:''}</div>`).join(''):'<div class="empty">هنوز ویدیویی ارسال نکردی.</div>'}</div></div>`)}
+function render(){const root=document.getElementById('app');const route=location.hash.replace(/^#/,'');if(!state.role||route==='login'){root.innerHTML=login();return}
+ const routes={coach:coachHome,'coach/student':coachStudent,'coach/editor':editor,'coach/library':library,'coach/reviews':coachReviews,student:studentHome,'student/meals':studentMeals,'student/meals/week':studentMealWeek,'student/workouts':studentWorkouts,'student/workouts/week':studentWorkoutWeek,'student/checkin':studentCheckin,'student/progress':studentProgress,'student/profile':studentProfile,'student/videos':studentVideos};
+ if(state.role==='coach'&&route.startsWith('student')){jump('coach');return}if(state.role==='student'&&route.startsWith('coach')){jump('student');return}
+ root.innerHTML=(route.startsWith('student/workouts/day/')?studentWorkoutDay:(routes[route]||(state.role==='coach'?coachHome:studentHome)))();}
+window.addEventListener('hashchange',render);
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset?.change!=='catalog-search')return;state.catalogQuery=el.value;save();const results=document.getElementById('catalog-results');if(results)results.innerHTML=catalogResults((state.editorTab||'food')==='food'?'food':'exercise');});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-action]');if(!el)return;const act=el.dataset.action;
+ if(act==='login-coach'||act==='login-student'){state.role=act==='login-coach'?'coach':'student';save();jump(state.role);return}
+ if(act==='switch-role'){state.role=state.role==='coach'?'student':'coach';save();jump(state.role);return}
+ if(act==='reset-demo'){if(confirm('تغییرات دمو پاک شوند؟')){state=seed();save();jump('login')}return}
+ if(act==='invite'){alertToast('در محصول اصلی لینک دعوت یک‌بارمصرف ساخته می‌شود. دمو یک شاگرد نمونه دارد.');return}
+ if(act==='new-program'){state.workoutDayOpen=false;state.workoutDay=0;const from=program();const n=state.programs.length+1;state.programs.push({id:id(),title:'برنامه ماه '+n,status:'draft',meals:structuredClone(from.meals).map(x=>({...x,id:id()})),exercises:structuredClone(from.exercises).map(x=>({...x,id:id()}))});state.current=state.programs.at(-1).id;state.editMeal='';state.editExercise='';save();jump('coach/editor');alertToast('نسخه جدید از برنامه قبلی کپی شد.');return}
+ if(act==='open-program'){state.workoutDayOpen=false;state.workoutDay=0;state.current=el.dataset.id;state.editMeal='';state.editExercise='';save();jump('coach/editor');return}
+ if(act==='publish-program'){const p=program();if(!p.meals.length||!p.exercises.length){alertToast('برای انتشار حداقل یک غذا و یک حرکت اضافه کن.');return}if(confirm('پس از انتشار این نسخه قفل می‌شود. منتشر شود؟')){p.status='published';state.selection={};state.mealWeekDraft={};state.mealWeekEditing=false;state.workoutWeek={};state.workoutWeekDraft={};state.workoutWeekEditing=false;save();render();alertToast('برنامه برای شاگرد منتشر شد ✓')}return}
+ if(act==='editor-tab'){state.workoutDayOpen=false;state.editorTab=el.dataset.tab;state.catalogQuery='';state.catalogGroup='all';state.selectedFoodCatalog='';state.selectedExerciseCatalog='';save();render();return}
+ if(act==='pick-catalog-food'){const item=activeCatalog('food').find(x=>x.id===el.dataset.id);if(!item)return;state.selectedFoodCatalog=item.id;state.editMeal='';save();render();alertToast('غذا انتخاب شد؛ مقدار را تأیید کن و ثبت بزن.');return}
+ if(act==='pick-catalog-exercise'){const item=activeCatalog('exercise').find(x=>x.id===el.dataset.id);if(!item)return;state.selectedExerciseCatalog=item.id;state.editExercise='';save();render();alertToast('حرکت انتخاب شد؛ ست و تکرار را تنظیم کن.');return}
+ if(act==='clear-food'){state.selectedFoodCatalog='';state.editMeal='';save();render();return}
+ if(act==='clear-exercise'){state.selectedExerciseCatalog='';state.editExercise='';save();render();return}
+ if(act==='toggle-inline-video'){state.inlineVideoExercise=state.inlineVideoExercise===el.dataset.id?'':el.dataset.id;save();render();return}
+ if(act==='edit-meal'){state.editorTab='food';state.selectedFoodCatalog='';state.editMeal=el.dataset.id;save();render();return}
+ if(act==='cancel-meal'){state.editMeal='';save();render();return}
+ if(act==='delete-meal'){if(confirm('حذف شود؟')){program().meals=program().meals.filter(x=>x.id!==el.dataset.id);save();render()}return}
+ if(act==='edit-exercise'){state.editorTab='exercise';state.selectedExerciseCatalog='';state.editExercise=el.dataset.id;const row=program().exercises.find(x=>x.id===el.dataset.id);if(row){state.workoutDay=Number(row.day);state.workoutDayOpen=true;}save();render();return}
+ if(act==='cancel-exercise'){state.editExercise='';save();render();return}
+ if(act==='delete-exercise'){if(confirm('حذف شود؟')){program().exercises=program().exercises.filter(x=>x.id!==el.dataset.id);save();render()}return}
+ if(act==='use-library-food'){const x=state.foodsLibrary.find(x=>x.id===el.dataset.id),p=program();if(!x)return;if(p.status!=='draft'){alertToast('اول یک برنامه پیش‌نویس بساز.');return}p.meals.push({id:id(),type:'lunch',name:x.name,portion:x.portion,recipe:x.instructions,instagram:'',cap:0});save();jump('coach/editor');alertToast('غذا اضافه شد. می‌تونی مقدار رو برای شاگرد تغییر بدی.');return}
+ if(act==='use-library-exercise'){const x=state.workoutsLibrary.find(x=>x.id===el.dataset.id),p=program();if(!x)return;if(p.status!=='draft'){alertToast('اول برنامه پیش‌نویس بساز.');return}state.editorTab='exercise';state.workoutDayOpen=false;state.pendingExerciseCatalog=x.id;state.catalogSource='all';state.catalogQuery='';state.catalogGroup='all';save();jump('coach/editor');alertToast('اول روز تمرینی را انتخاب کن؛ بعد ست و تکرار این حرکت را تنظیم کن.');return}
+ if(act==='start-meal-week'||act==='edit-meal-week'){state.mealWeekDraft={...(state.selection||{})};state.mealWeekEditing=true;save();render();return}
+ if(act==='cancel-meal-week'){state.mealWeekEditing=false;state.mealWeekDraft={};save();render();return}
+ if(act==='save-meal-week'){state.selection={...(state.mealWeekDraft||{})};state.mealWeekEditing=false;state.mealWeekDraft={};save();render();alertToast(Object.keys(state.selection).length?'برنامه هفتگی ذخیره شد ✓':'انتخاب‌های هفته پاک شد.');return}
+ if(act==='start-workout-week'||act==='edit-workout-week'){state.workoutWeekDraft={...(state.workoutWeek||{})};state.workoutWeekEditing=true;save();render();return}
+ if(act==='cancel-workout-week'){state.workoutWeekEditing=false;state.workoutWeekDraft={};save();render();return}
+ if(act==='save-workout-week'){state.workoutWeek={...(state.workoutWeekDraft||{})};state.workoutWeekEditing=false;state.workoutWeekDraft={};save();render();alertToast(Object.keys(state.workoutWeek).length?'برنامه تمرینی هفته ذخیره شد ✓':'انتخاب‌های هفته پاک شد.');return}
+ if(act==='select-day'){state.day=Number(el.dataset.day);save();render();return}
+ if(act==='select-workout-day'){
+  state.workoutDay=Number(el.dataset.day);state.workoutDayOpen=true;
+  state.editExercise='';state.selectedExerciseCatalog=state.pendingExerciseCatalog||'';state.pendingExerciseCatalog='';state.catalogQuery='';save();render();return;
+ }
+ if(act==='close-workout-day'){
+  state.workoutDayOpen=false;state.editExercise='';state.selectedExerciseCatalog='';save();render();alertToast('روز بسته شد؛ حرکات ثبت‌شده محفوظ‌اند.');return;
+ }
+ if(act==='next-workout-day'){
+  const n=Number(state.workoutDay||0);
+  if(!program().exercises.some(x=>Number(x.day)===n)){alertToast('اول حداقل یک حرکت به این روز اضافه کن.');return}
+  if(n>=6){alertToast('حداکثر ۷ روز تمرینی قابل تعریف است.');return}
+  state.workoutDay=n+1;state.workoutDayOpen=true;state.editExercise='';state.selectedExerciseCatalog='';state.catalogQuery='';save();render();alertToast(`روز ${n+1} بسته شد؛ حالا روز ${n+2} را بساز.`);return;
+ }
+
+ if(act==='send-video'){state.prefExercise=el.dataset.id;save();jump('student/videos');return}
+});
+document.addEventListener('change',e=>{const el=e.target,change=el.dataset.change;
+ if(change==='catalog-group'){state.catalogGroup=el.value;save();render();return}
+ if(change==='catalog-source'){state.catalogSource=el.value;save();render();return}
+ if(change==='workout-week-choice'){
+  if(!state.workoutWeekEditing)return;
+  const day=Number(el.dataset.day),value=el.value,session=value===''?null:Number(value),allowed=availableWorkoutDays();
+  if(session!==null&&!allowed.includes(session)){alertToast('فقط جلسات مجاز مربی قابل انتخاب‌اند.');render();return}
+  const draft=state.workoutWeekDraft||{};
+  if(session!==null&&Object.entries(draft).some(([d,v])=>Number(d)!==day&&v===session)){alertToast('این جلسه در یک روز دیگر هفته انتخاب شده است.');render();return}
+  if(session===null)delete draft[day];else draft[day]=session;
+  state.workoutWeekDraft=draft;save();render();return;
+ }
+ if(change==='meal-choice'){
+  if(!state.mealWeekEditing)return;
+  const day=Number(el.dataset.day),meal=el.dataset.meal,chosen=el.value;
+  const p=latestPublished(),f=p?.meals.find(x=>x.id===chosen&&x.type===meal);
+  if(chosen&&!f){alertToast('فقط گزینه‌های مجاز مربی قابل انتخاب‌اند.');render();return}
+  const key=day+'|'+meal, draft=state.mealWeekDraft||{};
+  if(f?.cap){const used=Object.entries(draft).filter(([k,v])=>v===chosen&&k!==key).length;if(used>=f.cap){alertToast('این غذا به سقف مجاز دفعات در هفته رسیده.');render();return}}
+  if(chosen)draft[key]=chosen;else delete draft[key];
+  state.mealWeekDraft=draft;save();render();return;
+ }
+ if(change==='exercise-done'){state.workoutLog[el.dataset.id]=el.checked;save();alertToast('عملکرد ثبت شد ✓');return}
+});
+document.addEventListener('submit',e=>{const form=e.target.closest('[data-form]');if(!form)return;e.preventDefault();const kind=form.dataset.form,f=Object.fromEntries(new FormData(form).entries());
+ if(kind==='food'){const p=program();const payload={id:state.editMeal||id(),type:String(f.type),name:String(f.name).trim(),portion:String(f.portion).trim(),recipe:String(f.recipe).trim(),instagram:validUrl(String(f.instagram)),cap:Math.max(0,Number(f.cap)||0)};
+ if(state.editMeal){const i=p.meals.findIndex(x=>x.id===state.editMeal);if(i>=0)p.meals[i]=payload;}else p.meals.push(payload);if(f.saveLibrary&&!state.foodsLibrary.some(x=>x.name===payload.name))state.foodsLibrary.push({id:id(),name:payload.name,meal_type:payload.type,portion:payload.portion,instructions:payload.recipe});state.editMeal='';state.selectedFoodCatalog='';save();render();alertToast('غذای مجاز ذخیره شد');return}
+ if(kind==='exercise'){const p=program();if(!state.workoutDayOpen){alertToast('ابتدا روز تمرینی را انتخاب کن.');return;}const payload={id:state.editExercise||id(),day:Number(state.workoutDay),name:String(f.name).trim(),en:String(f.en).trim(),sets:Number(f.sets),reps:String(f.reps),tips:String(f.tips),video:validUrl(String(f.video)),category:String(f.category)};
+ if(state.editExercise){const i=p.exercises.findIndex(x=>x.id===state.editExercise);if(i>=0)p.exercises[i]=payload;}else p.exercises.push(payload);if(f.saveLibrary&&!state.workoutsLibrary.some(x=>x.name===payload.name))state.workoutsLibrary.push({id:id(),name:payload.name,en:payload.en,tips:payload.tips,video:payload.video,category:payload.category});state.editExercise='';state.selectedExerciseCatalog='';save();render();alertToast('حرکت ذخیره شد');return}
+ if(kind==='library-food'){state.foodsLibrary.push({id:id(),name:String(f.name),portion:String(f.portion),instructions:String(f.instructions)});save();render();alertToast('به کتابخانه اضافه شد');return}
+ if(kind==='library-exercise'){state.workoutsLibrary.push({id:id(),name:String(f.name),en:String(f.en),tips:String(f.tips)});save();render();alertToast('به کتابخانه اضافه شد');return}
+ if(kind==='profile'){for(const k of ['name','age','height','weight','goal','experience','weekly','location','sleep','injuries','allergies','medications','notes'])state.profile[k]=String(f[k]??'');state.student=state.profile.name;save();render();alertToast('پروفایل ذخیره شد');return}
+ if(kind==='checkin'){const n=state.checkins.length+1;state.checkins.push({id:id(),month:'ماه '+n,weight:Number(f.weight),weekly:Number(f.weekly)||0,goalChanged:Boolean(f.goalChanged),limitsChanged:Boolean(f.limitsChanged),note:String(f.note||'')});if(f.goalChanged&&f.newGoal)state.profile.goal=String(f.newGoal);if(f.limitsChanged&&f.newLimits)state.profile.injuries=String(f.newLimits);save();render();alertToast('چک‌این ماهانه ثبت شد ✓');return}
+ if(kind==='video'){const chosen=form.querySelector('input[type=file]').files?.[0];state.videos.push({id:id(),exercise:String(f.exercise),note:String(f.note),file:chosen?.name||'ویدیوی نمونه',feedback:''});save();render();alertToast('درخواست نمایشی ثبت شد');return}
+ if(kind==='feedback'){const v=state.videos.find(x=>x.id===form.dataset.id);if(v)v.feedback=String(f.feedback);save();render();alertToast('بازخورد ثبت شد ✓');return}
+});
+if(!location.hash)location.hash='login';render();
+})();
+</script></body></html>

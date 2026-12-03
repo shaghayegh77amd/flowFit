@@ -1,0 +1,22 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "FitFlow Visual System 02",
+  "description": "Creative direction tokens for student and coach experiences. Prototype tokens; audit final pairings before production.",
+  "color": {
+    "canvas": {"$value": "#F7F5F1", "$type": "color"},
+    "surface": {"$value": "#FFFFFF", "$type": "color"},
+    "text": {"$value": "#23212B", "$type": "color"},
+    "textMuted": {"$value": "#716B77", "$type": "color"},
+    "primary": {"$value": "#694AD6", "$type": "color"},
+    "primaryDark": {"$value": "#39266C", "$type": "color"},
+    "primarySoft": {"$value": "#EAE3FF", "$type": "color"},
+    "nutritionAccent": {"$value": "#FFC6A8", "$type": "color"},
+    "successSoft": {"$value": "#B8DCC7", "$type": "color"},
+    "highlight": {"$value": "#E3EC9C", "$type": "color"},
+    "stroke": {"$value": "#E8E4E6", "$type": "color"}
+  },
+  "space": {"1":{"$value":4,"$type":"dimension"},"2":{"$value":8,"$type":"dimension"},"3":{"$value":12,"$type":"dimension"},"4":{"$value":16,"$type":"dimension"},"6":{"$value":24,"$type":"dimension"},"8":{"$value":32,"$type":"dimension"}},
+  "radius": {"control":{"$value":14,"$type":"dimension"},"card":{"$value":18,"$type":"dimension"},"feature":{"$value":24,"$type":"dimension"},"hero":{"$value":28,"$type":"dimension"}},
+  "typography": {"family":{"$value":"Vazirmatn, Tahoma, sans-serif","$type":"fontFamily"},"body":{"$value":16,"$type":"dimension"},"title":{"$value":24,"$type":"dimension"},"hero":{"$value":36,"$type":"dimension"}},
+  "interaction": {"minTouchTarget":{"$value":44,"$type":"dimension"},"microTransitionMs":{"$value":180,"$type":"number"}}
+}

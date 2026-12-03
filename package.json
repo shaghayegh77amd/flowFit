@@ -1,0 +1,36 @@
+{
+  "name": "fitflow",
+  "private": true,
+  "version": "2.0.0-ui-pilot",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "demo": "node scripts/serve-demo.mjs",
+    "test:demo": "node tests/demo-smoke.mjs",
+    "test:source": "node tests/source-integrity.mjs",
+    "test": "npm run test:demo && npm run test:source && npm run test:mobile && npm run test:ui",
+    "test:mobile": "node tests/mobile-smoke.mjs",
+    "demo:bundle": "node scripts/build-one-click-demo.mjs",
+    "test:ui": "node tests/v2-ui-smoke.mjs",
+    "check:syntax": "node scripts/check-tsx-syntax.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "^2.55.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

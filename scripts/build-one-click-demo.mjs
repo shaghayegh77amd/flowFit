@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..');
+const css=['app/globals.css','app/visual-system.css','demo/preview.css','demo/visual-demo.css'].map(x=>fs.readFileSync(path.join(root,x),'utf8')).join('\n');
+const js=fs.readFileSync(path.join(root,'demo/preview.js'),'utf8');
+const output=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#39266C"><title>FitFlow v2 — Interactive UI Demo</title><style>${css}</style></head><body><div id="app"></div><script>${js.replaceAll('</script>','<\\/script>')}</script></body></html>`;
+const dest=path.join(root,'FITFLOW_V2_DEMO_ONE_CLICK.html');
+fs.writeFileSync(dest,output,'utf8');
+fs.writeFileSync(path.join(root,'FITFLOW_MOBILE_DEMO_ONE_CLICK.html'),output,'utf8');
+fs.writeFileSync(path.join(root,'FITFLOW_DEMO_ONE_CLICK.html'),output,'utf8');
+console.log(`Demo created: ${dest} (${Math.round(output.length/1024)} KB)`);
