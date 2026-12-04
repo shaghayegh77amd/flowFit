@@ -11,10 +11,9 @@ export const MascotContext=createContext<MascotCharacter>(DEFAULT_CHARACTER);
 
 /** Small still of the mascot animation a row will show students (or a neutral placeholder). */
 export function AnimationThumb({animationKey,nameEn,size=40}:{animationKey:string|null|undefined;nameEn?:string;size?:number}){
- const preferred=useContext(MascotContext),other:MascotCharacter=preferred==='female'?'male':'female';
+ const character=useContext(MascotContext);
  const anim=animationById(animationKeyFor({animation_key:animationKey||null,name_en:nameEn}));
- const character=anim?.variants[preferred]?preferred:anim?.variants[other]?other:null;
- if(!anim||!character)return <span className="pb-anim-thumb empty" style={{width:size,height:size}} title="بدون انیمیشن" aria-hidden="true"><FitIcon name="image" size={Math.round(size*0.42)}/></span>;
+ if(!anim||!anim.variants[character])return <span className="pb-anim-thumb empty" style={{width:size,height:size}} title="بدون انیمیشن" aria-hidden="true"><FitIcon name="image" size={Math.round(size*0.42)}/></span>;
  // eslint-disable-next-line @next/next/no-img-element -- static poster
  return <img className="pb-anim-thumb" src={demoSources(anim.id,character).poster} alt="" width={size} height={size} loading="lazy" decoding="async" title={anim.name_fa}/>;
 }

@@ -46,7 +46,7 @@ export function ExerciseCard({exercise,order,initial,submissions,ctx,demo,charac
   <header className="sa-exercise-head"><span className="sa-exercise-order" aria-hidden="true">{log.completed?<FitIcon name="check" size={16}/>:faNumber(order)}</span>
    <div><h3 id={`ex-${exercise.id}`}>{exercise.name_fa}</h3>{exercise.name_en&&<p className="sa-exercise-en" dir="ltr" lang="en">{exercise.name_en}</p>}</div></header>
   <div className={`sa-exercise-main ${picked?'':'no-demo'}`}>
-  <ExerciseDemo demo={picked} exerciseName={exercise.name_fa} preferred={character}/>
+  <ExerciseDemo demo={picked} exerciseName={exercise.name_fa}/>
   <div className="sa-exercise-info">
   <div className="sa-prescription">{exercise.sets!==null&&<span><b>{faNumber(exercise.sets)}</b> ست</span>}<span><b>{exercise.reps}</b>{exercise.sets!==null&&!/[آ-ی]/.test(exercise.reps)?' تکرار':''}</span>{exercise.per_side&&!/هر (سمت|پا|دست)/.test(exercise.reps)&&<span className="sa-per-side">هر سمت / هر پا</span>}{exercise.rest_seconds!==null&&<span><FitIcon name="clock" size={13}/> استراحت <b>{formatRest(exercise.rest_seconds)}</b></span>}</div>
   {exercise.instructions.trim()?<div className="sa-coach-cues"><b><FitIcon name="book" size={14}/> نکات اجرا از مربی</b>{exercise.instructions.split(/\r?\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</div>:null}

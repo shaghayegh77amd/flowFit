@@ -16,12 +16,13 @@ export type DemoSources={webp:string;gif:string;poster:string};
 export const demoSources=(id:string,character:MascotCharacter):DemoSources=>({
  webp:`/exercise-animations/${id}/${character}.webp`,gif:`/exercise-animations/${id}/${character}.gif`,poster:`/exercise-animations/${id}/poster-${character}.webp`});
 
-export type PickedDemo={id:string;name_fa:string;verified:boolean;character:MascotCharacter;fallback:boolean;sources:DemoSources};
-/** The coach-selected character when rendered, otherwise the other one (flagged), otherwise nothing. */
+export type PickedDemo={id:string;name_fa:string;verified:boolean;character:MascotCharacter;sources:DemoSources};
+/**
+ * Always the coach-selected character. When that variant is not rendered the card shows the
+ * "animation not ready" placeholder, never the other mascot or a different movement.
+ */
 export function pickDemo(info:DemoInfo|null|undefined,preferred:MascotCharacter):PickedDemo|null{
  if(!info)return null;
- const other:MascotCharacter=preferred==='female'?'male':'female';
- const character=info.variants[preferred]?preferred:info.variants[other]?other:null;
- if(!character)return null;
- return {id:info.id,name_fa:info.name_fa,verified:info.verified,character,fallback:character!==preferred,sources:demoSources(info.id,character)};
+ if(!info.variants[preferred])return null;
+ return {id:info.id,name_fa:info.name_fa,verified:info.verified,character:preferred,sources:demoSources(info.id,preferred)};
 }

@@ -1,7 +1,7 @@
 'use client';
 import {memo,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {FitIcon} from '@/components/ui/FitIcon';
-import {characterLabel,type MascotCharacter,type PickedDemo} from '@/lib/exerciseDemo';
+import type {PickedDemo} from '@/lib/exerciseDemo';
 
 const REDUCED='(prefers-reduced-motion: reduce)';
 function useReducedMotion(){
@@ -38,13 +38,13 @@ function DemoMedia({demo,play,large=false}:{demo:PickedDemo;play:boolean;large?:
  </span>;
 }
 
-type Props={demo:PickedDemo|null;exerciseName:string;preferred:MascotCharacter};
+type Props={demo:PickedDemo|null;exerciseName:string};
 
 /**
  * The FitFlow mascot demonstrating an exercise. Lazy: only a small poster loads until the card is near
  * the screen; with reduced motion the poster stays still until the student asks to play it.
  */
-export const ExerciseDemo=memo(function ExerciseDemo({demo,exerciseName,preferred}:Props){
+export const ExerciseDemo=memo(function ExerciseDemo({demo,exerciseName}:Props){
  const reduced=useReducedMotion();
  const [ref,near]=useNearViewport<HTMLDivElement>();
  const dialog=useRef<HTMLDialogElement>(null);
@@ -62,7 +62,6 @@ export const ExerciseDemo=memo(function ExerciseDemo({demo,exerciseName,preferre
    <DemoMedia demo={demo} play={near&&!reduced}/>
    <span className="sa-demo-zoom" aria-hidden="true"><FitIcon name={reduced?'play':'search'} size={13}/></span>
   </button>
-  {demo.fallback&&<small className="sa-demo-note">نسخه {characterLabel(preferred)} آماده نیست؛ {characterLabel(demo.character)} نمایش داده می‌شود.</small>}
   <dialog ref={dialog} className="sa-demo-dialog" aria-label={label} onClose={()=>setOpen(false)} onClick={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
    {open&&<div className="sa-demo-sheet">
     <header><h2>{exerciseName}</h2><button type="button" className="sa-icon-button" onClick={()=>setOpen(false)} aria-label="بستن"><FitIcon name="x" size={18}/></button></header>

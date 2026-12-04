@@ -18,6 +18,9 @@ for(const name of ['dates','progress','profile','video','errors']){
 }
 const load=n=>import(path.join(out,`${n}.mjs`));
 const dates=await load('dates'),progress=await load('progress'),profile=await load('profile'),video=await load('video'),errors=await load('errors');
+{const src=fs.readFileSync(path.join(root,'lib/exerciseDemo.ts'),'utf8');
+ fs.writeFileSync(path.join(out,'exerciseDemo.mjs'),ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText);}
+const exerciseDemo=await load('exerciseDemo');
 let checks=0;const ok=(fn,msg)=>{try{fn();checks++;}catch(e){e.message=`${msg}: ${e.message}`;throw e;}};
 
 // Weeks start on Saturday (day 0), matching the weekly-plan RPCs.
@@ -51,6 +54,12 @@ ok(()=>{assert.equal(video.videoMime({type:'',name:'clip.MOV'}),'video/quicktime
 
 // Errors are localized and never echo raw database text.
 ok(()=>{assert.match(errors.friendlyError({message:'JWT expired'}),/نشست/);assert.match(errors.friendlyError({message:'TypeError: Failed to fetch'}),/اینترنت/);assert.match(errors.friendlyError({message:'Weekly allowance exceeded for this meal'}),/سقف/);assert.equal(errors.friendlyError({message:'relation "x" does not exist'},'fallback'),'fallback');},'friendly errors');
+// Exercise demos always use the coach-selected mascot; a missing variant is a placeholder, never the other mascot.
+ok(()=>{const info={id:'barbell-squat',name_fa:'اسکوات',verified:true,variants:{female:true,male:true}};
+ for(const c of ['female','male']){const d=exerciseDemo.pickDemo(info,c);assert.equal(d.character,c);assert.equal(d.sources.webp,`/exercise-animations/barbell-squat/${c}.webp`);assert.equal(d.sources.poster,`/exercise-animations/barbell-squat/poster-${c}.webp`);}
+ assert.equal(exerciseDemo.pickDemo({...info,variants:{female:true,male:false}},'male'),null);
+ assert.equal(exerciseDemo.pickDemo(null,'female'),null);
+ assert.equal(exerciseDemo.DEFAULT_CHARACTER,'female');},'coach-selected mascot demo');
 
 fs.rmSync(out,{recursive:true,force:true});
 console.log(`PASS: ${checks} student logic checks (dates, progress, onboarding validation, video rules, errors)`);

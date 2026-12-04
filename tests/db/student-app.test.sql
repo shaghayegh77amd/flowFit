@@ -258,5 +258,36 @@ reset role;
 select tests.ok((select count(*) from public.coach_food_library where name='مرغ گریل لیمویی' and portion='۲۰۰ گرم' and meal_type='lunch') = 1, 'owner edit persisted; others changed nothing');
 select tests.ok((select muscle from public.coach_exercise_library where name_en='Leg Press') = 'چهارسر ران', 'exercise edit persisted; others changed nothing');
 
+-- 9. Exercise demonstration mascot: chosen by the coach only (migration 0011) ---
+reset role;
+select tests.ok((select exercise_mascot from public.coach_students where student_id='00000000-0000-0000-0000-00000000000a') is null, 'no mascot until the coach chooses (app default applies)');
+insert into tests.ctx select 'p1_exercises', string_agg(id::text||name_fa||sets||reps||coalesce(animation_key,''), ',' order by id) from public.workout_exercises where program_id=(select v::uuid from tests.ctx where k='p1');
+select tests.login('00000000-0000-0000-0000-00000000000c');
+select tests.ok(public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', 'male') = 'male', 'coach chooses the male mascot');
+select tests.ok((select exercise_mascot from public.coach_students where student_id='00000000-0000-0000-0000-00000000000a') = 'male', 'coach reads the saved mascot');
+select public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', 'female');
+select tests.expect_error($$select public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', 'robot')$$, 'female or male');
+select tests.expect_error($$select public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', null)$$, 'female or male');
+select tests.expect_error($$update public.coach_students set exercise_mascot='male' where student_id='00000000-0000-0000-0000-00000000000a'$$, 'permission denied');
+-- The student sees the choice but cannot change it: not via the RPC, the table, or the retired profile column.
+select tests.login('00000000-0000-0000-0000-00000000000a');
+select tests.ok((select exercise_mascot from public.coach_students where student_id='00000000-0000-0000-0000-00000000000a') = 'female', 'student reads the coach-chosen mascot');
+select tests.expect_error($$select public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', 'male')$$, 'Only this student''s coach');
+select tests.expect_error($$update public.coach_students set exercise_mascot='male' where student_id='00000000-0000-0000-0000-00000000000a'$$, 'permission denied');
+select tests.expect_error($$insert into public.coach_students(coach_id, student_id, exercise_mascot) values ('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-00000000000a', 'male')$$, 'permission denied');
+select tests.expect_error($$update public.student_profiles set demo_character='male' where student_id='00000000-0000-0000-0000-00000000000a'$$, 'permission denied');
+-- Another coach and another student of the same coach cannot change it either.
+select tests.login('00000000-0000-0000-0000-00000000000d');
+select tests.expect_error($$select public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', 'male')$$, 'Only this student''s coach');
+select tests.login('00000000-0000-0000-0000-00000000000b');
+select tests.expect_error($$select public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', 'male')$$, 'Only this student''s coach');
+select tests.login(null);
+select tests.expect_error($$select public.set_student_exercise_mascot('00000000-0000-0000-0000-00000000000a', 'male')$$, 'permission denied');
+reset role;
+select tests.ok((select exercise_mascot from public.coach_students where student_id='00000000-0000-0000-0000-00000000000a') = 'female', 'only the coach''s choice persisted');
+select tests.ok((select status from public.programs where id=(select v::uuid from tests.ctx where k='p1')) = 'published', 'published program stays published after a mascot change');
+select tests.ok((select string_agg(id::text||name_fa||sets||reps||coalesce(animation_key,''), ',' order by id) from public.workout_exercises where program_id=(select v::uuid from tests.ctx where k='p1'))
+  = (select v from tests.ctx where k='p1_exercises'), 'published exercises are untouched by a mascot change');
+
 reset role;
 select 'PASS: student app RLS/RPC suite' as result;
