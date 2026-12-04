@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-type Name = 'home'|'food'|'dumbbell'|'calendar'|'chart'|'user'|'users'|'video'|'book'|'sparkles'|'arrow'|'arrow-left'|'check'|'plus'|'clock'|'heart'|'search'|'edit'|'layers'|'shield'|'bell'|'sun'|'target'|'play'|'upload'|'chevron';
+type Name = 'home'|'food'|'dumbbell'|'calendar'|'chart'|'user'|'users'|'video'|'book'|'sparkles'|'arrow'|'arrow-left'|'check'|'plus'|'clock'|'heart'|'search'|'edit'|'layers'|'shield'|'bell'|'sun'|'target'|'play'|'upload'|'chevron'|'camera'|'image'|'alert'|'x'|'list'|'logout'|'link'|'refresh'|'scale'|'moon';
 const paths:Record<Name,ReactNode> = {
  home:<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>,
  food:<path d="M4 3v7a4 4 0 0 0 4 4V3M8 14v7M13 3v18M20 3c-5 2-6 9-3 12h3V3z"/>,
@@ -26,7 +26,17 @@ const paths:Record<Name,ReactNode> = {
  target:<><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></>,
  play:<><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></>,
  upload:<path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>,
- chevron:<path d="m15 18-6-6 6-6"/>
+ chevron:<path d="m15 18-6-6 6-6"/>,
+ camera:<><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></>,
+ image:<><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></>,
+ alert:<><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.5"/></>,
+ x:<path d="M6 6l12 12M18 6 6 18"/>,
+ list:<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>,
+ logout:<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/>,
+ link:<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>,
+ refresh:<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>,
+ scale:<><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 5 0 0 1 8 0l-3 3"/></>,
+ moon:<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>
 };
 export function FitIcon({name,size=20,className=''}:{name:Name;size?:number;className?:string}){
  return <svg aria-hidden="true" focusable="false" className={`fit-icon ${className}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;

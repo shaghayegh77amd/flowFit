@@ -1,72 +1,76 @@
 'use client';
-import {useEffect,useMemo,useState} from 'react';
+import {useCallback,useMemo,useState} from 'react';
+import Link from 'next/link';
 import {createClient} from '@/lib/supabase/browser';
-import {currentSaturday,DAYS,MEALS,type MealOption} from '@/lib/catalog';
+import {MEALS,type MealOption} from '@/lib/catalog';
+import {WEEK_DAYS,dateOfWeekDay,dayOfMonth,faNumber,isoDate,shortDate} from '@/lib/student/dates';
+import {FitIcon} from '@/components/ui/FitIcon';
+import {EmptyState,Skeleton} from '@/components/student/ui';
+import {WeekSwitcher} from '@/components/student/WeekSwitcher';
+import {useWeeklyPlan} from '@/components/student/useWeeklyPlan';
 
-type Saved = {day_of_week:number;meal_type:string;meal_option_id:string};
-type Choices = Record<string,string>;
 const slot=(day:number,meal:string)=>`${day}|${meal}`;
-const count=(choices:Choices)=>Object.values(choices).filter(Boolean).length;
-function shiftWeek(s:string,delta:number){const d=new Date(`${s}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+delta*7);return d.toISOString().slice(0,10);}
-function weekLabel(start:string){const end=new Date(`${start}T12:00:00Z`);end.setUTCDate(end.getUTCDate()+6);return `${new Date(`${start}T12:00:00Z`).toLocaleDateString('fa-IR',{month:'short',day:'numeric',timeZone:'UTC'})} تا ${end.toLocaleDateString('fa-IR',{month:'short',day:'numeric',timeZone:'UTC'})}`;}
 
 export function MealWeekPlanner({studentId,programId,options}:{studentId:string;programId:string;options:MealOption[]}){
- const [week,setWeek]=useState(currentSaturday);
- const [saved,setSaved]=useState<Choices>({}),[draft,setDraft]=useState<Choices>({});
- const [editing,setEditing]=useState(false),[activeDay,setActiveDay]=useState((new Date().getDay()+1)%7);
- const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const groups=useMemo(()=>MEALS.map(m=>({...m,options:options.filter(o=>o.meal_type===m.key)})).filter(m=>m.options.length>0),[options]);
- useEffect(()=>{
-  let alive=true;
-  setLoading(true);setError('');setNotice('');setEditing(false);
-  void (async()=>{
-   const {data,error:err}=await createClient().from('weekly_meal_selections').select('day_of_week,meal_type,meal_option_id')
-    .eq('student_id',studentId).eq('program_id',programId).eq('week_start',week);
-   if(!alive)return;
-   if(err){setError('دریافت برنامه هفتگی ناموفق بود. دوباره تلاش کن.');setSaved({});setDraft({});}
-   else {const choices=Object.fromEntries(((data??[]) as Saved[]).map(x=>[slot(x.day_of_week,x.meal_type),x.meal_option_id]));setSaved(choices);setDraft(choices);}
-   setLoading(false);
-  })();
-  return()=>{alive=false};
- },[studentId,programId,week]);
- function beginEdit(){setDraft({...saved});setEditing(true);setError('');setNotice('');}
- function cancelEdit(){setDraft({...saved});setEditing(false);setError('');}
+ const load=useCallback(async(week:string)=>{
+  const {data,error}=await createClient().from('weekly_meal_selections').select('day_of_week,meal_type,meal_option_id')
+   .eq('student_id',studentId).eq('program_id',programId).eq('week_start',week);
+  return {data:Object.fromEntries((data??[]).map(x=>[slot(x.day_of_week,x.meal_type),x.meal_option_id as string])),error};
+ },[studentId,programId]);
+ const save=useCallback(async(week:string,choices:Record<string,string>)=>{
+  const payload=Object.entries(choices).map(([key,id])=>{const [day,meal]=key.split('|');return {day_of_week:Number(day),meal_type:meal,meal_option_id:id};});
+  // One RPC replaces the whole week atomically and re-checks coach limits server-side.
+  const {error}=await createClient().rpc('set_weekly_meal_plan',{p_program_id:programId,p_week_start:week,p_choices:payload});
+  return error;
+ },[programId]);
+ const plan=useWeeklyPlan({load,save});
+ const {week,saved,draft,setDraft,editing,loading,loadFailed,saving,error,setError,notice,dirty,beginEdit,cancelEdit,saveWeek}=plan;
+ const today=isoDate(new Date());
+ const [activeDay,setActiveDay]=useState(()=>Math.max(0,Math.min(6,Math.round((Date.parse(today)-Date.parse(week))/86400000))));
+ const uses=(id:string,except?:string)=>Object.entries(draft).filter(([k,v])=>v===id&&k!==except).length;
+
  function choose(day:number,meal:string,id:string){
   const key=slot(day,meal);
   if(id){
    const food=options.find(f=>f.id===id&&f.meal_type===meal);
    if(!food){setError('فقط غذاهای تأییدشده مربی قابل انتخاب‌اند.');return;}
-   const used=Object.entries(draft).filter(([k,v])=>k!==key&&v===id).length;
-   if(food.max_per_week!=null&&used>=food.max_per_week){setError('این غذا به سقف دفعات مجاز در هفته رسیده.');return;}
+   if(food.max_per_week!=null&&uses(id,key)>=food.max_per_week){setError(`«${food.name}» به سقف ${faNumber(food.max_per_week)} بار در هفته رسیده.`);return;}
   }
   setError('');setDraft(old=>{const next={...old};if(id)next[key]=id;else delete next[key];return next;});
  }
- async function saveWeek(){
-  if(saving)return;
-  setSaving(true);setError('');setNotice('');
-  const choices=Object.entries(draft).filter(([,id])=>Boolean(id)).map(([key,id])=>{
-   const [day,meal]=key.split('|');return {day_of_week:Number(day),meal_type:meal,meal_option_id:id};
-  });
-  const {error:err}=await createClient().rpc('set_weekly_meal_plan',{p_program_id:programId,p_week_start:week,p_choices:choices});
-  if(err){setError(err.message.includes('allowance')?'یکی از غذاها از سقف دفعات مجاز بیشتر شده.':'ذخیره برنامه انجام نشد. '+err.message);}
-  else {setSaved({...draft});setEditing(false);setNotice(choices.length?'برنامه هفتگی ذخیره شد. هر زمان می‌تونی ویرایشش کنی.':'انتخاب‌های این هفته پاک شد.');}
-  setSaving(false);
- }
- return <div className="stack">
-  <div className="card"><div className="row between"><div><span className="eyebrow">برنامه‌ریزی کاملاً اختیاری</span><h2>غذاهای هفته من</h2><p className="muted">فقط از گزینه‌های مجاز مربی انتخاب کن. برنامه اصلی و مقدار وعده‌ها تغییری نمی‌کنن.</p></div><span className="pill">{options.length} گزینه مجاز</span></div>
-   <div className="row between week-header"><button className="secondary small" disabled={saving} onClick={()=>setWeek(w=>shiftWeek(w,-1))}>هفته قبل →</button><strong>{weekLabel(week)}</strong><button className="secondary small" disabled={saving} onClick={()=>setWeek(w=>shiftWeek(w,1))}>← هفته بعد</button></div>
-  </div>
+
+ return <div className="sa-planner">
+  <div className="sa-planner-bar"><WeekSwitcher week={week} onChange={plan.setWeek} disabled={saving||loading}/>
+   {!loading&&!loadFailed&&<span className={`sa-plan-state ${editing?'editing':Object.keys(saved).length?'saved':'empty'}`}>{editing?'در حال ویرایش':Object.keys(saved).length?`برنامه ذخیره‌شده · ${faNumber(Object.keys(saved).length)} وعده`:'بدون برنامه'}</span>}</div>
   {error&&<p className="error" role="alert">{error}</p>}{notice&&<p className="success" role="status">{notice}</p>}
-  {loading?<div className="card">در حال دریافت برنامه هفته...</div>:
-   editing?<section className="card stack"><div className="row between"><div><h2>چیدن برنامه هفته</h2><p className="muted">لازم نیست همه وعده‌ها رو پر کنی.</p></div><span className="pill">{count(draft)} انتخاب</span></div>
-    <div className="chip-row days">{DAYS.map((day,i)=><button key={day} className={activeDay===i?'chip active':'chip'} onClick={()=>setActiveDay(i)}>{day}</button>)}</div>
-    <div className="meal-planner-day">{groups.map(group=>{const id=draft[slot(activeDay,group.key)]??'';const food=group.options.find(f=>f.id===id);return <div className="meal-choice" key={group.key}><div className="row"><span className="meal-emoji">{group.icon}</span><b>{group.title}</b></div><select aria-label={`غذای ${group.title} ${DAYS[activeDay]}`} disabled={saving} value={id} onChange={e=>choose(activeDay,group.key,e.target.value)}><option value="">برای این روز انتخاب نکرده‌ام</option>{group.options.map(f=><option key={f.id} value={f.id}>{f.name} · {f.portion}{f.max_per_week!=null?` · حداکثر ${f.max_per_week} بار`:''}</option>)}</select>{food&&<div className="meal-detail"><p><b>مقدار مربی:</b> {food.portion}</p>{food.instructions&&<p>{food.instructions}</p>}</div>}</div>})}</div>
-    <div className="row weekly-actions"><button disabled={saving} onClick={saveWeek}>{saving?'در حال ذخیره...':'ذخیره برنامه هفته'}</button><button className="secondary" disabled={saving} onClick={cancelEdit}>انصراف</button></div>
-   </section>:
-   count(saved)===0?<section className="card weekly-empty"><span className="weekly-empty-icon">🗓️</span><h2>هنوز برای این هفته برنامه غذایی نچیدی</h2><p className="muted">اگه دوست داری غذاهای هفته رو از بین گزینه‌های مربی انتخاب کن؛ این کار اجباری نیست.</p><button onClick={beginEdit}>چیدن برنامه این هفته</button></section>:
-   <section className="card stack"><div className="row between"><div><span className="eyebrow">برنامه ذخیره‌شده</span><h2>برنامه غذایی این هفته</h2><p className="muted">{count(saved)} وعده انتخاب شده · برای تغییر هر وعده «ویرایش برنامه» رو بزن.</p></div><button className="secondary" onClick={beginEdit}>✎ ویرایش برنامه</button></div>
-    <div className="weekly-summary-grid">{DAYS.map((day,i)=>{const items=groups.map(g=>({group:g,food:g.options.find(f=>f.id===saved[slot(i,g.key)])})).filter((x):x is {group:typeof groups[number],food:MealOption}=>Boolean(x.food));return <div className="weekly-summary-day" key={day}><h3>{day}</h3>{items.length?items.map(({group,food})=><div className="weekly-summary-meal" key={group.key}><span>{group.icon} {group.title}</span><b>{food.name}</b><small>{food.portion}</small>{food.recipe_url&&<a href={food.recipe_url} target="_blank" rel="noopener noreferrer">دستور پخت ↗</a>}{food.instagram_url&&<a href={food.instagram_url} target="_blank" rel="noopener noreferrer">ویدیوی مربی ↗</a>}</div>):<p className="muted">هنوز وعده‌ای انتخاب نشده</p>}</div>})}</div>
-   </section>}
-  <p className="info">برای استفاده از برنامه مربی نیازی به چیدن هفته نیست؛ <a href="/student/meals">گزینه‌های کلی غذایی</a> همیشه در دسترس‌اند.</p>
+
+  {loading?<div className="sa-stack"><Skeleton lines={2}/><Skeleton lines={4} tall/></div>
+  :loadFailed?<EmptyState icon="refresh" title="دریافت برنامه انجام نشد" action={<button onClick={plan.retry}>تلاش دوباره</button>}>اتصال رو بررسی کن و دوباره تلاش کن.</EmptyState>
+  :editing?<section className="sa-card sa-plan-editor" aria-label="ویرایش برنامه غذایی هفته">
+   <div className="sa-day-tabs" role="tablist" aria-label="روزهای هفته">{WEEK_DAYS.map((day,i)=>{const date=dateOfWeekDay(week,i),filled=groups.filter(g=>draft[slot(i,g.key)]).length;
+    return <button key={day} type="button" role="tab" aria-selected={activeDay===i} className={`sa-day-tab ${activeDay===i?'active':''} ${date===today?'today':''}`} onClick={()=>setActiveDay(i)}>
+     <span>{day}</span><b>{dayOfMonth(date)}</b><small>{filled?`${faNumber(filled)}/${faNumber(groups.length)}`:'—'}</small></button>;})}</div>
+   <div className="sa-slot-list">{groups.map(group=>{const key=slot(activeDay,group.key),current=draft[key]??'';
+    return <fieldset key={group.key} className="sa-slot"><legend><span aria-hidden="true">{group.icon}</span> {group.title} <small>{WEEK_DAYS[activeDay]}</small></legend>
+     <div className="sa-option-grid">
+      {group.options.map(food=>{const used=uses(food.id,key),full=food.max_per_week!=null&&used>=food.max_per_week&&current!==food.id;
+       return <label key={food.id} className={`sa-option ${current===food.id?'selected':''} ${full?'full':''}`}>
+        <input type="radio" name={key} checked={current===food.id} disabled={saving||full} onChange={()=>choose(activeDay,group.key,food.id)}/>
+        <span className="sa-option-copy"><b>{food.name}</b><small>{food.portion}</small>
+         {food.max_per_week!=null&&<em>{full?'سقف هفتگی پر شده':`${faNumber(used+(current===food.id?1:0))} از ${faNumber(food.max_per_week)} بار این هفته`}</em>}</span></label>;})}
+      <label className={`sa-option none ${!current?'selected':''}`}><input type="radio" name={key} checked={!current} disabled={saving} onChange={()=>choose(activeDay,group.key,'')}/><span className="sa-option-copy"><b>انتخاب نمی‌کنم</b><small>روز خودش تصمیم می‌گیرم</small></span></label>
+     </div></fieldset>;})}</div>
+   <div className="sa-day-nav"><button type="button" className="secondary small" disabled={activeDay===0} onClick={()=>setActiveDay(d=>d-1)}><FitIcon name="arrow" size={15}/> {activeDay>0?WEEK_DAYS[activeDay-1]:''}</button><button type="button" className="secondary small" disabled={activeDay===6} onClick={()=>setActiveDay(d=>d+1)}>{activeDay<6?WEEK_DAYS[activeDay+1]:''} <FitIcon name="arrow-left" size={15}/></button></div>
+   <div className="sa-sticky-actions"><span>{faNumber(Object.keys(draft).length)} وعده انتخاب شده{dirty?' · ذخیره نشده':''}</span><div><button type="button" className="secondary" disabled={saving} onClick={cancelEdit}>انصراف</button><button type="button" disabled={saving} onClick={saveWeek}>{saving?'در حال ذخیره...':'ذخیره برنامه هفته'}</button></div></div>
+  </section>
+  :Object.keys(saved).length===0?<EmptyState icon="calendar" tone="peach" title="هنوز برای این هفته برنامه غذایی نچیدی" action={<button onClick={beginEdit}>چیدن برنامه این هفته</button>}>
+   اگه دوست داری، غذای هر وعده رو از بین گزینه‌های مجاز مربی برای روزهای این هفته انتخاب کن. این کار اختیاریه و <Link href="/student/meals">برنامه غذایی اصلی</Link> همیشه در دسترسه.</EmptyState>
+  :<section className="sa-saved-plan" aria-label="برنامه ذخیره‌شده">
+   <div className="sa-row-between"><div><span className="sa-eyebrow">برنامه ذخیره‌شده</span><h2>غذاهای این هفته من</h2></div><button className="secondary" onClick={beginEdit}><FitIcon name="edit" size={16}/> ویرایش برنامه</button></div>
+   <div className="sa-week-days">{WEEK_DAYS.map((day,i)=>{const date=dateOfWeekDay(week,i);const items=groups.map(g=>({group:g,food:g.options.find(f=>f.id===saved[slot(i,g.key)])})).filter(x=>x.food);
+    return <article key={day} className={`sa-week-day ${date===today?'today':''}`}><header><b>{day}</b><small>{shortDate(date)}</small>{date===today&&<span className="sa-tag">امروز</span>}</header>
+     {items.length?<ul>{items.map(({group,food})=><li key={group.key}><Link href={`/student/meals/food/${food!.id}`}><span>{group.icon} {group.title}</span><b>{food!.name}</b><small>{food!.portion}</small></Link></li>)}</ul>:<p className="sa-muted-small">وعده‌ای انتخاب نشده</p>}</article>;})}</div>
+  </section>}
  </div>;
 }

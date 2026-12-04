@@ -10,11 +10,15 @@
     "demo": "node scripts/serve-demo.mjs",
     "test:demo": "node tests/demo-smoke.mjs",
     "test:source": "node tests/source-integrity.mjs",
-    "test": "npm run test:demo && npm run test:source && npm run test:mobile && npm run test:ui",
+    "test": "npm run test:demo && npm run test:source && npm run test:mobile && npm run test:ui && npm run test:student",
     "test:mobile": "node tests/mobile-smoke.mjs",
     "demo:bundle": "node scripts/build-one-click-demo.mjs",
     "test:ui": "node tests/v2-ui-smoke.mjs",
-    "check:syntax": "node scripts/check-tsx-syntax.mjs"
+    "check:syntax": "node scripts/check-tsx-syntax.mjs",
+    "test:student": "node tests/student-logic.mjs && node tests/student-app.mjs",
+    "test:db": "node tests/db-rpc.mjs",
+    "import:programs": "node scripts/import-programs.mjs",
+    "test:import": "node tests/import-programs.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",

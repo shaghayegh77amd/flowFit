@@ -1,0 +1,46 @@
+﻿program,day,warmup,order,name_fa,name_en,sets,reps,duration_seconds,per_side,coach_note_fa,prescription_text_fa
+fitflow-example-month-1,روز اول — پایین‌تنه,۵ دقیقه دوچرخه گرم‌کردن + ۱۰ دقیقه Hip Mobility روی تشک + Cat–Cow,1,پرس پا,Leg Press,4,12,,False,پا دو برابر عرض بدن باز و پنجه‌ها ۴۵ درجه رو به بیرون,
+fitflow-example-month-1,روز اول — پایین‌تنه,۵ دقیقه دوچرخه گرم‌کردن + ۱۰ دقیقه Hip Mobility روی تشک + Cat–Cow,2,گابلت اسکوات,Goblet Squat,3,12,,False,,
+fitflow-example-month-1,روز اول — پایین‌تنه,۵ دقیقه دوچرخه گرم‌کردن + ۱۰ دقیقه Hip Mobility روی تشک + Cat–Cow,3,پشت پا خوابیده,Lying Leg Curl,3,15,,False,,
+fitflow-example-month-1,روز اول — پایین‌تنه,۵ دقیقه دوچرخه گرم‌کردن + ۱۰ دقیقه Hip Mobility روی تشک + Cat–Cow,4,جلو پا دستگاه,Leg Extension,4,12,,False,مکث یک ثانیه بالا,
+fitflow-example-month-1,روز اول — پایین‌تنه,۵ دقیقه دوچرخه گرم‌کردن + ۱۰ دقیقه Hip Mobility روی تشک + Cat–Cow,5,کیک بک سیمکش ایستاده,Cable Kickback,3,15,,True,هر پا,
+fitflow-example-month-1,روز اول — پایین‌تنه,۵ دقیقه دوچرخه گرم‌کردن + ۱۰ دقیقه Hip Mobility روی تشک + Cat–Cow,6,ساق پا ایستاده,Standing Calf Raise,3,20,,False,با تمپو اجرا نشود؛ تمرکز روی عضله ساق,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,1,لت سیمکش جلو,Lat Pulldown (Front),4,12,,False,با تمپو نباشد,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,2,قایقی دستگاه دست جمع,Seated Cable Row,3,12,,False,کمر صاف؛ وقتی عقب می‌آیی دست‌ها از پشت به هم نزدیک شوند,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,3,پرس سینه دستگاه,Machine Chest Press,3,12,,False,زاویه بازو با بدن حدود ۷۵ تا ۹۰ درجه نباشد,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,4,پرس بالا سینه دمبل,Incline Dumbbell Press,3,10,,False,زاویه بازو با بدن حدود ۷۵ تا ۹۰ درجه نباشد,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,5,فیس پول,Face Pull,3,15,,False,محل قرارگیری سیمکش حدود ۳۰ سانتی‌متر بالاتر از سر,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,6,نشر جانب دمبل نشسته,Lateral Raise,3,15,,False,کمی به جلو خم در حد ۱۰ درجه,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,7,پشت بازو سیمکش,Triceps Extension,3,12,,False,,
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,8,پلانک + کرانچ,Crunch + Plank,,,,False,,۳۰ ثانیه پلانک + ۱۰ تکرار کرانچ
+fitflow-example-month-1,روز دوم — پوش و پول,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,9,تردمیل,Treadmill,,,600,False,,۱۰ دقیقه، سرعت ۴ و شیب ۶
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,1,ددلیفت رومانیایی دمبل,Dumbbell Romanian Deadlift,3,12,,False,کمر صاف و بدون کمربند,
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,2,استپ آپ,Step-Up,3,10,,True,هر پا، ارتفاع هم‌تراز زانو,
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,3,خارج ران دستگاه,Abductor Machine,3,15,,False,با کمی مکث انتهای دامنه,
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,4,پرس سرشانه دستگاه,Shoulder Press Machine,3,12,,False,زاویه آرنج ۹۰ درجه,
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,5,جلو بازو سیمکش طناب + میله صاف,Cable Biceps Curl,3,12,,False,سوپرست نیست؛ یک بار سه ست با طناب، یک بار سه ست با میله صاف [ابهام در تعداد کل ست‌ها؛ تأیید لازم],
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,6,بک اکستنشن,Back Extension,3,12,,False,,
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,7,ددباگ,Dead Bug,3,10,,True,ثبات قسمت مرکزی بدن,
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,8,برد داگ,Bird Dog,3,10,,True,کنترل لگن,
+fitflow-example-month-1,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility + Rotator Cuff,9,تردمیل,Treadmill,,,900,False,,۵ دقیقه شیب صاف سرعت ۵ + ۱۰ دقیقه شیب ۸ سرعت ۴
+fitflow-example-month-2,روز اول — پایین‌تنه,۵ دقیقه پیاده‌روی + ۱۰ دقیقه Hip Mobility,1,اسکوات روی صندلی,Box Squat,4,12,,False,کنترل تا نشستن کامل,
+fitflow-example-month-2,روز اول — پایین‌تنه,۵ دقیقه پیاده‌روی + ۱۰ دقیقه Hip Mobility,2,اسپلیت اسکوات بلغاری,Bulgarian Split Squat,3,10,,True,هر پا؛ تکیه به صندلی,
+fitflow-example-month-2,روز اول — پایین‌تنه,۵ دقیقه پیاده‌روی + ۱۰ دقیقه Hip Mobility,3,ددلیفت رومانیایی تک پا,Single Leg Romanian Deadlift,3,12,,True,هر پا؛ تعادل را حفظ کن,
+fitflow-example-month-2,روز اول — پایین‌تنه,۵ دقیقه پیاده‌روی + ۱۰ دقیقه Hip Mobility,4,پل باسن مارچ,Glute Bridge March,3,16,,False,تناوبی,
+fitflow-example-month-2,روز اول — پایین‌تنه,۵ دقیقه پیاده‌روی + ۱۰ دقیقه Hip Mobility,5,ساق پا ایستاده,Standing Calf Raise,3,20,,False,مکث بالا,
+fitflow-example-month-2,روز اول — پایین‌تنه,۵ دقیقه پیاده‌روی + ۱۰ دقیقه Hip Mobility,6,وال سیت,Wall Sit,3,,,False,,۳ ست، هر ست ۳۰ تا ۴۵ ثانیه، پشت به دیوار
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,1,شنا روی میز,Incline Push-up,4,10,,False,,
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,2,زیربغل تک دمبل,One Arm DB Row,3,12,,True,هر دست؛ دمبل با هر جسم سنگینی جایگزین شود,
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,3,پرس آرنولدی,Arnold Press,3,12,,False,,
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,4,فلای معکوس,Rear Delt Fly,3,15,,False,,
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,5,جلو بازو چکشی,Hammer Curl,3,12,,False,,
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,6,پشت بازو بالای سر,Overhead Triceps Extension,3,12,,False,,
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,7,ددباگ,Dead Bug,3,10,,True,هر سمت,
+fitflow-example-month-2,روز دوم — بالاتنه و شکم,۱۰ دقیقه Shoulder Mobility,8,ساید پلانک,Side Plank,3,,,True,,۳ ست ۲۰ تا ۳۰ ثانیه، هر سمت
+fitflow-example-month-2,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility,1,اسکوات + شولدر پرس,Squat to Shoulder Press,3,12,,False,,
+fitflow-example-month-2,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility,2,ددلیفت رومانیایی,Romanian Deadlift,3,12,,False,,
+fitflow-example-month-2,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility,3,استپ آپ,Step-up,3,12,,True,هر پا؛ سیمکش ایستاده یا بارفیکس کمکی [یادداشت منبع مربوط به این ردیف؛ نیاز به تأیید],
+fitflow-example-month-2,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility,4,فارمر کری,Farmer Carry,3,,,False,,۳ رفت و برگشت؛ هر سمت ۲۰ متر
+fitflow-example-month-2,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility,5,شکم کوهنورد,Mountain Climber,3,20,,False,,
+fitflow-example-month-2,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility,6,کرانچ معکوس,Reverse Crunch,3,12,,False,,
+fitflow-example-month-2,روز سوم — فول بادی,۱۰ دقیقه Shoulder Mobility,7,بیر کراول,Bear Crawl,3,,,False,,۳ ست، ۲۰ تا ۳۰ ثانیه

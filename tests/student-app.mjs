@@ -1,0 +1,53 @@
+// Guards the student-app product rules at the source level.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..');
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const walk=d=>fs.readdirSync(path.join(root,d),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+const studentFiles=[...walk('app/student'),...walk('components/student'),...walk('lib/student')].filter(f=>/\.tsx?$/.test(f));
+const all=Object.fromEntries(studentFiles.map(f=>[f,read(f)]));
+
+const routes=['app/student/page.tsx','app/student/onboarding/page.tsx','app/student/meals/page.tsx','app/student/meals/food/[id]/page.tsx','app/student/meals/week/page.tsx',
+ 'app/student/workouts/page.tsx','app/student/workouts/day/[day]/page.tsx','app/student/workouts/week/page.tsx','app/student/progress/page.tsx',
+ 'app/student/check-in/page.tsx','app/student/profile/page.tsx','app/student/profile/edit/page.tsx','app/student/form-check/page.tsx','app/student/loading.tsx','app/student/error.tsx'];
+for(const r of routes)assert.ok(fs.existsSync(path.join(root,r)),`Missing student route ${r}`);
+
+// Persistence lives in Supabase, never in browser storage.
+for(const [f,src] of Object.entries(all))assert.ok(!/localStorage|sessionStorage|indexedDB/.test(src),`${f} must not persist student data in the browser`);
+// Private videos: signed URLs only.
+for(const [f,src] of Object.entries(all))assert.ok(!src.includes('getPublicUrl'),`${f} must not create public video URLs`);
+assert.match(read('components/student/ExerciseVideoUpload.tsx'),/createSignedUploadUrl/);
+assert.match(read('components/student/ExerciseVideoUpload.tsx'),/storage\.from\('exercise-videos'\)\.remove/,'failed submissions must clean up uploaded objects');
+// No invented metrics.
+for(const [f,src] of Object.entries(all))assert.ok(!/کالری|calorie|adherence_percent|٪ پایبندی/i.test(src),`${f} must not show fabricated calorie/adherence metrics`);
+
+// Weekly planners: required copy, explicit save/cancel, atomic RPC saves.
+const meal=read('components/student/MealWeekPlanner.tsx'),workout=read('components/student/WorkoutWeekPlanner.tsx'),hook=read('components/student/useWeeklyPlan.ts');
+for(const t of ['هنوز برای این هفته برنامه غذایی نچیدی','چیدن برنامه این هفته','ویرایش برنامه','set_weekly_meal_plan'])assert.ok(meal.includes(t),`Meal planner missing: ${t}`);
+for(const t of ['هنوز برنامه تمرینی این هفته رو نچیدی','چیدن برنامه تمرینی هفته','ویرایش برنامه','set_weekly_workout_plan'])assert.ok(workout.includes(t),`Workout planner missing: ${t}`);
+for(const t of ['beginEdit','cancelEdit','saveWeek','beforeunload'])assert.ok(hook.includes(t),`Weekly plan state missing: ${t}`);
+for(const src of [meal,workout])assert.ok(!/type="checkbox"[^>]*enable|toggle-wrapper/.test(src),'Planners must not use an enable/disable toggle');
+assert.ok(!/\.from\('weekly_(meal|workout)_selections'\)\.(insert|update|upsert|delete)/.test(meal+workout),'Weekly selections are written only via RPC');
+
+// Students never write coach-owned tables.
+for(const [f,src] of Object.entries(all))assert.ok(!/from\('(programs|meal_options|workout_exercises|workout_days)'\)\.(insert|update|upsert|delete)/.test(src),`${f} must not modify coach program data`);
+// Logging and check-ins go through validating RPCs.
+assert.match(read('components/student/ExerciseCard.tsx'),/rpc\('save_exercise_log'/);
+assert.match(read('components/student/CheckInForm.tsx'),/rpc\('submit_monthly_check_in'/);
+assert.match(read('components/student/OnboardingWizard.tsx'),/rpc\('complete_student_onboarding'\)/);
+// Onboarding gate on every student page except onboarding itself.
+for(const r of routes.filter(r=>r.endsWith('page.tsx')&&!r.includes('onboarding')))assert.match(read(r),/requireStudent\(\)/,`${r} must use the onboarding-aware student guard`);
+assert.match(read('lib/student/server.ts'),/redirect\('\/student\/onboarding'\)/);
+// Exercise without video never falls back to another video.
+assert.match(read('components/student/ExerciseTutorial.tsx'),/if\(!url\)return/);
+
+// PATCH is relayed through the app server for networks that drop it in the browser.
+const browserClient=read('lib/supabase/browser.ts'),relay=read('app/api/rest-patch/route.ts');
+assert.match(browserClient,/\/api\/rest-patch/);assert.match(browserClient,/global: \{ fetch: patchSafeFetch \}/);
+assert.match(relay,/startsWith\("\/rest\/v1\/"\)/,'relay must be limited to the REST API');assert.match(relay,/method: "PATCH"/);
+assert.ok(!/service_role|SERVICE_ROLE/i.test(relay),'relay must forward the user JWT, never a service key');
+const sql=read('supabase/migrations/20261203090006_student_app.sql');
+for(const t of ['create table public.workout_days','enable row level security','public.submit_monthly_check_in','public.save_exercise_log','public.complete_student_onboarding','public.get_invite_summary','revoke insert on public.check_ins'])assert.ok(sql.includes(t),`Student migration missing ${t}`);
+assert.ok(!/drop table|drop column|truncate|delete from/i.test(sql),'Student migration must be additive');
+console.log(`PASS: ${routes.length} student routes, persistence/privacy rules, planner states, coach-owned data protection`);

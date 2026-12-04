@@ -10,9 +10,11 @@ function walk(dir){for(const name of fs.readdirSync(dir)){const p=path.join(dir,
  }
 }}
 walk(base);
-const migration=fs.readFileSync(path.join(base,'supabase/migrations/0003_pilot_features.sql'),'utf8');
-const weeklyMigration=fs.readFileSync(path.join(base,'supabase/migrations/0004_workout_week_planner.sql'),'utf8');
-const weeklySaveMigration=fs.readFileSync(path.join(base,'supabase/migrations/0005_weekly_meal_plan_save.sql'),'utf8');
+// Migrations carry timestamp prefixes; match on the stable name suffix.
+const migrationFile=suffix=>{const dir=path.join(base,'supabase/migrations'),f=fs.readdirSync(dir).find(n=>n.endsWith(suffix));assert.ok(f,`Missing migration *${suffix}`);return fs.readFileSync(path.join(dir,f),'utf8');};
+const migration=migrationFile('_pilot_features.sql');
+const weeklyMigration=migrationFile('_workout_week_planner.sql');
+const weeklySaveMigration=migrationFile('_weekly_meal_plan_save.sql');
 for(const token of ['public.set_weekly_meal_plan','public.set_weekly_workout_plan','pg_advisory_xact_lock','Not an approved meal option','Weekly allowance exceeded'])assert.ok(weeklySaveMigration.includes(token),'Missing secure atomic weekly save: '+token);
 for(const text of ['create table public.weekly_workout_selections','public.set_weekly_workout_day','enable row level security'])assert.ok(weeklyMigration.includes(text),'Missing workout week feature: '+text);
 const catalog=JSON.parse(fs.readFileSync(path.join(base,'data/seed-catalog.json'),'utf8'));

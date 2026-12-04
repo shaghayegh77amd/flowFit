@@ -1,11 +1,16 @@
 import Link from 'next/link';
-import { AppShell } from "@/components/AppShell";
-import { MealWeekPlanner } from "@/components/student/MealWeekPlanner";
-import { requireRole } from "@/lib/auth";
-export default async function MealsPage(){const {supabase,profile}=await requireRole("student");
- const {data:program}=await supabase.from("programs").select("id,title").eq("student_id",profile.id).eq("status","published").order("published_at",{ascending:false}).limit(1).maybeSingle();
- const {data:options}=program?await supabase.from("meal_options").select("*").eq("program_id",program.id).order("created_at"):{data:[]};
- return <AppShell role="student" name={profile.full_name}><main className="page"><div className="headline"><div><Link href="/student/meals">← برنامه غذایی کلی</Link><h1>تقویم اختیاری غذای هفته</h1><p>{program?.title||"هنوز برنامه‌ای ندارید"} · انتخاب غذاها اختیاریه.</p></div></div>
- {program&&options?.length?<MealWeekPlanner studentId={profile.id} programId={program.id} options={options}/>:<div className="card empty">مربی هنوز برای تو گزینه غذایی منتشر نکرده.</div>}
+import {AppShell} from '@/components/AppShell';
+import {MealWeekPlanner} from '@/components/student/MealWeekPlanner';
+import {EmptyState,PageHeader} from '@/components/student/ui';
+import {requireStudent,getActiveProgram,getMealOptions} from '@/lib/student/server';
+
+export default async function MealWeekPage(){
+ const {supabase,profile}=await requireStudent();
+ const program=await getActiveProgram(supabase,profile.id);
+ const options=program?await getMealOptions(supabase,program.id):[];
+ return <AppShell role="student" name={profile.full_name}><main className="page sa-page">
+  <PageHeader back={{href:'/student/meals',label:'برنامه غذایی'}} eyebrow="اختیاری" title="برنامه غذایی هفته" subtitle="فقط از گزینه‌های مجاز مربی انتخاب می‌کنی؛ مقدارها و برنامه اصلی تغییری نمی‌کنن."/>
+  {program&&options.length?<MealWeekPlanner key={program.id} studentId={profile.id} programId={program.id} options={options}/>
+   :<EmptyState icon="food" tone="peach" title="هنوز برنامه غذایی منتشر نشده" action={<Link className="button secondary" href="/student">بازگشت به خانه</Link>}>بعد از انتشار برنامه توسط مربی می‌تونی غذاهای هفته رو بچینی.</EmptyState>}
  </main></AppShell>;
 }

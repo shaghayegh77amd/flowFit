@@ -3,6 +3,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
+import { Brand } from "@/components/ui/Brand";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
@@ -37,16 +38,16 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     setPending(false);
   }
   return <div className="auth-wrap"><section className="auth-card">
-    <div className="logo"><span className="brand-mark">✦</span> FitFlow</div>
+    <div className="logo"><Brand /></div>
     <h1>{mode === "login" ? "ورود به حساب" : "ساخت حساب مربی"}</h1>
     <p className="muted">{mode === "login" ? "برنامه‌ها و شاگردهای شما در یک جا" : "فعلاً ثبت‌نام مستقل برای مربی فعال است. شاگرد از لینک دعوت ثبت‌نام می‌کند."}</p>
     <form onSubmit={submit} className="stack">
       {mode === "register" && <label>نام و نام خانوادگی<input name="full_name" required minLength={2} autoComplete="name" placeholder="نام مربی" /></label>}
-      <label>ایمیل<input name="email" type="email" required autoComplete="email" placeholder="name@example.com" /></label>
-      <label>رمز عبور<input name="password" type="password" minLength={8} required autoComplete={mode === "login" ? "current-password" : "new-password"} /></label>
+      <label>ایمیل<input name="email" type="email" required autoComplete="email" dir="ltr" placeholder="name@example.com" /></label>
+      <label>رمز عبور<input name="password" type="password" minLength={8} required autoComplete={mode === "login" ? "current-password" : "new-password"} dir="ltr" aria-describedby={mode === "register" ? "password-hint" : undefined} />{mode === "register" && <span id="password-hint" className="sa-field-hint">حداقل ۸ کاراکتر</span>}</label>
       {error && <p className="error" role="alert">{error}</p>}
-      {notice && <p className="success">{notice}</p>}
-      {mode === "login" && <div style={{textAlign:"left"}}><Link href="/forgot-password" className="small-text">رمز عبور رو فراموش کردی؟</Link></div>}
+      {notice && <p className="success" role="status">{notice}</p>}
+      {mode === "login" && <div className="auth-aside"><Link href="/forgot-password" className="small-text">رمز عبور رو فراموش کردی؟</Link></div>}
       <button disabled={pending} type="submit">{pending ? "در حال پردازش..." : mode === "login" ? "ورود" : "ثبت‌نام مربی"}</button>
     </form>
     <p className="muted center">{mode === "login" ? <>مربی جدید هستید؟ <Link href="/register">ایجاد حساب</Link></> : <>حساب دارید؟ <Link href="/login">ورود</Link></>}</p>

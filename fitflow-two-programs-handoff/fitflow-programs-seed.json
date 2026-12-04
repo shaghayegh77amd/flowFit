@@ -1,0 +1,1277 @@
+{
+  "format_version": 1,
+  "language": "fa-IR",
+  "intended_for": "FitFlow local development seed only",
+  "sources": "Four screenshots of two two-page PDFs provided by the user",
+  "source_fidelity_note": "Workout exercise names and prescriptions transcribed from the legible workout-page screenshots. Nutrition screenshots are too small to verify all amounts: approximate or partial descriptions have review_required=true and MUST NOT be silently treated as medically approved exact prescriptions. Original source screenshots are included.",
+  "privacy": {
+    "demo_student_use_anonymized_data": true,
+    "never_create_real_auth_user_with_raw_sql": true,
+    "coach_account": "resolve from current authenticated coach auth.uid/email in local Supabase; never hardcode or invent email",
+    "student_account": "create coach-owned demo student via sanctioned app/backend flow; avoid linking a real person without explicit authorization"
+  },
+  "import_policy": {
+    "verified_only_auto_publish": false,
+    "requires_manual_review_for_unverified_nutrition": true,
+    "idempotent_upsert_key": "seed_key",
+    "month_1_state": "archived or prior published",
+    "month_2_state": "current published after review",
+    "preserve_coach_account": true
+  },
+  "programs": [
+    {
+      "seed_key": "fitflow-example-month-1",
+      "title_fa": "برنامه ماه اول — نمونه واقعی",
+      "sequence": 1,
+      "date_jalali": "1405/07/26",
+      "source_files": [
+        "IMG_1666.png",
+        "IMG_1667.png"
+      ],
+      "source_personal_stats": {
+        "height_cm": 170,
+        "weight_kg": 82,
+        "age_at_issue": 27,
+        "use_in_demo_profile": false
+      },
+      "nutrition": [
+        {
+          "meal_key": "breakfast",
+          "label_fa": "صبحانه",
+          "alternatives": [
+            {
+              "title_fa": "تخم‌مرغ و نان سبوس‌دار",
+              "ingredients_or_description_fa": "تخم‌مرغ آب‌پز یا نیمرو + سفیده/نان جو یا سبوس‌دار + سبزی خوردن دلخواه",
+              "coach_note_fa": "تعداد تخم‌مرغ و اندازه نان نیازمند خواندن PDF",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "صبحانه تخم‌مرغ و شیر/نان",
+              "ingredients_or_description_fa": "تخم‌مرغ + شیر کم‌چرب/نان + دارچین + مغزها یا دانه چیا",
+              "coach_note_fa": "اجزای جایگزین و اندازه‌ها از منبع اصلی تأیید شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "ماست یونانی و میوه",
+              "ingredients_or_description_fa": "ماست یونانی + دارچین + استویا + پرتقال کوچک یا دانه چیا/گرانولا رژیمی",
+              "coach_note_fa": "مقدار ماست در ماه اول ۲۰۰ گرم دیده می‌شود؛ مقدار ماه دوم تأیید شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "چای یا قهوه آزاد",
+              "ingredients_or_description_fa": "چای و قهوه آزاد؛ در صورت تمایل با شیر کم‌چرب",
+              "coach_note_fa": "این ردیف به‌صورت توضیح تکمیلی است نه وعده مستقل",
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "snack_1",
+          "label_fa": "میان‌وعده ۱",
+          "alternatives": [
+            {
+              "title_fa": "خرما همراه مغزها",
+              "ingredients_or_description_fa": "خرما با بادام‌زمینی یا فندق",
+              "coach_note_fa": "تعداد و مقدار دقیق از PDF بررسی شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "میوه فصل",
+              "ingredients_or_description_fa": "سیب یا پرتقال یا کیوی متوسط",
+              "coach_note_fa": null,
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "رایس‌کیک و کره بادام‌زمینی",
+              "ingredients_or_description_fa": "رایس‌کیک + کره بادام‌زمینی یا مربای هویج بدون قند + مقدار کمی استویا",
+              "coach_note_fa": "مقدار دقیق بررسی شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "اسموتی شیر و توت‌فرنگی",
+              "ingredients_or_description_fa": "شیر کم‌چرب + توت‌فرنگی + یخ",
+              "coach_note_fa": "۱۵۰ گرم توت در توضیحات دیده می‌شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "lunch",
+          "label_fa": "ناهار",
+          "alternatives": [
+            {
+              "title_fa": "مرغ یا بوقلمون با برنج",
+              "ingredients_or_description_fa": "۱۵۰ گرم سینه مرغ یا بوقلمون گریل / گوشت چرخ‌کرده + برنج کته یا پاستا پخته",
+              "coach_note_fa": "مقدار برنج حدود ۶۰ گرم و پاستا ۵۰ گرم در تصویر دیده می‌شود؛ نیازمند تأیید",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "تن ماهی بدون روغن و شویدپلو",
+              "ingredients_or_description_fa": "۱۲۰ گرم تن ماهی بدون روغن + ۶۰ گرم شویدپلو",
+              "coach_note_fa": "برچسب اندازه‌ها در تصویر خواناست ولی کامل بررسی شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "سالاد تن ماهی",
+              "ingredients_or_description_fa": "تن ماهی بدون روغن + سیب‌زمینی آبپز + ذرت + خیارشور + پیازچه + فلفل دلمه + ماست کم چرب",
+              "coach_note_fa": "دستور در ستون توضیحات است؛ مقادیر دقیق نیازمند بازخوانی",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "مرغ ریش‌شده و زرشک‌پلو",
+              "ingredients_or_description_fa": "مرغ ریش‌شده + برنج کته + زرشک + هویج",
+              "coach_note_fa": "مقادیر دقیق به بازخوانی نیاز دارند",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "سالاد سبزیجات و پروتئین",
+              "ingredients_or_description_fa": "کاهو، کلم، هویج و سبزیجات آزاد همراه منبع پروتئین",
+              "coach_note_fa": "سس هزارجزیره صفر کالری به عنوان توضیح دیده می‌شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "snack_2",
+          "label_fa": "میان‌وعده ۲",
+          "alternatives": [
+            {
+              "title_fa": "قهوه/چای و شکلات تلخ و میوه",
+              "ingredients_or_description_fa": "چای/قهوه + ۵ گرم شکلات تلخ + میوه مثل موز و خرما",
+              "coach_note_fa": "در روز تمرین به قبل تمرین نسبت داده شده",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "ماست کم‌چرب",
+              "ingredients_or_description_fa": "حدود ۲۰۰ گرم ماست کم‌چرب، ایسلندی یا یونانی",
+              "coach_note_fa": "در صورت تمرین ممکن است بعد تمرین باشد",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "شیک پروتئینی",
+              "ingredients_or_description_fa": "شیر کم‌چرب + اسکوب وی + یخ + دارچین + ۳ گرم کراتین (دلخواه)",
+              "coach_note_fa": "از متن تصویر؛ دستور مکمل را بدون تأیید مربی به نمایش توصیه‌ای تبدیل نکن",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "تخم‌مرغ آب‌پز",
+              "ingredients_or_description_fa": "دو عدد تخم‌مرغ آب‌پز",
+              "coach_note_fa": null,
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            },
+            {
+              "title_fa": "سویا یا حبوبات",
+              "ingredients_or_description_fa": "سویا یا لوبیا سوخاری حدود ۱۰۰ گرم",
+              "coach_note_fa": "نوع و مقدار تأیید شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "پروتئین بار",
+              "ingredients_or_description_fa": "پروتئین بار یا بسته بیسکویت پروتئینی",
+              "coach_note_fa": "برند و مقدار مبهم",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "dinner",
+          "label_fa": "شام",
+          "alternatives": [
+            {
+              "title_fa": "مرغ و سبزیجات بخارپز",
+              "ingredients_or_description_fa": "۱۲۰ گرم مرغ یا بوقلمون + سالاد یا سبزیجات بخارپز",
+              "coach_note_fa": "روز تمرین با ۵۰ گرم برنج کته یا سیب‌زمینی جایگزین طبق توضیح",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "املت سبزیجات",
+              "ingredients_or_description_fa": "املت با قارچ، اسفناج و سبزیجات + ۲ عدد تخم‌مرغ",
+              "coach_note_fa": "به همراه سه پاف روغن زیتون یا کنجد؛ روز تمرین نان جو یا سیب زمینی کوچک در توضیح",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "عدسی یا خوراک لوبیا",
+              "ingredients_or_description_fa": "عدسی یا خوراک لوبیا",
+              "coach_note_fa": "حدود ۲۰۰ گرم در تصویر دیده می‌شود، دقیق تأیید شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "مرغ گریل و سالاد",
+              "ingredients_or_description_fa": "مرغ گریل + سبزیجات",
+              "coach_note_fa": "حدود ۱۴۰ گرم مرغ پخته در تصویر دیده می‌شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "سبزیجات برگ سبز یا سالاد",
+              "ingredients_or_description_fa": "سبزیجات برگ سبز یا سالاد",
+              "coach_note_fa": "بدون هیچ سس، آبلیمو و سرکه",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "before_sleep",
+          "label_fa": "قبل خواب (در صورت بی‌خوابی)",
+          "alternatives": [
+            {
+              "title_fa": "شیر کم‌چرب و دارچین",
+              "ingredients_or_description_fa": "شیر کم‌چرب + دارچین",
+              "coach_note_fa": "روزانه نهایتاً یک لیوان شیر",
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            },
+            {
+              "title_fa": "دمنوش بابونه یا رازیانه",
+              "ingredients_or_description_fa": "دمنوش بابونه یا رازیانه",
+              "coach_note_fa": "بدون بیسکویت یا نان",
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            }
+          ]
+        }
+      ],
+      "workouts": [
+        {
+          "title_fa": "روز اول — پایین‌تنه",
+          "warmup_fa": "۵ دقیقه دوچرخه گرم‌کردن + ۱۰ دقیقه Hip Mobility روی تشک + Cat–Cow",
+          "exercises": [
+            {
+              "name_en": "Leg Press",
+              "name_fa": "پرس پا",
+              "category": "main",
+              "order": 1,
+              "sets": 4,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "پا دو برابر عرض بدن باز و پنجه‌ها ۴۵ درجه رو به بیرون",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Goblet Squat",
+              "name_fa": "گابلت اسکوات",
+              "category": "main",
+              "order": 2,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Lying Leg Curl",
+              "name_fa": "پشت پا خوابیده",
+              "category": "main",
+              "order": 3,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Leg Extension",
+              "name_fa": "جلو پا دستگاه",
+              "category": "main",
+              "order": 4,
+              "sets": 4,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "مکث یک ثانیه بالا",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Cable Kickback",
+              "name_fa": "کیک بک سیمکش ایستاده",
+              "category": "main",
+              "order": 5,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "هر پا",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Standing Calf Raise",
+              "name_fa": "ساق پا ایستاده",
+              "category": "main",
+              "order": 6,
+              "sets": 3,
+              "reps": 20,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "با تمپو اجرا نشود؛ تمرکز روی عضله ساق",
+              "rest_seconds": null
+            }
+          ],
+          "session_note_fa": null
+        },
+        {
+          "title_fa": "روز دوم — پوش و پول",
+          "warmup_fa": "۱۰ دقیقه Shoulder Mobility + Rotator Cuff",
+          "exercises": [
+            {
+              "name_en": "Lat Pulldown (Front)",
+              "name_fa": "لت سیمکش جلو",
+              "category": "main",
+              "order": 1,
+              "sets": 4,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "با تمپو نباشد",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Seated Cable Row",
+              "name_fa": "قایقی دستگاه دست جمع",
+              "category": "main",
+              "order": 2,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "کمر صاف؛ وقتی عقب می‌آیی دست‌ها از پشت به هم نزدیک شوند",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Machine Chest Press",
+              "name_fa": "پرس سینه دستگاه",
+              "category": "main",
+              "order": 3,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "زاویه بازو با بدن حدود ۷۵ تا ۹۰ درجه نباشد",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Incline Dumbbell Press",
+              "name_fa": "پرس بالا سینه دمبل",
+              "category": "main",
+              "order": 4,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "زاویه بازو با بدن حدود ۷۵ تا ۹۰ درجه نباشد",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Face Pull",
+              "name_fa": "فیس پول",
+              "category": "main",
+              "order": 5,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "محل قرارگیری سیمکش حدود ۳۰ سانتی‌متر بالاتر از سر",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Lateral Raise",
+              "name_fa": "نشر جانب دمبل نشسته",
+              "category": "main",
+              "order": 6,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "کمی به جلو خم در حد ۱۰ درجه",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Triceps Extension",
+              "name_fa": "پشت بازو سیمکش",
+              "category": "main",
+              "order": 7,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Crunch + Plank",
+              "name_fa": "پلانک + کرانچ",
+              "category": "main",
+              "order": 8,
+              "sets": null,
+              "reps": null,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null,
+              "prescription_text_fa": "۳۰ ثانیه پلانک + ۱۰ تکرار کرانچ"
+            },
+            {
+              "name_en": "Treadmill",
+              "name_fa": "تردمیل",
+              "category": "cardio",
+              "order": 9,
+              "sets": null,
+              "reps": null,
+              "duration_seconds": 600,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null,
+              "prescription_text_fa": "۱۰ دقیقه، سرعت ۴ و شیب ۶"
+            }
+          ],
+          "session_note_fa": null
+        },
+        {
+          "title_fa": "روز سوم — فول بادی",
+          "warmup_fa": "۱۰ دقیقه Shoulder Mobility + Rotator Cuff",
+          "exercises": [
+            {
+              "name_en": "Dumbbell Romanian Deadlift",
+              "name_fa": "ددلیفت رومانیایی دمبل",
+              "category": "main",
+              "order": 1,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "کمر صاف و بدون کمربند",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Step-Up",
+              "name_fa": "استپ آپ",
+              "category": "main",
+              "order": 2,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "هر پا، ارتفاع هم‌تراز زانو",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Abductor Machine",
+              "name_fa": "خارج ران دستگاه",
+              "category": "main",
+              "order": 3,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "با کمی مکث انتهای دامنه",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Shoulder Press Machine",
+              "name_fa": "پرس سرشانه دستگاه",
+              "category": "main",
+              "order": 4,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "زاویه آرنج ۹۰ درجه",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Cable Biceps Curl",
+              "name_fa": "جلو بازو سیمکش طناب + میله صاف",
+              "category": "main",
+              "order": 5,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "سوپرست نیست؛ یک بار سه ست با طناب، یک بار سه ست با میله صاف [ابهام در تعداد کل ست‌ها؛ تأیید لازم]",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Back Extension",
+              "name_fa": "بک اکستنشن",
+              "category": "main",
+              "order": 6,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Dead Bug",
+              "name_fa": "ددباگ",
+              "category": "main",
+              "order": 7,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "ثبات قسمت مرکزی بدن",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Bird Dog",
+              "name_fa": "برد داگ",
+              "category": "main",
+              "order": 8,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "کنترل لگن",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Treadmill",
+              "name_fa": "تردمیل",
+              "category": "cardio",
+              "order": 9,
+              "sets": null,
+              "reps": null,
+              "duration_seconds": 900,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null,
+              "prescription_text_fa": "۵ دقیقه شیب صاف سرعت ۵ + ۱۰ دقیقه شیب ۸ سرعت ۴"
+            }
+          ],
+          "session_note_fa": null
+        }
+      ],
+      "supplementary_training": [
+        {
+          "title_fa": "تمرینات مرکزی بدن (یک روز در میان)",
+          "exercises": [
+            {
+              "name_en": "Pelvic Tilt",
+              "name_fa": "تیلت لگن",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Glute Bridge",
+              "name_fa": "پل باسن",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 20,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Dead Bug",
+              "name_fa": "ددباگ",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Bird Dog",
+              "name_fa": "برد داگ",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            }
+          ],
+          "mobility_fa": "Hip Mobility حدود ۱۰ تا ۱۵ دقیقه"
+        }
+      ],
+      "coach_general_notes_fa": [
+        "وزنه‌ای انتخاب شود که تکرارهای پایانی چالش‌برانگیز باشند.",
+        "در صورت درد غیرطبیعی یا ابهام، فرم حرکت برای بررسی به مربی ارسال شود."
+      ]
+    },
+    {
+      "seed_key": "fitflow-example-month-2",
+      "title_fa": "برنامه ماه دوم — نمونه واقعی",
+      "sequence": 2,
+      "date_jalali": "1405/08/24",
+      "source_files": [
+        "IMG_1668.png",
+        "IMG_1669.png"
+      ],
+      "source_personal_stats": {
+        "height_cm": 170,
+        "weight_kg": 78.5,
+        "age_at_issue": 27,
+        "use_in_demo_profile": false
+      },
+      "nutrition": [
+        {
+          "meal_key": "before_breakfast",
+          "label_fa": "ناشتا",
+          "alternatives": [
+            {
+              "title_fa": "قهوه تلخ یا چای سبز",
+              "ingredients_or_description_fa": "قهوه تلخ یا اسپرسو بدون شکر (در صورت تمایل) یا چای سبز با آب و چند قطره آبلیمو",
+              "coach_note_fa": "بدون اندازه‌گیری دقیق",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "breakfast",
+          "label_fa": "صبحانه",
+          "alternatives": [
+            {
+              "title_fa": "تخم‌مرغ و نان جو",
+              "ingredients_or_description_fa": "تخم‌مرغ آب‌پز یا نیمرو با کره + نان جو/سبوس‌دار + سبزی خوردن",
+              "coach_note_fa": "مقدار ۲ گرم کره خواناست؛ تعداد و اندازه سایر موارد را بررسی کنید",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "اوتمیل یا پنکیک پروتئینی",
+              "ingredients_or_description_fa": "یک اسکوب وی + شیر کم‌چرب + استویا + کمی توت‌فرنگی/موز و گردو",
+              "coach_note_fa": "گزینه دقیق در تصویر کامل خوانا نیست",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "ماست کم‌چرب و جو دوسر",
+              "ingredients_or_description_fa": "حدود ۱۵۰ گرم ماست کم‌چرب + جو دوسر پرک + استویا + کره بادام‌زمینی",
+              "coach_note_fa": "دستور و مقادیر به تأیید نیاز دارند",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "مرغ ریش‌شده و نان",
+              "ingredients_or_description_fa": "مرغ ریش‌شده + نان + گوجه خیارشور + سس صفر درصد",
+              "coach_note_fa": "مقدار مرغ در تصویر مبهم",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "چای و قهوه آزاد",
+              "ingredients_or_description_fa": "چای و قهوه آزاد",
+              "coach_note_fa": null,
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "snack_1",
+          "label_fa": "میان‌وعده ۱",
+          "alternatives": [
+            {
+              "title_fa": "خرما همراه مغزها",
+              "ingredients_or_description_fa": "خرما با بادام‌زمینی یا فندق",
+              "coach_note_fa": "تعداد و مقدار دقیق از PDF بررسی شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "میوه فصل",
+              "ingredients_or_description_fa": "سیب یا پرتقال یا کیوی متوسط",
+              "coach_note_fa": null,
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "رایس‌کیک و کره بادام‌زمینی",
+              "ingredients_or_description_fa": "رایس‌کیک + کره بادام‌زمینی یا مربای هویج بدون قند + مقدار کمی استویا",
+              "coach_note_fa": "مقدار دقیق بررسی شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "ژله بدون قند",
+              "ingredients_or_description_fa": "ژله بدون قند",
+              "coach_note_fa": null,
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            },
+            {
+              "title_fa": "شیر و توت‌فرنگی",
+              "ingredients_or_description_fa": "شیر کم‌چرب + توت‌فرنگی + یخ",
+              "coach_note_fa": "در تصویر ۱۵۰ گرم توت دیده می‌شود؛ ارتباط مقدار به همین گزینه تأیید شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "lunch",
+          "label_fa": "ناهار",
+          "alternatives": [
+            {
+              "title_fa": "مرغ یا بوقلمون گریل با برنج",
+              "ingredients_or_description_fa": "مرغ یا بوقلمون گریل/گوشت چرخ‌کرده با ۶۰ گرم برنج کته",
+              "coach_note_fa": "مقدار پروتئین از منبع کامل تأیید شود (۱۴۰ گرم در تصویر دیده می‌شود)",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "مرغ با برنج قهوه‌ای",
+              "ingredients_or_description_fa": "مرغ یا خوراک مرغ با ۶۰ گرم برنج کته",
+              "coach_note_fa": "منبع از ردیف دوم به‌طور کامل خوانا نیست",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "سالاد مرغ و سیب‌زمینی",
+              "ingredients_or_description_fa": "سینه مرغ بدون روغن + سیب‌زمینی + ماست کم‌چرب + پیازچه و خیارشور",
+              "coach_note_fa": "دستور تهیه در ستون توضیحات؛ مقادیر نیازمند تأیید",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "سالاد مرغ گریل",
+              "ingredients_or_description_fa": "سینه مرغ گریل + سالاد سبز",
+              "coach_note_fa": "مقدار دقیق منبع نامشخص",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "سالاد سبزیجات آزاد",
+              "ingredients_or_description_fa": "کاهو، کلم، هویج و سبزیجات + یک قاشق روغن زیتون",
+              "coach_note_fa": "روغن زیتون و منع حذف یا جایگزینی مواد را در اصل بررسی کنید",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "snack_2",
+          "label_fa": "میان‌وعده ۲",
+          "alternatives": [
+            {
+              "title_fa": "چای یا قهوه با خرما",
+              "ingredients_or_description_fa": "قهوه/چای سبز + یک عدد خرما",
+              "coach_note_fa": "اگر روز تمرین قبل تمرین باشد",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "ماست پرپروتئین یا کم‌چرب",
+              "ingredients_or_description_fa": "ماست کم‌چرب/ایسلندی/یونانی + موز یا میوه",
+              "coach_note_fa": "اگر روز تمرین بعد تمرین باشد",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "نیم بسته بیسکویت پروتئینی",
+              "ingredients_or_description_fa": "نیم بسته بیسکویت پروتئینی",
+              "coach_note_fa": "مقدار اصلی در تصویر بررسی شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "dinner",
+          "label_fa": "شام",
+          "alternatives": [
+            {
+              "title_fa": "مرغ پخته و سالاد",
+              "ingredients_or_description_fa": "مرغ پخته + سالاد",
+              "coach_note_fa": "حدود ۱۲۰ گرم مرغ در تصویر دیده می‌شود؛ پخت با دو یا سه پاف اسپری روغن مجاز است",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "املت قارچ و سبزیجات",
+              "ingredients_or_description_fa": "املت با قارچ/اسفناج و ۲ عدد تخم‌مرغ + سه پاف روغن زیتون یا کنجد",
+              "coach_note_fa": "مقدار نان یا سیب زمینی طبق وضعیت تمرین بررسی شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "عدسی یا خوراک لوبیا",
+              "ingredients_or_description_fa": "حدود ۱۵۰ گرم عدسی یا خوراک لوبیا",
+              "coach_note_fa": "دقیق تأیید شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "مرغ با شاورما و نان",
+              "ingredients_or_description_fa": "مرغ پخته به سبک شاورما + نان پیتا پروتئینی",
+              "coach_note_fa": "نصف ورق نان پیتا یا نان دیگر؛ مواد دقیق نیازمند بازبینی",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "سبزیجات برگ سبز یا سالاد",
+              "ingredients_or_description_fa": "سبزیجات برگ سبز یا سالاد",
+              "coach_note_fa": "بدون هیچ سس؛ آبلیمو و سرکه",
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            }
+          ]
+        },
+        {
+          "meal_key": "before_sleep",
+          "label_fa": "قبل خواب (در صورت بی‌خوابی)",
+          "alternatives": [
+            {
+              "title_fa": "شیر کم‌چرب و دارچین",
+              "ingredients_or_description_fa": "شیر کم‌چرب + نصف قاشق چای‌خوری دارچین",
+              "coach_note_fa": "هر روز فقط یک لیوان شیر",
+              "transcription_verified": true,
+              "review_required": false,
+              "source_region": null
+            },
+            {
+              "title_fa": "میوه",
+              "ingredients_or_description_fa": "یک عدد موز یا کیوی",
+              "coach_note_fa": "از روی ردیف منبع تأیید شود",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            },
+            {
+              "title_fa": "دمنوش",
+              "ingredients_or_description_fa": "دمنوش بدون هیچ شیرینی، بیسکویت یا نان",
+              "coach_note_fa": "نوع دمنوش در تصویر مبهم",
+              "transcription_verified": false,
+              "review_required": true,
+              "source_region": null
+            }
+          ]
+        }
+      ],
+      "workouts": [
+        {
+          "title_fa": "روز اول — پایین‌تنه",
+          "warmup_fa": "۵ دقیقه پیاده‌روی + ۱۰ دقیقه Hip Mobility",
+          "exercises": [
+            {
+              "name_en": "Box Squat",
+              "name_fa": "اسکوات روی صندلی",
+              "category": "main",
+              "order": 1,
+              "sets": 4,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "کنترل تا نشستن کامل",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Bulgarian Split Squat",
+              "name_fa": "اسپلیت اسکوات بلغاری",
+              "category": "main",
+              "order": 2,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "هر پا؛ تکیه به صندلی",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Single Leg Romanian Deadlift",
+              "name_fa": "ددلیفت رومانیایی تک پا",
+              "category": "main",
+              "order": 3,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "هر پا؛ تعادل را حفظ کن",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Glute Bridge March",
+              "name_fa": "پل باسن مارچ",
+              "category": "main",
+              "order": 4,
+              "sets": 3,
+              "reps": 16,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "تناوبی",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Standing Calf Raise",
+              "name_fa": "ساق پا ایستاده",
+              "category": "main",
+              "order": 5,
+              "sets": 3,
+              "reps": 20,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": "مکث بالا",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Wall Sit",
+              "name_fa": "وال سیت",
+              "category": "main",
+              "order": 6,
+              "sets": 3,
+              "reps": null,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null,
+              "prescription_text_fa": "۳ ست، هر ست ۳۰ تا ۴۵ ثانیه، پشت به دیوار"
+            }
+          ],
+          "session_note_fa": null
+        },
+        {
+          "title_fa": "روز دوم — بالاتنه و شکم",
+          "warmup_fa": "۱۰ دقیقه Shoulder Mobility",
+          "exercises": [
+            {
+              "name_en": "Incline Push-up",
+              "name_fa": "شنا روی میز",
+              "category": "main",
+              "order": 1,
+              "sets": 4,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "One Arm DB Row",
+              "name_fa": "زیربغل تک دمبل",
+              "category": "main",
+              "order": 2,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "هر دست؛ دمبل با هر جسم سنگینی جایگزین شود",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Arnold Press",
+              "name_fa": "پرس آرنولدی",
+              "category": "main",
+              "order": 3,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Rear Delt Fly",
+              "name_fa": "فلای معکوس",
+              "category": "main",
+              "order": 4,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Hammer Curl",
+              "name_fa": "جلو بازو چکشی",
+              "category": "main",
+              "order": 5,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Overhead Triceps Extension",
+              "name_fa": "پشت بازو بالای سر",
+              "category": "main",
+              "order": 6,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Dead Bug",
+              "name_fa": "ددباگ",
+              "category": "main",
+              "order": 7,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "هر سمت",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Side Plank",
+              "name_fa": "ساید پلانک",
+              "category": "main",
+              "order": 8,
+              "sets": 3,
+              "reps": null,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": null,
+              "rest_seconds": null,
+              "prescription_text_fa": "۳ ست ۲۰ تا ۳۰ ثانیه، هر سمت"
+            }
+          ],
+          "session_note_fa": null
+        },
+        {
+          "title_fa": "روز سوم — فول بادی",
+          "warmup_fa": "۱۰ دقیقه Shoulder Mobility",
+          "exercises": [
+            {
+              "name_en": "Squat to Shoulder Press",
+              "name_fa": "اسکوات + شولدر پرس",
+              "category": "main",
+              "order": 1,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Romanian Deadlift",
+              "name_fa": "ددلیفت رومانیایی",
+              "category": "main",
+              "order": 2,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Step-up",
+              "name_fa": "استپ آپ",
+              "category": "main",
+              "order": 3,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": "هر پا؛ سیمکش ایستاده یا بارفیکس کمکی [یادداشت منبع مربوط به این ردیف؛ نیاز به تأیید]",
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Farmer Carry",
+              "name_fa": "فارمر کری",
+              "category": "main",
+              "order": 4,
+              "sets": 3,
+              "reps": null,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null,
+              "prescription_text_fa": "۳ رفت و برگشت؛ هر سمت ۲۰ متر"
+            },
+            {
+              "name_en": "Mountain Climber",
+              "name_fa": "شکم کوهنورد",
+              "category": "main",
+              "order": 5,
+              "sets": 3,
+              "reps": 20,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Reverse Crunch",
+              "name_fa": "کرانچ معکوس",
+              "category": "main",
+              "order": 6,
+              "sets": 3,
+              "reps": 12,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Bear Crawl",
+              "name_fa": "بیر کراول",
+              "category": "main",
+              "order": 7,
+              "sets": 3,
+              "reps": null,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null,
+              "prescription_text_fa": "۳ ست، ۲۰ تا ۳۰ ثانیه"
+            }
+          ],
+          "session_note_fa": null
+        }
+      ],
+      "supplementary_training": [
+        {
+          "title_fa": "تمرینات مرکزی بدن (یک روز درمیان)",
+          "exercises": [
+            {
+              "name_en": "Pelvic Tilt",
+              "name_fa": "تیلت لگن",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 15,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Glute Bridge",
+              "name_fa": "پل باسن",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 20,
+              "duration_seconds": null,
+              "per_side": false,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Dead Bug",
+              "name_fa": "ددباگ",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            },
+            {
+              "name_en": "Bird Dog",
+              "name_fa": "برد داگ",
+              "category": "main",
+              "order": null,
+              "sets": 3,
+              "reps": 10,
+              "duration_seconds": null,
+              "per_side": true,
+              "coach_note_fa": null,
+              "rest_seconds": null
+            }
+          ],
+          "mobility_fa": "Hip Mobility روزانه ۱۰ تا ۱۵ دقیقه"
+        }
+      ],
+      "coach_general_notes_fa": [
+        "هدف فقط تغییر ظاهر نیست؛ پیشرفت در قدرت و رکورد نیز مهم است.",
+        "انتخاب وزنه با فرم صحیح و حدود ۱ تا ۲ تکرار در ذخیره (RIR).",
+        "استراحت بین ست‌ها حدود ۶۰ تا ۹۰ ثانیه؛ برای حرکات چندمفصلی سنگین تا ۲ دقیقه.",
+        "در صورت درد غیرطبیعی، اجرای حرکت فیلم‌برداری و برای بررسی به مربی ارسال شود.",
+        "قبل از هر جلسه ۵ تا ۱۰ دقیقه هوازی سبک و موبیلیتی مرتبط."
+      ]
+    }
+  ]
+}
