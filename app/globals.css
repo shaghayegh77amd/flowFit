@@ -164,9 +164,6 @@ p{margin:7px 0 0;line-height:1.9}
 .inline-video-form{padding:15px;background:#f8f3ff;border:1px solid #e9dffc;border-radius:14px;margin-top:12px}
 .inline-video-form input[type=file]{width:100%}
 @media(max-width:690px){.catalog-filters{flex-direction:column;align-items:stretch}.student-hub-grid,.weekly-workout-grid{grid-template-columns:1fr}.catalog-results{max-height:300px}}
-.exercise-tutorial{padding:12px 0;margin:12px 0;border-top:1px solid #e9e1f8;border-bottom:1px solid #e9e1f8}
-.exercise-tutorial .note{margin-top:6px}.tutorial-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#120c24}
-.tutorial-video iframe{border:0;width:100%;height:100%;display:block}
 
 /* v1.2 — day-by-day workout creation */
 .workout-day-overview h2,.workout-day-header h2{margin:0 0 4px}

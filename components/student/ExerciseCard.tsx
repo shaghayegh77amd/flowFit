@@ -1,13 +1,14 @@
 'use client';
-import {useState} from 'react';
+import {useMemo,useState} from 'react';
 import {createClient} from '@/lib/supabase/browser';
 import type {WorkoutExercise} from '@/lib/catalog';
 import {faNumber,longDate} from '@/lib/student/dates';
 import {friendlyError} from '@/lib/student/errors';
 import type {SetLog} from '@/lib/student/progress';
 import {FitIcon} from '@/components/ui/FitIcon';
-import {ExerciseTutorial} from '@/components/student/ExerciseTutorial';
+import {ExerciseDemo} from '@/components/student/ExerciseDemo';
 import {ExerciseVideoUpload} from '@/components/student/ExerciseVideoUpload';
+import {pickDemo,type DemoInfo,type MascotCharacter} from '@/lib/exerciseDemo';
 
 export type ExerciseLog = {completed:boolean;sets:SetLog[];notes:string};
 export type Submission = {id:string;exercise_id:string;status:string;coach_feedback:string;created_at:string;reviewed_at:string|null};
@@ -16,7 +17,7 @@ type Context = {date:string;programId:string;studentId:string;coachId:string};
 const blankSets=(n:number):SetLog[]=>Array.from({length:n},()=>({reps:'',weight_kg:null,done:false}));
 const formatRest=(s:number)=>s>=60?`${faNumber(Math.floor(s/60))} دقیقه${s%60?` و ${faNumber(s%60)} ثانیه`:''}`:`${faNumber(s)} ثانیه`;
 
-export function ExerciseCard({exercise,order,initial,submissions,ctx,onSaved}:{exercise:WorkoutExercise;order:number;initial:ExerciseLog|null;submissions:Submission[];ctx:Context;onSaved:(id:string,log:ExerciseLog)=>void}){
+export function ExerciseCard({exercise,order,initial,submissions,ctx,demo,character,onSaved}:{exercise:WorkoutExercise;order:number;initial:ExerciseLog|null;submissions:Submission[];ctx:Context;demo:DemoInfo|null;character:MascotCharacter;onSaved:(id:string,log:ExerciseLog)=>void}){
  // Timed / distance rows (e.g. treadmill) have no set count; log them as one entry.
  const prescribed=exercise.sets??1;
  const start=():ExerciseLog=>initial?{...initial,sets:initial.sets.length?[...initial.sets,...blankSets(Math.max(0,prescribed-initial.sets.length))]:blankSets(prescribed)}:{completed:false,sets:blankSets(prescribed),notes:''};
@@ -24,6 +25,8 @@ export function ExerciseCard({exercise,order,initial,submissions,ctx,onSaved}:{e
  const [open,setOpen]=useState(Boolean(initial)),[videoOpen,setVideoOpen]=useState(false);
  const [saving,setSaving]=useState(false),[error,setError]=useState(''),[savedAt,setSavedAt]=useState(initial?'saved':'');
  const latest=submissions[0];
+ // stable object so logging sets never re-renders the animation
+ const picked=useMemo(()=>pickDemo(demo,character),[demo,character]);
  const doneSets=log.sets.filter(s=>s.done).length;
 
  function updateSet(i:number,part:Partial<SetLog>){
@@ -42,9 +45,13 @@ export function ExerciseCard({exercise,order,initial,submissions,ctx,onSaved}:{e
  return <article className={`sa-exercise ${log.completed?'done':''}`} aria-labelledby={`ex-${exercise.id}`}>
   <header className="sa-exercise-head"><span className="sa-exercise-order" aria-hidden="true">{log.completed?<FitIcon name="check" size={16}/>:faNumber(order)}</span>
    <div><h3 id={`ex-${exercise.id}`}>{exercise.name_fa}</h3>{exercise.name_en&&<p className="sa-exercise-en" dir="ltr" lang="en">{exercise.name_en}</p>}</div></header>
+  <div className={`sa-exercise-main ${picked?'':'no-demo'}`}>
+  <ExerciseDemo demo={picked} exerciseName={exercise.name_fa} preferred={character}/>
+  <div className="sa-exercise-info">
   <div className="sa-prescription">{exercise.sets!==null&&<span><b>{faNumber(exercise.sets)}</b> ست</span>}<span><b>{exercise.reps}</b>{exercise.sets!==null&&!/[آ-ی]/.test(exercise.reps)?' تکرار':''}</span>{exercise.per_side&&!/هر (سمت|پا|دست)/.test(exercise.reps)&&<span className="sa-per-side">هر سمت / هر پا</span>}{exercise.rest_seconds!==null&&<span><FitIcon name="clock" size={13}/> استراحت <b>{formatRest(exercise.rest_seconds)}</b></span>}</div>
   {exercise.instructions.trim()?<div className="sa-coach-cues"><b><FitIcon name="book" size={14}/> نکات اجرا از مربی</b>{exercise.instructions.split(/\r?\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</div>:null}
-  <ExerciseTutorial name={exercise.name_fa} videoUrl={exercise.video_url}/>
+  </div>
+  </div>
 
   <div className="sa-exercise-actions">
    <button type="button" className={open?'secondary small sa-log-toggle':'small sa-log-toggle'} aria-expanded={open} onClick={()=>setOpen(o=>!o)}><FitIcon name="edit" size={15}/> {open?'بستن ثبت':'ثبت ست‌ها'}{doneSets?` (${faNumber(doneSets)}/${faNumber(log.sets.length)})`:''}</button>

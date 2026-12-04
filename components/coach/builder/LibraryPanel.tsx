@@ -4,9 +4,11 @@ import {FitIcon} from '@/components/ui/FitIcon';
 import {SEED_EXERCISES,SEED_FOODS} from '@/lib/seed-catalog';
 import {EXERCISE_CATEGORIES,MEALS,exerciseCategoryName,type ExerciseCategory,type LibraryExercise,type LibraryFood,type MealType} from '@/lib/catalog';
 import {emptyExercise,emptyFood,exercisePayload,fa,foodPayload,type ExerciseForm,type FieldErrors,type FoodForm} from './model';
+import {animationKeyForCatalog,animationKeyFor} from '@/lib/exerciseAnimations';
+import {AnimationPicker,AnimationThumb} from './AnimationPicker';
 
 type Source='all'|'own';
-type Row={key:string;source:'starter'|'own';title:string;subtitle:string;detail:string;icon:string;haystack:string;meal?:string|null;muscle?:string;equipment?:string;category?:string};
+type Row={key:string;source:'starter'|'own';title:string;subtitle:string;detail:string;icon:string;haystack:string;meal?:string|null;muscle?:string;equipment?:string;category?:string;animation?:string|null};
 type FoodRow=Row&{pick:Partial<FoodForm>};
 type ExerciseRow=Row&{pick:Partial<ExerciseForm>};
 type Target={label:string;names:Set<string>}|null;
@@ -22,9 +24,11 @@ function foodRows(owned:LibraryFood[]):FoodRow[]{
 }
 function exerciseRows(owned:LibraryExercise[]):ExerciseRow[]{
  const seeds=SEED_EXERCISES.map(x=>({key:x.id,source:'starter' as const,title:x.name_fa,subtitle:x.name_en,detail:`${x.muscle} · ${x.equipment}`,icon:'🏋️',muscle:x.muscle,equipment:x.equipment,category:x.category,
-  haystack:norm([x.name_fa,x.name_en,x.muscle,x.equipment].join(' ')),pick:{name_fa:x.name_fa,name_en:x.name_en??'',instructions:x.instructions??'',video_url:x.video_url??'',category:x.category as ExerciseCategory,sets:String(x.sets??3),reps:x.reps??'۱۰–۱۲',rest_seconds:x.rest_seconds!=null?String(x.rest_seconds):''}}));
+  haystack:norm([x.name_fa,x.name_en,x.muscle,x.equipment].join(' ')),animation:animationKeyForCatalog(x.id),
+  pick:{name_fa:x.name_fa,name_en:x.name_en??'',instructions:x.instructions??'',animation_key:animationKeyForCatalog(x.id)??'',category:x.category as ExerciseCategory,sets:String(x.sets??3),reps:x.reps??'۱۰–۱۲',rest_seconds:x.rest_seconds!=null?String(x.rest_seconds):''}}));
  const own=owned.map(x=>({key:`own-${x.id}`,source:'own' as const,title:x.name_fa,subtitle:x.name_en,detail:[x.muscle||exerciseCategoryName(x.category||'main'),x.equipment||'اختصاصی'].join(' · '),icon:'🏋️',muscle:x.muscle||undefined,equipment:x.equipment||undefined,category:x.category,
-  haystack:norm([x.name_fa,x.name_en,x.muscle??'',x.equipment??''].join(' ')),pick:{name_fa:x.name_fa,name_en:x.name_en??'',instructions:x.instructions??'',video_url:x.video_url??'',category:x.category||'main',sets:'3',reps:'۱۰–۱۲',rest_seconds:''}}));
+  haystack:norm([x.name_fa,x.name_en,x.muscle??'',x.equipment??''].join(' ')),animation:animationKeyFor(x),
+  pick:{name_fa:x.name_fa,name_en:x.name_en??'',instructions:x.instructions??'',animation_key:animationKeyFor(x)??'',category:x.category||'main',sets:'3',reps:'۱۰–۱۲',rest_seconds:''}}));
  return [...own,...seeds];
 }
 const unique=(xs:(string|undefined)[])=>[...new Set(xs.filter((x):x is string=>Boolean(x)))];
@@ -82,7 +86,7 @@ export function LibraryPanel(props:Props){
   <ul className="pb-lib-results" aria-label="نتایج کتابخانه">{results.map(r=>{
    const inTarget=target?.names.has(r.title);
    return <li key={r.key} className="pb-lib-item">
-    <span className="catalog-icon" aria-hidden="true">{r.icon}</span>
+    {exercises?<AnimationThumb animationKey={r.animation} size={40}/>:<span className="catalog-icon" aria-hidden="true">{r.icon}</span>}
     <span className="pb-lib-copy"><b>{r.title}</b>{r.subtitle&&<small dir={exercises?'ltr':undefined}>{r.subtitle}</small>}<small>{r.detail}{r.source==='own'&&<span className="pill">شخصی</span>}{inTarget&&<span className="pb-in-target"><FitIcon name="check" size={11}/> در برنامه</span>}</small></span>
     <button type="button" className={`pb-add ${justAdded.includes(r.key)?'done':''}`} disabled={!target} onClick={()=>add(r)} aria-label={target?`افزودن ${r.title} به ${target.label}`:`افزودن ${r.title}`}>
      {justAdded.includes(r.key)?<><FitIcon name="check" size={15}/><span>اضافه شد</span></>:<><FitIcon name="plus" size={15}/><span>افزودن</span></>}</button>
@@ -99,7 +103,7 @@ type CustomProps={initialName:string;targetLabel:string;onDone:()=>void}&(
 /** A custom item for this program only, optionally also kept in the coach's library. */
 function CustomItemForm(props:CustomProps){
  const food=props.mode==='food';
- const [form,setForm]=useState<Record<string,string>>(():Record<string,string>=>food?{name:props.initialName,portion:'',instructions:''}:{name_fa:props.initialName,name_en:'',category:'main',sets:'3',reps:'',rest_seconds:'',video_url:''});
+ const [form,setForm]=useState<Record<string,string>>(():Record<string,string>=>food?{name:props.initialName,portion:'',instructions:''}:{name_fa:props.initialName,name_en:'',category:'main',sets:'3',reps:'',rest_seconds:'',animation_key:''});
  const [save,setSave]=useState(false),[errors,setErrors]=useState<FieldErrors>({});
  const first=useRef<HTMLInputElement>(null);
  useEffect(()=>{first.current?.focus({preventScroll:true});},[]);
@@ -112,7 +116,7 @@ function CustomItemForm(props:CustomProps){
    props.onSubmit(full,save);
   }else{
    // Day and position are assigned by the builder when the item lands in the open day.
-   const full:ExerciseForm={...emptyExercise(0,0),name_fa:form.name_fa,name_en:form.name_en,category:form.category as ExerciseCategory,sets:form.sets,reps:form.reps,rest_seconds:form.rest_seconds,video_url:form.video_url};
+   const full:ExerciseForm={...emptyExercise(0,0),name_fa:form.name_fa,name_en:form.name_en,category:form.category as ExerciseCategory,sets:form.sets,reps:form.reps,rest_seconds:form.rest_seconds,animation_key:form.animation_key};
    const {errors:found}=exercisePayload(full);setErrors(found);if(Object.keys(found).length)return;
    props.onSubmit(full,save);
   }
@@ -139,7 +143,7 @@ function CustomItemForm(props:CustomProps){
     <div className="sa-field pb-field"><label htmlFor="pb-custom-reps">تکرار / زمان<span className="pe-required" aria-hidden="true"> *</span></label><input {...aria('reps')} value={form.reps} maxLength={60} onChange={set('reps')} placeholder="۱۲"/>{err('reps')}</div>
     <div className="sa-field pb-field"><label htmlFor="pb-custom-rest_seconds">استراحت (ث)</label><input {...aria('rest_seconds')} inputMode="numeric" value={form.rest_seconds} onChange={set('rest_seconds')} placeholder="—"/>{err('rest_seconds')}</div>
    </div>
-   <div className="sa-field"><label htmlFor="pb-custom-video_url">لینک ویدیوی آموزشی</label><input {...aria('video_url')} dir="ltr" inputMode="url" value={form.video_url} onChange={set('video_url')} placeholder="https://…"/>{err('video_url')}</div>
+   <AnimationPicker id="pb-custom-animation" value={form.animation_key} nameFa={form.name_fa} nameEn={form.name_en} onChange={k=>setForm(f=>({...f,animation_key:k}))}/>
   </>}
   <label className="check-row pb-save-lib"><input type="checkbox" checked={save} onChange={e=>setSave(e.target.checked)}/><span>در کتابخانه من هم ذخیره شود<small>برای برنامه‌های بعدی؛ تغییرات این برنامه روی نسخه کتابخانه اثری ندارد.</small></span></label>
   </div>

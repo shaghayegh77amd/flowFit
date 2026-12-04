@@ -18,12 +18,14 @@ export type ExerciseCategory = typeof EXERCISE_CATEGORIES[number]['key'];
 export type MealOption = {id:string;program_id:string;meal_type:MealType;name:string;portion:string;instructions:string;recipe_url:string|null;instagram_url:string|null;max_per_week:number|null;image_url:string|null;ingredients:string;recipe_steps:string;source_text?:string;library_food_id?:string|null};
 export type WorkoutDay = {program_id:string;day_index:number;title:string;description:string};
 export type ProgramSummary = {id:string;title:string;coach_id:string;status:'draft'|'published';starts_on:string|null;ends_on:string|null;published_at:string|null;created_at:string;coach_notes?:string;source_document_date?:string|null};
-export type WorkoutExercise = {id:string;program_id:string;day_index:number;sort_order:number;name_fa:string;name_en:string;sets:number|null;reps:string;instructions:string;video_url:string|null;category:ExerciseCategory;rest_seconds:number|null;per_side?:boolean;library_exercise_id?:string|null};
+export type WorkoutExercise = {id:string;program_id:string;day_index:number;sort_order:number;name_fa:string;name_en:string;sets:number|null;reps:string;instructions:string;category:ExerciseCategory;rest_seconds:number|null;per_side?:boolean;library_exercise_id?:string|null;
+  /** Mascot animation id (lib/exerciseAnimations.ts); exists once migration 0010 is applied. */
+  animation_key?:string|null};
 /** Coach-owned library rows. Fields after `instagram_url` exist once migration 0009 is applied. */
 export type LibraryFood = {id:string;name:string;portion:string;instructions:string;recipe_url:string|null;instagram_url:string|null;source_text?:string;external_key?:string|null;
   description?:string;ingredients?:string;image_url?:string|null;meal_type?:MealType|null};
-export type LibraryExercise = {id:string;name_fa:string;name_en:string;instructions:string;video_url:string|null;category:ExerciseCategory;external_key?:string|null;
-  description?:string;muscle?:string;equipment?:string;image_url?:string|null};
+export type LibraryExercise = {id:string;name_fa:string;name_en:string;instructions:string;category:ExerciseCategory;external_key?:string|null;
+  description?:string;muscle?:string;equipment?:string;image_url?:string|null;animation_key?:string|null};
 export const mealName = (key:string) => MEALS.find(x=>x.key===key)?.title ?? key;
 export const dayName = (n:number) => DAYS[n] ?? `روز ${n+1}`;
 /** Coach-given title of a workout day, or a neutral numbered fallback. */

@@ -1,7 +1,7 @@
 import data from '@/data/seed-catalog.json';
 /** Curated starter examples. Quantities are placeholders, NOT individualized nutrition prescriptions.
  * Exercise cues are educational summaries and need review by the coach.
- * Video links are present ONLY when an exact public demonstration was verified.
+ * Demonstrations come from the FitFlow mascot animations (lib/exerciseAnimations.ts), keyed by these ids.
  */
 export type SeedFood = typeof data.foods[number];
 export type SeedExercise = typeof data.exercises[number];

@@ -9,6 +9,8 @@ import { WorkoutBuilder } from '@/components/coach/builder/WorkoutBuilder';
 import { useProgramDraft } from '@/components/coach/builder/useProgramDraft';
 import { WIDE_QUERY, useMediaQuery } from '@/components/coach/builder/Workspace';
 import { byStudentOrder, fa } from '@/components/coach/builder/model';
+import { MascotContext } from '@/components/coach/builder/AnimationPicker';
+import { DEFAULT_CHARACTER, type MascotCharacter } from '@/lib/exerciseDemo';
 import {
  MEALS, DAYS,
  type MealOption, type MealType, type WorkoutExercise, type WorkoutDay, type LibraryFood, type LibraryExercise,
@@ -26,9 +28,9 @@ function SaveControl({count,saving,compact=false,onSave,onDiscard}:{count:number
  </div>;
 }
 
-export function ProgramEditor({programId,coachId,studentId,status,initialMeals,initialWorkouts,initialDays=[],startsOn=null,endsOn=null,coachNotes='',sourceDate=null,libraryFoods,libraryExercises}:{
+export function ProgramEditor({programId,coachId,studentId,status,initialMeals,initialWorkouts,initialDays=[],startsOn=null,endsOn=null,coachNotes='',sourceDate=null,libraryFoods,libraryExercises,mascot=DEFAULT_CHARACTER}:{
  programId:string;coachId:string;studentId:string;status:string;initialMeals:MealOption[];initialWorkouts:WorkoutExercise[];initialDays?:WorkoutDay[];startsOn?:string|null;endsOn?:string|null;coachNotes?:string;sourceDate?:string|null;
- libraryFoods:LibraryFood[];libraryExercises:LibraryExercise[];
+ libraryFoods:LibraryFood[];libraryExercises:LibraryExercise[];mascot?:MascotCharacter;
 }) {
  const router=useRouter(); const editable=status==='draft';
  const draft=useProgramDraft({programId,coachId,initialMeals,initialWorkouts,initialDays});
@@ -122,7 +124,7 @@ export function ProgramEditor({programId,coachId,studentId,status,initialMeals,i
   saveControl:editable?<SaveControl compact {...saveProps}/>:null});
  const builder=tab==='food'||tab==='exercise';
 
- return <div className={`pe ${builder?'is-builder':''}`}>
+ return <MascotContext.Provider value={mascot}><div className={`pe ${builder?'is-builder':''}`}>
   <div className="pe-toolbar">
    <div className="pe-tabs" role="tablist" aria-label="بخش‌های برنامه‌ساز" onKeyDown={onTabKey}>{tabs.map(([key,label,count])=><button key={key} id={`pe-tab-${key}`} role="tab" type="button" tabIndex={tab===key?0:-1} aria-selected={tab===key} aria-controls="pe-panel" className={tab===key?'active':''} onClick={()=>setTab(key)}>{label}{count&&<span className="pe-tab-count">{count}</span>}</button>)}</div>
    {editable?<div className="pe-actions"><SaveControl {...saveProps}/>
@@ -153,5 +155,5 @@ export function ProgramEditor({programId,coachId,studentId,status,initialMeals,i
   </div>}
   </div>
   <Toast error={error} message={message} onDismiss={dismiss}/>
- </div>;
+ </div></MascotContext.Provider>;
 }

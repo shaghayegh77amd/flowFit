@@ -39,8 +39,21 @@ assert.match(read('components/student/OnboardingWizard.tsx'),/rpc\('complete_stu
 // Onboarding gate on every student page except onboarding itself.
 for(const r of routes.filter(r=>r.endsWith('page.tsx')&&!r.includes('onboarding')))assert.match(read(r),/requireStudent\(\)/,`${r} must use the onboarding-aware student guard`);
 assert.match(read('lib/student/server.ts'),/redirect\('\/student\/onboarding'\)/);
-// Exercise without video never falls back to another video.
-assert.match(read('components/student/ExerciseTutorial.tsx'),/if\(!url\)return/);
+// Mascot demonstrations replace instructional video links; student video submissions stay.
+const demo=read('components/student/ExerciseDemo.tsx'),card=read('components/student/ExerciseCard.tsx');
+assert.ok(!fs.existsSync(path.join(root,'components/student/ExerciseTutorial.tsx')),'the instructional video player is removed');
+for(const t of ['prefers-reduced-motion','IntersectionObserver','loading="lazy"','showModal','انیمیشن این حرکت هنوز آماده نیست'])assert.ok(demo.includes(t),`ExerciseDemo missing: ${t}`);
+assert.ok(!/iframe|youtube|video_url/i.test(demo+card),'no external instructional video in the exercise card');
+assert.match(card,/<ExerciseDemo /);assert.match(card,/<ExerciseVideoUpload /,'students can still upload their own exercise videos');
+assert.match(card,/useMemo\(\(\)=>pickDemo/,'the demo gets a stable object so set logging does not re-render it');
+// The coach assigns the mascot; students can neither choose nor write it.
+assert.ok(!fs.existsSync(path.join(root,'components/student/CharacterPicker.tsx')),'no character selector in the student app');
+for(const [f,src] of Object.entries(all)){
+ assert.ok(!/demo_character|set_student_exercise_mascot|radiogroup[^\n]*کاراکتر|کاراکتر حرکت‌ها را نشانت/.test(src),`${f} must not let the student pick or save the mascot`);
+ assert.ok(!/from\('coach_students'\)\.(insert|update|upsert|delete)/.test(src),`${f} must not write coach_students`);
+}
+assert.match(read('app/student/workouts/day/[day]/page.tsx'),/getExerciseMascot\(supabase,profile\.id\)/,'the session uses the coach-assigned mascot');
+assert.ok(!/gender|sex|جنسیت/i.test(read('lib/exerciseMascot.ts')+read('app/student/workouts/day/[day]/page.tsx')),'the mascot is never inferred from the student');
 
 // PATCH is relayed through the app server for networks that drop it in the browser.
 const browserClient=read('lib/supabase/browser.ts'),relay=read('app/api/rest-patch/route.ts');

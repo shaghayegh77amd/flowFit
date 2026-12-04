@@ -7,8 +7,10 @@ import {friendlyError} from '@/lib/student/errors';
 import type {SetLog} from '@/lib/student/progress';
 import {Skeleton} from '@/components/student/ui';
 import {ExerciseCard,type ExerciseLog,type Submission} from '@/components/student/ExerciseCard';
+import type {DemoInfo,MascotCharacter} from '@/lib/exerciseDemo';
 
-export function WorkoutSession({exercises,submissions,programId,studentId,coachId}:{exercises:WorkoutExercise[];submissions:Submission[];programId:string;studentId:string;coachId:string}){
+/** `character`: the mascot the coach assigned to this student (not changeable here). */
+export function WorkoutSession({exercises,submissions,programId,studentId,coachId,demos,character}:{exercises:WorkoutExercise[];submissions:Submission[];programId:string;studentId:string;coachId:string;demos:Record<string,DemoInfo|null>;character:MascotCharacter}){
  const today=isoDate(new Date());
  const [date,setDate]=useState(today),[logs,setLogs]=useState<Record<string,ExerciseLog>>({});
  const [loading,setLoading]=useState(true),[error,setError]=useState(''),[reload,setReload]=useState(0);
@@ -44,6 +46,6 @@ export function WorkoutSession({exercises,submissions,programId,studentId,coachI
   {loading?<div className="sa-stack"><Skeleton lines={4} tall/><Skeleton lines={4} tall/></div>
   :groups.map(g=><section key={g.key} className="sa-exercise-group" aria-label={g.title}><h2 className="sa-group-title">{g.title}<small>{faNumber(g.items.length)} حرکت</small></h2>
    {g.items.map(e=><ExerciseCard key={`${date}-${e.id}`} exercise={e} order={order.get(e.id)!} initial={logs[e.id]??null} ctx={{date,programId,studentId,coachId}}
-    submissions={submissions.filter(s=>s.exercise_id===e.id)} onSaved={(id,log)=>setLogs(l=>({...l,[id]:log}))}/>)}</section>)}
+    submissions={submissions.filter(s=>s.exercise_id===e.id)} demo={demos[e.id]??null} character={character} onSaved={(id,log)=>setLogs(l=>({...l,[id]:log}))}/>)}</section>)}
  </div>;
 }

@@ -3,6 +3,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {createClient} from '@/lib/supabase/browser';
 import {FitIcon} from '@/components/ui/FitIcon';
 import {EXERCISE_CATEGORIES,MEALS,type LibraryExercise,type LibraryFood,validHttpUrl} from '@/lib/catalog';
+import {AnimationPicker} from '@/components/coach/builder/AnimationPicker';
 
 export type EditorTarget =
  | {kind:'food';mode:'edit';item:LibraryFood}
@@ -13,7 +14,7 @@ export type EditorTarget =
  | {kind:'exercise';mode:'copy';seedKey:string;item:Partial<LibraryExercise>};
 
 type Values = Record<string,string>;
-type Field = {name:string;label:string;kind?:'text'|'textarea'|'url'|'select';rows?:number;max:number;required?:boolean;extended?:boolean;dir?:'ltr';placeholder?:string;hint?:string;options?:{value:string;label:string}[];half?:boolean};
+type Field = {name:string;label:string;kind?:'text'|'textarea'|'url'|'select'|'animation';rows?:number;max:number;required?:boolean;extended?:boolean;dir?:'ltr';placeholder?:string;hint?:string;options?:{value:string;label:string}[];half?:boolean};
 
 const FOOD_FIELDS:Field[]=[
  {name:'name',label:'نام غذا',required:true,max:120,placeholder:'مثلاً مرغ گریل لیمویی',half:true},
@@ -34,7 +35,7 @@ const EXERCISE_FIELDS:Field[]=[
  {name:'equipment',label:'تجهیزات',max:120,extended:true,placeholder:'مثلاً دستگاه، دمبل، بدون وسیله'},
  {name:'description',label:'توضیح کوتاه',kind:'textarea',rows:2,max:1000,extended:true},
  {name:'instructions',label:'نکات اجرای صحیح',kind:'textarea',rows:4,max:4000},
- {name:'video_url',label:'لینک ویدیوی آموزشی',kind:'url',max:2000,dir:'ltr',placeholder:'https://…'},
+ {name:'animation_key',label:'انیمیشن آموزشی',kind:'animation',max:80},
  {name:'image_url',label:'لینک تصویر یا تامبنیل',kind:'url',max:2000,extended:true,dir:'ltr',placeholder:'https://…'},
 ];
 
@@ -81,7 +82,12 @@ export function LibraryEditor({target,extended,coachId,onClose,onSaved}:{target:
   const first=Object.keys(found)[0];
   if(first){dialog.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();return;}
   const payload:Record<string,string|null>={};
-  for(const f of fields){const v=(values[f.name]??'').trim();payload[f.name]=f.kind==='url'?validHttpUrl(v):f.name==='meal_type'?(v||null):v;}
+  for(const f of fields){
+   const v=(values[f.name]??'').trim();
+   // animation_key is only sent when set or changed, so the form also works before migration 0010.
+   if(f.kind==='animation'){if(target.mode==='edit'?v!==(initial[f.name]??''):Boolean(v))payload[f.name]=v||null;continue;}
+   payload[f.name]=f.kind==='url'?validHttpUrl(v):f.name==='meal_type'?(v||null):v;
+  }
   if(extended)payload.updated_at=new Date().toISOString();
   setBusy(true);
   const table=target.kind==='food'?'coach_food_library':'coach_exercise_library';
@@ -110,6 +116,7 @@ export function LibraryEditor({target,extended,coachId,onClose,onSaved}:{target:
     <div className="lib-fields">{fields.map(f=>{const id=`lib-${f.name}`,err=errors[f.name],hint=f.hint?`${id}-hint`:'';
      const common={id,name:f.name,value:values[f.name]??'','aria-invalid':Boolean(err)||undefined,'aria-describedby':[hint,err?`${id}-err`:''].filter(Boolean).join(' ')||undefined,disabled:busy,
       onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement|HTMLSelectElement>)=>{const v=e.target.value;setValues(x=>({...x,[f.name]:v}));if(errors[f.name])setErrors(x=>{const n={...x};delete n[f.name];return n;});}};
+     if(f.kind==='animation')return <div key={f.name} className="sa-field"><AnimationPicker id={id} value={values[f.name]??''} nameFa={values.name_fa??''} nameEn={values.name_en??''} onChange={v=>setValues(x=>({...x,[f.name]:v}))}/></div>;
      return <div key={f.name} className={`sa-field ${f.half?'half':''}`}>
       <label htmlFor={id}>{f.label}{f.required&&<span className="pe-required" aria-hidden="true"> *</span>}</label>
       {f.kind==='textarea'?<textarea {...common} rows={f.rows} maxLength={f.max} placeholder={f.placeholder}/>

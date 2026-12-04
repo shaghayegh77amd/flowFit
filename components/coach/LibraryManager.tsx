@@ -3,6 +3,8 @@ import {useCallback,useEffect,useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {createClient} from '@/lib/supabase/browser';
 import {FitIcon} from '@/components/ui/FitIcon';
+import {AnimationThumb} from '@/components/coach/builder/AnimationPicker';
+import {animationKeyFor,animationKeyForCatalog} from '@/lib/exerciseAnimations';
 import {Toast} from '@/components/ui/Toast';
 import {LibraryEditor,type EditorTarget} from '@/components/coach/library/LibraryEditor';
 import {SEED_EXERCISES,SEED_FOODS} from '@/lib/seed-catalog';
@@ -68,12 +70,12 @@ export function LibraryManager({coachId,foods:initialFoods,exercises:initialExer
      <div className="pe-row-actions"><button type="button" className="secondary small lib-edit" onClick={()=>setTarget({kind:'food',mode:'edit',item:f})} aria-label={`ویرایش ${f.name}`}><FitIcon name="edit" size={15}/><span>ویرایش</span></button><button type="button" className="danger small" disabled={busy===f.id} onClick={()=>remove(f.id,f.name)} aria-label={`حذف ${f.name}`}><FitIcon name="x" size={15}/></button></div>
     </article>)
     :shownExercises.map(w=><article className="pe-row lib-row" id={`exercise-${w.id}`} key={w.id}>
-     {w.image_url?/* eslint-disable-next-line @next/next/no-img-element -- coach-supplied HTTPS image */<img className="lib-thumb" src={w.image_url} alt="" referrerPolicy="no-referrer" loading="lazy"/>:<span className="lib-thumb placeholder" aria-hidden="true"><FitIcon name="dumbbell" size={20}/></span>}
+     {w.image_url?/* eslint-disable-next-line @next/next/no-img-element -- coach-supplied HTTPS image */<img className="lib-thumb" src={w.image_url} alt="" referrerPolicy="no-referrer" loading="lazy"/>:<AnimationThumb animationKey={w.animation_key} nameEn={w.name_en} size={52}/>}
      <div className="pe-row-main"><div className="pe-row-title"><b>{w.name_fa}</b><span className="sa-tag">{exerciseCategoryName(w.category)}</span>{w.external_key?.startsWith('starter:')&&<span className="sa-tag peach">کپی از آماده</span>}</div>
       {w.name_en&&<p className="pe-row-en" dir="ltr" lang="en">{w.name_en}</p>}
       {(w.muscle||w.equipment)&&<p className="pe-row-dose"><span>{[w.muscle,w.equipment].filter(Boolean).join(' · ')}</span></p>}
       {(w.description||w.instructions)&&<p className="pe-row-note">{w.description||w.instructions}</p>}
-      <div className="pe-row-meta">{w.video_url?<a href={w.video_url} target="_blank" rel="noopener noreferrer"><FitIcon name="play" size={13}/> ویدیوی آموزشی</a>:<span className="pe-muted">بدون ویدیو</span>}</div></div>
+      <div className="pe-row-meta">{animationKeyFor(w)?<span className="sa-tag"><FitIcon name="sparkles" size={12}/> انیمیشن فیت‌فلو</span>:<span className="pe-muted">بدون انیمیشن</span>}</div></div>
      <div className="pe-row-actions"><button type="button" className="secondary small lib-edit" onClick={()=>setTarget({kind:'exercise',mode:'edit',item:w})} aria-label={`ویرایش ${w.name_fa}`}><FitIcon name="edit" size={15}/><span>ویرایش</span></button><button type="button" className="danger small" disabled={busy===w.id} onClick={()=>remove(w.id,w.name_fa)} aria-label={`حذف ${w.name_fa}`}><FitIcon name="x" size={15}/></button></div>
     </article>)}
     {total===0?<div className="cp-empty small">کتابخانه {tab==='food'?'غذاهای':'حرکات'} شما خالیه. با «{tab==='food'?'غذای جدید':'حرکت جدید'}» شروع کن یا از کتابخانه آماده پایین یک نسخه شخصی بساز.</div>:shown===0&&<div className="cp-empty small">موردی با «{query}» در کتابخانه شما پیدا نشد.</div>}</div>
@@ -88,9 +90,9 @@ export function LibraryManager({coachId,foods:initialFoods,exercises:initialExer
      <div className="pe-row-actions">{copied?<span className="sa-tag mint"><FitIcon name="check" size={12}/> در کتابخانه من</span>:<button type="button" className="secondary small" aria-label={`کپی و ویرایش ${f.name}`} onClick={()=>setTarget({kind:'food',mode:'copy',seedKey:starterKey(f.id),item:{name:f.name,portion:f.portion,instructions:f.instructions,recipe_url:f.recipe_url,instagram_url:f.instagram_url,meal_type:f.meal_type as MealType}})}><FitIcon name="layers" size={15}/><span>کپی و ویرایش</span></button>}</div>
     </article>;})
     :starterExercises.map(w=>{const copied=copiedKeys.has(starterKey(w.id));return <article className="pe-row lib-row" key={w.id}>
-     <span className="lib-thumb placeholder" aria-hidden="true"><FitIcon name="dumbbell" size={20}/></span>
+     <AnimationThumb animationKey={animationKeyForCatalog(w.id)} size={52}/>
      <div className="pe-row-main"><div className="pe-row-title"><b>{w.name_fa}</b><span className="sa-tag">{exerciseCategoryName(w.category)}</span></div><p className="pe-row-en" dir="ltr" lang="en">{w.name_en}</p><p className="pe-row-dose"><span>{w.muscle} · {w.equipment}</span></p></div>
-     <div className="pe-row-actions">{copied?<span className="sa-tag mint"><FitIcon name="check" size={12}/> در کتابخانه من</span>:<button type="button" className="secondary small" aria-label={`کپی و ویرایش ${w.name_fa}`} onClick={()=>setTarget({kind:'exercise',mode:'copy',seedKey:starterKey(w.id),item:{name_fa:w.name_fa,name_en:w.name_en,instructions:w.instructions,video_url:w.video_url,category:w.category as ExerciseCategory,muscle:w.muscle,equipment:w.equipment}})}><FitIcon name="layers" size={15}/><span>کپی و ویرایش</span></button>}</div>
+     <div className="pe-row-actions">{copied?<span className="sa-tag mint"><FitIcon name="check" size={12}/> در کتابخانه من</span>:<button type="button" className="secondary small" aria-label={`کپی و ویرایش ${w.name_fa}`} onClick={()=>setTarget({kind:'exercise',mode:'copy',seedKey:starterKey(w.id),item:{name_fa:w.name_fa,name_en:w.name_en,instructions:w.instructions,animation_key:animationKeyForCatalog(w.id),category:w.category as ExerciseCategory,muscle:w.muscle,equipment:w.equipment}})}><FitIcon name="layers" size={15}/><span>کپی و ویرایش</span></button>}</div>
     </article>;})}
     {starterCount===0&&<div className="cp-empty small">موردی با «{query}» در کتابخانه آماده نیست.</div>}</div>}
   </section>

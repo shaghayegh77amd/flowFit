@@ -4,6 +4,7 @@ import {FitIcon} from '@/components/ui/FitIcon';
 import {EXERCISE_CATEGORIES,MEALS,type MealType} from '@/lib/catalog';
 import {fa,type ExerciseForm,type FieldErrors,type FoodForm} from './model';
 import type {DraftItem} from './useProgramDraft';
+import {AnimationPicker,AnimationThumb} from './AnimationPicker';
 
 type Common={editable:boolean;expanded:boolean;errors?:FieldErrors;onToggle:()=>void;onRemove:()=>void;onFieldEdited:(field:string)=>void};
 
@@ -82,13 +83,13 @@ export function ExerciseCard({item,index,canUp,canDown,dayOptions,onMove,onMoveD
  const moreId=`${uid}-more`,name=f.name_fa||'حرکت بدون نام';
  const general=c.errors?._;
  if(!c.editable)return <article className="pb-card readonly" id={`pb-item-${item.id}`}>
-  <div className="pb-card-title"><span className="pe-row-index" aria-hidden="true">{fa(index+1)}</span><b>{f.name_fa}</b></div>
+  <div className="pb-card-title"><span className="pe-row-index" aria-hidden="true">{fa(index+1)}</span><AnimationThumb animationKey={f.animation_key} nameEn={f.name_en} size={36}/><b>{f.name_fa}</b></div>
   <p className="pb-card-dose"><b>{f.sets?`${fa(Number(f.sets))} ست × `:''}<bdi>{f.reps}</bdi></b>{f.rest_seconds&&<span>، استراحت {fa(Number(f.rest_seconds))} ثانیه</span>}</p>
   {f.instructions&&<p className="pb-card-note">{f.instructions}</p>}
  </article>;
  return <article className={`pb-card ${item.isNew?'is-new':''} ${c.errors?'has-error':''}`} id={`pb-item-${item.id}`} aria-label={name}>
   <header className="pb-card-head">
-   <div className="pb-card-title"><span className="pe-row-index" aria-hidden="true">{fa(index+1)}</span><span className="pb-card-names"><b>{name}</b>{f.name_en&&<small dir="ltr" lang="en">{f.name_en}</small>}</span><Status item={item}/></div>
+   <div className="pb-card-title"><span className="pe-row-index" aria-hidden="true">{fa(index+1)}</span><AnimationThumb animationKey={f.animation_key} nameEn={f.name_en}/><span className="pb-card-names"><b>{name}</b>{f.name_en&&<small dir="ltr" lang="en">{f.name_en}</small>}</span><Status item={item}/></div>
    <CardActions name={name} expanded={c.expanded} onToggle={c.onToggle} onRemove={c.onRemove} moreId={moreId}>
     <span className="pb-move" role="group" aria-label={`ترتیب ${name}`}>
      <button type="button" className="quiet small" disabled={!canUp} onClick={()=>onMove(-1)} aria-label={`انتقال ${name} به بالا`}>▲</button>
@@ -109,7 +110,7 @@ export function ExerciseCard({item,index,canUp,canDown,dayOptions,onMove,onMoveD
     {field('name_en','نام انگلیسی',<input {...bind('name_en')} dir="ltr" lang="en" value={f.name_en} maxLength={120} onChange={set('name_en')}/>)}
     {field('category','بخش تمرین',<select {...bind('category')} value={f.category} onChange={set('category')}>{EXERCISE_CATEGORIES.map(x=><option key={x.key} value={x.key}>{x.title}</option>)}</select>)}
     {field('day_index','روز',<select {...bind('day_index')} value={f.day_index} onChange={e=>onMoveDay(Number(e.target.value))}>{dayOptions.map(d=><option key={d.value} value={d.value}>{d.label}</option>)}</select>,{hint:'تغییر روز، حرکت را به آخر آن روز منتقل می‌کند.'})}
-    {field('video_url','لینک ویدیوی آموزشی',<input {...bind('video_url')} dir="ltr" inputMode="url" value={f.video_url} placeholder="https://…" onChange={set('video_url')}/>,{className:'span-2'})}
+    <div className="span-2"><AnimationPicker id={`${uid}-animation`} value={f.animation_key} nameFa={f.name_fa} nameEn={f.name_en} onChange={k=>{onChange({animation_key:k});edited('animation_key');}}/></div>
    </div>
   </div>}
  </article>;

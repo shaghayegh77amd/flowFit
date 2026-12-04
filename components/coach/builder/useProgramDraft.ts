@@ -2,7 +2,7 @@
 import {useCallback,useMemo,useState} from 'react';
 import {createClient} from '@/lib/supabase/browser';
 import type {MealOption,WorkoutDay,WorkoutExercise} from '@/lib/catalog';
-import {changedFields,exerciseForm,exercisePayload,foodForm,foodPayload,newId,sameForm,type ExerciseForm,type FieldErrors,type FoodForm} from './model';
+import {changedFields,exerciseForm,exercisePayload,foodForm,foodPayload,insertableExercise,newId,sameForm,type ExerciseForm,type FieldErrors,type FoodForm} from './model';
 
 export type DraftItem<F>={id:string;form:F;isNew:boolean;dirty:boolean;removed:boolean;saveToLibrary:boolean;suggestedPortion?:string};
 type Added<F>={id:string;form:F;saveToLibrary:boolean;suggestedPortion?:string};
@@ -121,10 +121,10 @@ export function useProgramDraft({programId,coachId,initialMeals,initialWorkouts,
    }),
    ...pendingExercises.map(async ({item,payload})=>{
     if(item.isNew){
-     const {error}=await db.from('workout_exercises').insert({id:item.id,program_id:programId,...payload});
+     const {error}=await db.from('workout_exercises').insert({id:item.id,program_id:programId,...insertableExercise(payload)});
      if(error&&!isDuplicate(error.code)){fail(item.id,payload.name_fa,error.message);return;}
      exerciseDone.inserted.push(item.id);insertedWorkouts.push({id:item.id,program_id:programId,...payload} as WorkoutExercise);saved++;
-     if(item.saveToLibrary){const {error:libErr}=await db.from('coach_exercise_library').insert({coach_id:coachId,name_fa:payload.name_fa,name_en:payload.name_en,instructions:payload.instructions,video_url:payload.video_url,category:payload.category});if(libErr)problems.push(failure(payload.name_fa,'ذخیره در کتابخانه انجام نشد'));}
+     if(item.saveToLibrary){const {error:libErr}=await db.from('coach_exercise_library').insert(insertableExercise({coach_id:coachId,name_fa:payload.name_fa,name_en:payload.name_en,instructions:payload.instructions,animation_key:payload.animation_key,category:payload.category}));if(libErr)problems.push(failure(payload.name_fa,'ذخیره در کتابخانه انجام نشد'));}
      return;
     }
     const row=server.workouts.find(r=>r.id===item.id);if(!row)return;

@@ -1,0 +1,1122 @@
+{
+ "barbell-squat": {
+  "status": "needs_review",
+  "start": "Bar on upper back (traps), feet about shoulder width, standing tall.",
+  "movement": "Hips travel back and down while knees track forward over the toes; torso leans forward to keep the bar over mid-foot.",
+  "rom": "Down until thighs are about parallel to the floor, heels down, then stand fully.",
+  "mistakes": "Heels lifting, knees caving in, rounding the lower back, bar drifting forward of mid-foot.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "goblet-squat": {
+  "status": "needs_review",
+  "start": "Dumbbell held vertically against the chest, elbows down, feet shoulder width.",
+  "movement": "Sit down between the hips with an upright torso; elbows travel inside the knees.",
+  "rom": "As deep as the back stays neutral (thighs parallel or slightly below), then stand fully.",
+  "mistakes": "Dumbbell drifting away from the chest, heels lifting, collapsing the chest forward.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "leg-press": {
+  "status": "needs_review",
+  "start": "Back and hips flat on the pad, feet hip width in the middle of the platform, knees softly unlocked.",
+  "movement": "Lower the platform by bending knees towards the chest, then press back through the whole foot.",
+  "rom": "Down until knees are about 90° without the lower back lifting off the pad; stop just short of locking the knees.",
+  "mistakes": "Hips rolling off the seat at the bottom, knees caving in, locking the knees out, heels lifting.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "romanian-deadlift": {
+  "status": "needs_review",
+  "start": "Standing tall, bar against the thighs, hands just outside the legs, knees softly bent.",
+  "movement": "Hinge at the hips: hips push straight back, torso tips forward with a flat back, bar slides down the thighs; knees keep the same soft bend.",
+  "rom": "Until a strong hamstring stretch, typically bar just below the knees to mid-shin, then drive hips forward to stand.",
+  "mistakes": "Rounding the back, bending the knees into a squat, bar drifting away from the legs, over-extending at the top.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "romanian-deadlift-dumbbell": {
+  "status": "needs_review",
+  "start": "Standing tall, dumbbells in front of the thighs, knees softly bent.",
+  "movement": "Hinge at the hips with a flat back; dumbbells slide down close to the legs while the knee bend stays the same.",
+  "rom": "Until a strong hamstring stretch, around mid-shin, then drive the hips forward to stand.",
+  "mistakes": "Rounding the back, squatting the weight down, letting the dumbbells swing away from the legs.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "leg-extension": {
+  "status": "needs_review",
+  "start": "Seated with the back on the pad, knees in line with the machine pivot, pad on the front of the lower shins.",
+  "movement": "Straighten the knees to lift the pad, thighs stay on the seat, then lower under control.",
+  "rom": "From about 90° knee bend to almost straight, without slamming the stack.",
+  "mistakes": "Hips lifting off the seat, kicking the weight up with momentum, dropping it quickly.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "lying-leg-curl": {
+  "status": "needs_review",
+  "start": "Lying face down, knees just off the end of the pad, roller on the back of the lower legs above the heels.",
+  "movement": "Bend the knees to curl the roller towards the glutes while the hips stay pressed into the pad.",
+  "rom": "From almost straight legs to about 90° or more of knee bend, then lower slowly.",
+  "mistakes": "Hips lifting off the pad, arching the lower back, swinging the weight up.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "seated-leg-curl": {
+  "status": "needs_review",
+  "start": "Seated with the back on the pad, knees at the pivot, thigh pad snug above the knees, roller behind the ankles.",
+  "movement": "Bend the knees to pull the roller down and back under the seat, then let it return slowly.",
+  "rom": "From almost straight to a full comfortable knee bend.",
+  "mistakes": "Hips sliding forward, lifting the thighs against the pad, letting the weight snap back.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-deadlift": {
+  "status": "needs_review",
+  "start": "Dumbbells at the sides of the legs, feet hip width, standing tall.",
+  "movement": "Push the hips back and bend the knees to lower the dumbbells along the legs with a flat back, then drive through the feet to stand.",
+  "rom": "Dumbbells to about mid-shin, back stays neutral; finish standing tall without leaning back.",
+  "mistakes": "Rounding the back, dumbbells drifting forward, hips shooting up before the chest.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "forward-lunge": {
+  "status": "needs_review",
+  "start": "Standing tall, feet together, hands on the hips.",
+  "movement": "Step forward and lower straight down until both knees bend about 90°, then push off the front foot back to standing.",
+  "rom": "Back knee hovers just above the floor, front shin close to vertical.",
+  "mistakes": "Front knee collapsing inward, leaning the torso far forward, back knee slamming the floor.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "reverse-lunge": {
+  "status": "needs_review",
+  "start": "Standing tall with dumbbells at the sides.",
+  "movement": "Step one foot back and lower until both knees bend about 90°, then drive through the front foot to return.",
+  "rom": "Back knee hovers just above the floor, torso stays tall, front knee over the mid-foot.",
+  "mistakes": "Short step that pushes the front knee far forward, torso folding, wobbling sideways.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "bulgarian-split-squat": {
+  "status": "needs_review",
+  "start": "Rear foot laces-down on a bench, front foot far enough forward, dumbbells at the sides.",
+  "movement": "Lower straight down by bending the front knee; the rear knee travels towards the floor; drive up through the front heel.",
+  "rom": "Until the front thigh is about parallel and the rear knee is near the floor.",
+  "mistakes": "Front foot too close to the bench, front heel lifting, pushing off the rear leg.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "step-up": {
+  "status": "needs_review",
+  "start": "Whole foot on a box or step, the other foot on the floor, hands on hips.",
+  "movement": "Drive through the foot on the box to stand up on it, bring the other foot up, then step back down under control.",
+  "rom": "From the floor to standing tall on the box.",
+  "mistakes": "Pushing off the floor foot, knee caving in, leaning far forward.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "hip-thrust": {
+  "status": "needs_review",
+  "start": "Upper back against the bench edge, bar over the hip crease, feet flat about shoulder width, knees bent.",
+  "movement": "Drive through the heels to lift the hips until the torso is in line with the thighs, chin tucked, then lower.",
+  "rom": "Top: shins about vertical and torso parallel to the floor; bottom: hips a few inches above the floor.",
+  "mistakes": "Over-arching the lower back at the top, pushing through the toes, feet too far away.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "glute-bridge": {
+  "status": "needs_review",
+  "start": "Lying on the back, knees bent, feet flat and hip width, arms by the sides.",
+  "movement": "Squeeze the glutes to lift the hips until shoulders, hips and knees form a line, then lower slowly.",
+  "rom": "Hips from the floor to full hip extension, without arching the lower back.",
+  "mistakes": "Arching the lower back, pushing through the toes, knees falling outward.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "cable-glute-kickback": {
+  "status": "needs_review",
+  "start": "Facing the cable column, ankle strap on the working leg, hands on the frame, slight forward lean.",
+  "movement": "Drive the working leg back by squeezing the glute, knee slightly bent; return slowly.",
+  "rom": "Until the hip is fully extended without arching the lower back.",
+  "mistakes": "Arching the back to lift higher, swinging, rotating the hips open.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "hip-abduction-machine": {
+  "status": "needs_review",
+  "start": "Seated tall with the back on the pad, pads on the outside of the knees.",
+  "movement": "Push the knees apart against the pads, pause, then let them come back together slowly.",
+  "rom": "As wide as is comfortable without the hips lifting or the torso leaning.",
+  "mistakes": "Leaning forward to cheat, letting the weight stack slam, bouncing.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "hip-adduction-machine": {
+  "status": "needs_review",
+  "start": "Seated tall with the back on the pad, legs open, pads on the inside of the knees.",
+  "movement": "Squeeze the knees together against the pads, then open slowly.",
+  "rom": "From a comfortable wide position until the pads nearly meet.",
+  "mistakes": "Using momentum, opening wider than is comfortable, leaning forward.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "standing-calf-raise": {
+  "status": "needs_review",
+  "start": "Balls of the feet on the step edge, heels hanging, shoulders under the pads, legs straight.",
+  "movement": "Rise as high as possible onto the toes, pause, then lower the heels below the step.",
+  "rom": "Full range: heels below the step at the bottom to the highest toe stand at the top.",
+  "mistakes": "Bouncing at the bottom, bending the knees, rolling onto the outer edge of the feet.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "seated-calf-raise": {
+  "status": "needs_review",
+  "start": "Seated, knees bent about 90° under the pad, balls of the feet on the block.",
+  "movement": "Lift the heels as high as possible, pause, then lower below the block.",
+  "rom": "Full ankle range from a deep stretch to the highest heel lift.",
+  "mistakes": "Bouncing, short range of motion, pushing with the hands.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "box-squat": {
+  "status": "needs_review",
+  "start": "Standing in front of a box or chair, feet shoulder width.",
+  "movement": "Sit the hips back and down to touch the box under control, keep the chest up, then stand by driving through the feet.",
+  "rom": "Until the hips lightly touch the box; no full relaxation on it.",
+  "mistakes": "Dropping onto the box, rocking back to stand, knees caving in.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "walking-lunge": {
+  "status": "needs_review",
+  "start": "Dumbbells at the sides, standing tall.",
+  "movement": "Step forward into a lunge, then bring the back foot through into the next step without stopping.",
+  "rom": "Each step: back knee just above the floor, front shin about vertical.",
+  "mistakes": "Short steps, leaning forward, pushing the front knee past the toes with the heel lifting.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "single-leg-romanian-deadlift": {
+  "status": "needs_review",
+  "start": "Standing on one leg with a soft knee, dumbbell in the opposite hand.",
+  "movement": "Hinge at the hip of the standing leg; the free leg rises behind in line with the torso, back flat, hips square.",
+  "rom": "Until the torso is near parallel or the hamstring stretch limits it, then return to standing.",
+  "mistakes": "Rotating the hips open, rounding the back, bending the standing knee into a squat.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "wall-sit": {
+  "status": "needs_review",
+  "start": "Back flat against a wall, feet about shoulder width and far enough forward that the knees stay over the ankles.",
+  "movement": "Static hold with thighs about parallel to the floor and knees at about 90°; breathe steadily.",
+  "rom": "Hold for the prescribed time.",
+  "mistakes": "Knees drifting past the toes, hips sliding above knee height, hands pushing on the thighs.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "glute-bridge-march": {
+  "status": "needs_review",
+  "start": "Holding the top of a glute bridge: shoulders on the floor, hips lifted in line with the knees.",
+  "movement": "Lift one knee towards the chest (about 90° at the hip), set the foot down, then the other, without the hips dropping or rotating.",
+  "rom": "Alternating knee lifts while the bridge height stays the same.",
+  "mistakes": "Hips sagging or twisting as a foot lifts, arching the lower back.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "squat-to-shoulder-press": {
+  "status": "needs_review",
+  "start": "Standing with dumbbells held at the shoulders, feet shoulder width.",
+  "movement": "Squat down with the chest up, then stand and use the drive to press the dumbbells overhead; lower them back to the shoulders.",
+  "rom": "Thighs about parallel in the squat; arms straight overhead at the top.",
+  "mistakes": "Pressing before standing up, arching the back overhead, knees caving.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "barbell-bench-press": {
+  "status": "needs_review",
+  "start": "Lying on the bench with eyes under the bar, feet flat, shoulder blades pulled back, bar over the shoulders with straight arms.",
+  "movement": "Lower the bar to the lower chest with elbows about 45–70° from the body, then press back up over the shoulders.",
+  "rom": "Bar touches the lower chest lightly, to full arm extension without bouncing.",
+  "mistakes": "Bouncing the bar off the chest, flaring the elbows to 90°, lifting the hips off the bench.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-bench-press": {
+  "status": "needs_review",
+  "start": "Lying on the bench, feet flat, dumbbells over the shoulders with straight arms.",
+  "movement": "Lower the dumbbells to the sides of the chest with forearms vertical, then press up and slightly in.",
+  "rom": "Dumbbells to about chest level (a comfortable stretch), to straight arms.",
+  "mistakes": "Dropping the dumbbells too low, flaring the elbows, clanking the dumbbells at the top.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "incline-dumbbell-press": {
+  "status": "needs_review",
+  "start": "Bench at about 30–45°, back and head supported, dumbbells over the upper chest.",
+  "movement": "Lower the dumbbells to the sides of the upper chest, then press up over the shoulders.",
+  "rom": "To a comfortable stretch at upper-chest level, then to straight arms.",
+  "mistakes": "Bench set too steep (turns into a shoulder press), arching off the bench, flaring the elbows.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-fly": {
+  "status": "needs_review",
+  "start": "Lying on a flat bench (shown from above), dumbbells over the chest, palms facing, elbows slightly bent.",
+  "movement": "Open the arms in a wide arc out to the sides keeping the elbow bend fixed, then bring the dumbbells back together over the chest.",
+  "rom": "Down until the upper arms are about level with the shoulders — a comfortable chest stretch.",
+  "mistakes": "Bending the elbows into a press, lowering far below shoulder level, dropping the weights fast.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "pec-deck-fly": {
+  "status": "needs_review",
+  "start": "Seated tall, back on the pad, handles at chest height with a slight elbow bend.",
+  "movement": "Bring the pads together in front of the chest in a hugging arc, squeeze, then open slowly.",
+  "rom": "From a comfortable chest stretch (elbows just behind the shoulders) until the pads meet.",
+  "mistakes": "Shoulders rolling forward, letting the weight pull the arms too far back, jerking.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "push-up": {
+  "status": "needs_review",
+  "start": "Hands under the shoulders slightly wider than shoulder width, body in a straight line on the toes.",
+  "movement": "Bend the elbows (about 45° from the body) to lower the whole body as one unit, then push back up.",
+  "rom": "Chest close to the floor, to straight arms.",
+  "mistakes": "Hips sagging or piking, flaring the elbows wide, only moving the head.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "incline-push-up": {
+  "status": "needs_review",
+  "start": "Hands on a sturdy table or bench edge, body straight from head to heels.",
+  "movement": "Bend the elbows to bring the chest to the edge, then push away to straight arms.",
+  "rom": "Chest close to the edge, to straight arms; a higher surface makes it easier.",
+  "mistakes": "Hips sagging, flaring the elbows, using an unstable surface.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "machine-chest-press": {
+  "status": "needs_review",
+  "start": "Seated with the back on the pad, handles at mid-chest height.",
+  "movement": "Press the handles forward until the arms are straight, then return slowly until the hands are beside the chest.",
+  "rom": "From hands beside the chest to straight (not locked) arms.",
+  "mistakes": "Lifting the back off the pad, shrugging, letting the stack slam.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "lat-pulldown": {
+  "status": "needs_review",
+  "start": "Seated with thighs under the pad, hands wider than shoulders on the bar, arms straight overhead.",
+  "movement": "Pull the bar down in front of the face to the upper chest by driving the elbows down and back; return with control.",
+  "rom": "From straight arms overhead to the bar at upper-chest height.",
+  "mistakes": "Leaning far back, pulling the bar behind the neck, using momentum, shrugging.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "seated-cable-row": {
+  "status": "needs_review",
+  "start": "Seated tall, feet on the platform with soft knees, arms extended holding the handle.",
+  "movement": "Pull the handle to the lower ribs, drawing the shoulder blades back and keeping elbows close; extend the arms with control.",
+  "rom": "From straight arms (shoulders allowed to reach slightly forward) to the handle touching the abdomen.",
+  "mistakes": "Rocking the torso back and forth, rounding the back, shrugging towards the ears.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "one-arm-dumbbell-row": {
+  "status": "needs_review",
+  "start": "One knee and the same-side hand on a bench, back flat and about parallel to the floor, dumbbell hanging under the shoulder.",
+  "movement": "Pull the dumbbell up towards the hip, elbow close to the body, then lower to a full stretch.",
+  "rom": "From a straight arm to the dumbbell beside the lower ribs/hip.",
+  "mistakes": "Twisting the torso open, rounding the back, jerking the weight up.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "bent-over-barbell-row": {
+  "status": "needs_review",
+  "start": "Hinged forward about 45° with a flat back and soft knees, bar hanging at arm length.",
+  "movement": "Row the bar to the lower ribs/upper abdomen by pulling the elbows back, then lower with control.",
+  "rom": "From straight arms to the bar touching the torso, torso angle unchanged.",
+  "mistakes": "Standing up as you pull, rounding the back, jerking with the hips.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "pull-up": {
+  "status": "needs_review",
+  "start": "Hanging from the bar with hands slightly wider than shoulders, arms straight.",
+  "movement": "Pull the elbows down and back to lift the chin over the bar, then lower to straight arms.",
+  "rom": "From a full hang to the chin above the bar.",
+  "mistakes": "Kicking or swinging, half reps, shrugging up with the neck.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "assisted-pull-up": {
+  "status": "needs_review",
+  "start": "Kneeling on the assist pad, hands on the handles slightly wider than shoulders, arms straight.",
+  "movement": "Pull the elbows down to lift the chin to the handles, then lower slowly to straight arms.",
+  "rom": "Full hang to the chin at handle height.",
+  "mistakes": "Bouncing off the pad, half reps, rounding the shoulders forward.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "straight-arm-pulldown": {
+  "status": "needs_review",
+  "start": "Facing a high cable, slight hip hinge, arms straight in front holding a bar or rope.",
+  "movement": "Keeping the elbows almost straight, sweep the hands down in an arc to the thighs, then return slowly.",
+  "rom": "From arms at about head height to the hands by the thighs.",
+  "mistakes": "Bending the elbows into a pushdown, rocking the torso, shrugging.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "face-pull": {
+  "status": "needs_review",
+  "start": "Facing a cable at upper-chest to face height, rope held with thumbs back, arms extended.",
+  "movement": "Pull the rope towards the face, elbows high and wide, separating the hands beside the ears; return slowly.",
+  "rom": "From straight arms to the hands beside the face with shoulders externally rotated.",
+  "mistakes": "Leaning back, elbows dropping below the shoulders, shrugging.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "back-extension": {
+  "status": "needs_review",
+  "start": "On a 45° back-extension bench, hip pad just below the hip bones, heels under the ankle pad, body in a straight line.",
+  "movement": "Hinge at the hips to lower the torso with a neutral spine, then raise it back until it is in line with the legs.",
+  "rom": "From a comfortable hip bend to the body in a straight line — not past it.",
+  "mistakes": "Over-arching past straight at the top, rounding the back at the bottom, swinging.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-lateral-raise": {
+  "status": "needs_review",
+  "start": "Standing tall, dumbbells at the sides, elbows slightly bent.",
+  "movement": "Raise the arms out to the sides, leading with the elbows, keeping the slight elbow bend fixed.",
+  "rom": "Up to about shoulder height, then lower slowly to the sides.",
+  "mistakes": "Shrugging the shoulders, swinging with the torso, raising well above shoulder height.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "seated-dumbbell-lateral-raise": {
+  "status": "needs_review",
+  "start": "Seated tall on a bench, feet flat, dumbbells at the sides, elbows slightly bent.",
+  "movement": "Raise the arms out to the sides to shoulder height leading with the elbows, then lower slowly.",
+  "rom": "From the sides to about shoulder height.",
+  "mistakes": "Leaning or rocking, shrugging, raising far above shoulder height.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-shoulder-press": {
+  "status": "needs_review",
+  "start": "Standing tall (or seated), dumbbells at shoulder height, forearms vertical, ribs down and trunk braced.",
+  "movement": "Press the dumbbells up and slightly in until the arms are straight overhead, then lower to shoulder height.",
+  "rom": "From shoulder height to straight arms overhead.",
+  "mistakes": "Arching the lower back, flaring the ribs, pressing forward instead of overhead.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "shoulder-press-machine": {
+  "status": "needs_review",
+  "start": "Seated with the back on the pad, handles at about shoulder height.",
+  "movement": "Press the handles overhead until the arms are straight, then lower under control to shoulder height.",
+  "rom": "From shoulder height to straight arms overhead.",
+  "mistakes": "Arching away from the pad, shrugging, letting the handles drop.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "arnold-press": {
+  "status": "needs_review",
+  "start": "Dumbbells in front of the shoulders, palms facing you, elbows in front of the body.",
+  "movement": "Open the elbows out to the sides while rotating the palms forward, then press overhead; reverse on the way down.",
+  "rom": "From the front-rack position to straight arms overhead.",
+  "mistakes": "Rushing the rotation, arching the back, letting the elbows drop below the shoulders.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-front-raise": {
+  "status": "needs_review",
+  "start": "Standing tall, dumbbells in front of the thighs, palms facing the body.",
+  "movement": "Raise the dumbbells forward with almost straight arms to shoulder height, then lower slowly.",
+  "rom": "From the thighs to about shoulder height.",
+  "mistakes": "Swinging with the hips, leaning back, raising far above the shoulders.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "bent-over-reverse-fly": {
+  "status": "needs_review",
+  "start": "Hinged forward with a flat back, knees soft, dumbbells hanging under the shoulders, elbows slightly bent.",
+  "movement": "Raise the arms out to the sides squeezing the shoulder blades, then lower slowly.",
+  "rom": "From hanging to the arms about level with the back.",
+  "mistakes": "Standing up during the lift, shrugging, swinging the weights.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-shrug": {
+  "status": "needs_review",
+  "start": "Standing tall, dumbbells at the sides, arms straight.",
+  "movement": "Lift the shoulders straight up towards the ears, pause, then lower fully.",
+  "rom": "From relaxed shoulders to the highest shrug, arms stay straight.",
+  "mistakes": "Rolling the shoulders, bending the elbows, jutting the head forward.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dumbbell-biceps-curl": {
+  "status": "needs_review",
+  "start": "Standing tall, dumbbells at the sides, palms facing forward, elbows close to the ribs.",
+  "movement": "Bend only at the elbows to curl the dumbbells towards the shoulders; upper arms stay still.",
+  "rom": "From fully straight arms to the dumbbells near shoulder height, then lower under control.",
+  "mistakes": "Swinging the torso, elbows drifting forward, cutting the lowering phase short.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "barbell-curl": {
+  "status": "needs_review",
+  "start": "Standing tall, bar at the thighs with an underhand shoulder-width grip, elbows by the sides.",
+  "movement": "Curl the bar up by bending the elbows only, then lower to straight arms.",
+  "rom": "From straight arms to the bar near the shoulders.",
+  "mistakes": "Leaning back to swing the bar, elbows moving forward, partial lowering.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "hammer-curl": {
+  "status": "needs_review",
+  "start": "Standing tall, dumbbells at the sides with palms facing the body (thumbs forward).",
+  "movement": "Curl with the palms kept facing each other, elbows fixed at the sides, then lower fully.",
+  "rom": "From straight arms to the dumbbells near the shoulders.",
+  "mistakes": "Swinging, letting the elbows travel forward, rotating the wrists.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "cable-biceps-curl": {
+  "status": "needs_review",
+  "start": "Facing a low pulley with a bar or rope, elbows by the sides.",
+  "movement": "Curl the handle up by bending the elbows, then lower against the cable with control.",
+  "rom": "From straight arms to the hands near the shoulders.",
+  "mistakes": "Leaning back, elbows drifting forward, letting the stack pull the arms down fast.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "cable-triceps-pushdown": {
+  "status": "needs_review",
+  "start": "Facing a high pulley, elbows pinned to the sides, forearms about parallel to the floor.",
+  "movement": "Push the handle down by straightening the elbows only, then let it rise back to the start.",
+  "rom": "From about 90° elbow bend to straight arms.",
+  "mistakes": "Elbows flaring or moving forward, leaning over the handle, shrugging.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "overhead-dumbbell-triceps-extension": {
+  "status": "needs_review",
+  "start": "Standing tall, one dumbbell held overhead with both hands, elbows close to the head.",
+  "movement": "Bend the elbows to lower the dumbbell behind the head, upper arms still, then straighten.",
+  "rom": "From straight arms overhead to the dumbbell behind the head at a comfortable stretch.",
+  "mistakes": "Elbows flaring wide, arching the lower back, moving the upper arms.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "bench-dip": {
+  "status": "needs_review",
+  "start": "Hands on the bench edge behind you, fingers forward, legs extended with heels on the floor.",
+  "movement": "Bend the elbows (pointing back) to lower the hips, then press up to straight arms.",
+  "rom": "Down until the upper arms are about parallel to the floor or as far as the shoulders are comfortable.",
+  "mistakes": "Elbows flaring out, shoulders rolling forward, dropping too deep.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "plank": {
+  "status": "needs_review",
+  "start": "Forearms on the floor with elbows under the shoulders, legs straight, on the toes.",
+  "movement": "Static hold: brace the trunk and glutes so the body stays in one straight line; breathe steadily.",
+  "rom": "Hold for the prescribed time without the position changing.",
+  "mistakes": "Hips sagging, hips piked up, shoulders drifting behind the elbows, holding the breath.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "side-plank": {
+  "status": "needs_review",
+  "start": "Lying on one side, elbow under the shoulder, legs straight and stacked, top arm up or on the hip.",
+  "movement": "Static hold: lift the hips so the body forms a straight line from head to feet; breathe steadily.",
+  "rom": "Hold for the prescribed time on each side.",
+  "mistakes": "Hips sagging towards the floor, rolling forward or back, shoulder shrugging up to the ear.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "crunch": {
+  "status": "needs_review",
+  "start": "Lying on the back, knees bent, feet flat, arms crossed on the chest.",
+  "movement": "Curl the upper back off the floor by bracing the abs, chin slightly tucked, then lower slowly.",
+  "rom": "Shoulder blades just clear the floor; the lower back stays down.",
+  "mistakes": "Pulling on the neck, sitting all the way up, holding the breath.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "dead-bug": {
+  "status": "needs_review",
+  "start": "Lying on the back, arms straight up, hips and knees bent 90° with shins level.",
+  "movement": "Slowly lower one arm overhead and the opposite leg towards the floor without the lower back arching, return, switch sides.",
+  "rom": "Arm and leg just above the floor, lower back stays in contact.",
+  "mistakes": "Arching the lower back, moving same-side arm and leg, rushing.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "bird-dog": {
+  "status": "needs_review",
+  "start": "On hands and knees, hands under shoulders, knees under hips, back flat.",
+  "movement": "Reach one arm forward and the opposite leg back until both are level with the torso, pause, return, switch.",
+  "rom": "Arm and leg in line with the body; hips stay level.",
+  "mistakes": "Arching the back, rotating the hips open, lifting the leg too high.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "pallof-press": {
+  "status": "needs_review",
+  "start": "Standing side-on to a cable or band anchored at chest height, handle held at the sternum, feet shoulder width.",
+  "movement": "Press the handle straight out in front of the chest and hold, resisting the pull to rotate; bring it back to the chest.",
+  "rom": "From the chest to straight arms, torso square the whole time.",
+  "mistakes": "Twisting towards the anchor, leaning away, shrugging.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "russian-twist": {
+  "status": "needs_review",
+  "start": "Seated, knees bent, heels on the floor (or lifted), torso leaned back with a long spine, hands together.",
+  "movement": "Rotate the ribcage to bring the hands beside one hip, then the other, moving from the trunk.",
+  "rom": "Rotation to each side within a controlled, pain-free range.",
+  "mistakes": "Rounding the back, only moving the arms, collapsing backwards.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "reverse-crunch": {
+  "status": "needs_review",
+  "start": "Lying on the back, hips and knees bent about 90°, arms on the floor.",
+  "movement": "Curl the pelvis up off the floor to bring the knees towards the chest, then lower slowly.",
+  "rom": "Hips just lift from the floor; no swinging of the legs.",
+  "mistakes": "Swinging the legs for momentum, lifting the head and neck, dropping the hips fast.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "lying-knee-raise": {
+  "status": "needs_review",
+  "start": "Lying on the back, legs extended just above the floor (or heels lightly down), arms by the sides.",
+  "movement": "Bend the hips and knees to bring the knees towards the chest, then extend the legs slowly.",
+  "rom": "Knees above the hips at the top; lower back stays on the floor throughout.",
+  "mistakes": "Arching the lower back as the legs extend, using momentum.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "mountain-climber": {
+  "status": "needs_review",
+  "start": "High plank: hands under the shoulders, body straight, on the toes.",
+  "movement": "Drive one knee towards the chest, return it and drive the other, keeping the hips level.",
+  "rom": "Knee under the chest, foot returns fully back each rep.",
+  "mistakes": "Hips bouncing up and down, shoulders drifting behind the hands, short choppy steps.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "bear-crawl": {
+  "status": "needs_review",
+  "start": "On hands and feet, knees bent about 90° and hovering just off the floor, back flat.",
+  "movement": "Step the opposite hand and foot forward together with small steps, keeping hips low and level.",
+  "rom": "Small controlled steps; knees never touch the floor.",
+  "mistakes": "Hips rising high, knees dragging, rushing with big steps.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "treadmill-walk": {
+  "status": "needs_review",
+  "start": "Standing tall on the belt, looking ahead, light hold on the rails only if needed.",
+  "movement": "Natural walking: heel strike under the body, opposite arm swings with each step.",
+  "rom": "Comfortable stride length at the prescribed speed and incline.",
+  "mistakes": "Holding the rails tightly and leaning back, over-striding, looking down at the feet.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "stationary-cycling": {
+  "status": "needs_review",
+  "start": "Seated with the saddle at hip height so the knee stays slightly bent at the bottom, hands light on the bars.",
+  "movement": "Smooth circular pedalling, knees tracking over the feet, upper body relaxed.",
+  "rom": "Knee almost straight at the bottom of each stroke.",
+  "mistakes": "Saddle too low (big knee bend), rocking the hips, gripping the bars hard.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "elliptical": {
+  "status": "needs_review",
+  "start": "Standing tall on the pedals, hands on the moving handles.",
+  "movement": "Push and pull the handles while the feet travel in a smooth oval, weight through the whole foot.",
+  "rom": "Full pedal path at a steady rhythm.",
+  "mistakes": "Leaning on the handles, bouncing, rising onto the toes.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "jump-rope": {
+  "status": "needs_review",
+  "start": "Standing tall, elbows close to the ribs, rope handles at hip height.",
+  "movement": "Turn the rope with the wrists and make small, quiet hops on the balls of the feet.",
+  "rom": "Hops just high enough for the rope to pass; soft landings.",
+  "mistakes": "Jumping too high, swinging the whole arms, landing flat-footed and loud.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "farmer-carry": {
+  "status": "needs_review",
+  "start": "Standing tall with a heavy dumbbell in each hand at the sides, shoulders down and back.",
+  "movement": "Walk with short controlled steps, trunk braced and upright, weights not swinging.",
+  "rom": "The prescribed distance or time.",
+  "mistakes": "Leaning to one side, shrugging, letting the weights swing, rushing.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "cat-cow": {
+  "status": "needs_review",
+  "start": "On hands and knees, hands under shoulders, knees under hips.",
+  "movement": "Inhale: let the belly drop and lift the chest and gaze (cow). Exhale: round the spine up and tuck the chin (cat).",
+  "rom": "Move through a comfortable, pain-free range with the breath.",
+  "mistakes": "Forcing the end range, moving only the neck, bending the elbows.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "hip-flexor-stretch": {
+  "status": "needs_review",
+  "start": "Half-kneeling: back knee on a mat, front foot flat with the knee over the ankle, torso tall.",
+  "movement": "Tuck the pelvis slightly (squeeze the back-leg glute) and shift the hips forward until a stretch is felt at the front of the back hip.",
+  "rom": "Gentle stretch, held; no arching of the lower back.",
+  "mistakes": "Arching the lower back to go further, front knee collapsing inward, leaning the torso forward.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "hamstring-stretch": {
+  "status": "needs_review",
+  "start": "Standing, one heel forward on the floor with the toes up and that knee straight, back knee softly bent, hands on the thighs.",
+  "movement": "Hinge forward from the hips with a flat back until a gentle stretch is felt behind the front thigh; hold and breathe.",
+  "rom": "Gentle, pain-free stretch without bouncing.",
+  "mistakes": "Rounding the back to reach lower, bouncing, locking the knee hard.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "chest-stretch": {
+  "status": "needs_review",
+  "start": "Standing tall, hands clasped behind the back, shoulders down.",
+  "movement": "Gently straighten the arms and lift the chest, drawing the shoulder blades together; hold and breathe.",
+  "rom": "Mild stretch across the chest and front of the shoulders.",
+  "mistakes": "Shrugging, arching the lower back, forcing the arms up.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "calf-stretch": {
+  "status": "needs_review",
+  "start": "Hands on a wall, one foot back with the knee straight and heel down, front knee bent.",
+  "movement": "Lean into the wall keeping the back heel on the floor until a stretch is felt in the calf; hold and breathe.",
+  "rom": "Gentle stretch; back heel stays down.",
+  "mistakes": "Back heel lifting, back foot turned out, bouncing.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ },
+ "band-shoulder-rotation": {
+  "status": "needs_review",
+  "start": "Standing tall, elbows at the sides bent 90°, a light band held between the hands.",
+  "movement": "Keeping the elbows pinned, rotate the forearms outward to stretch the band, then return slowly.",
+  "rom": "Comfortable external rotation; elbows never leave the sides.",
+  "mistakes": "Elbows drifting away from the body, shrugging, using a band that is too heavy.",
+  "checkAgainst": [
+   "NSCA, Exercise Technique Manual for Resistance Training (3rd ed.)",
+   "ACE Exercise Library (acefitness.org)",
+   "ExRx.net exercise directory"
+  ],
+  "reviewedBy": null,
+  "reviewedOn": null
+ }
+}

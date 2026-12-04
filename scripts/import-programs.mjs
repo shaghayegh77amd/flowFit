@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Imports the two real monthly programs (fitflow-two-programs-handoff/) for ONE demo student
+// (needs migrations up to 20261205090010_exercise_animations applied: rows carry animation_key)
 // of the EXISTING coach. Local/admin tool only: talks to Postgres through psql, never exposed
 // by the app. Dry-run by default: the same transaction runs and is rolled back.
 //
@@ -30,6 +31,11 @@ const apply=flag('apply');
 const seed=JSON.parse(fs.readFileSync(seedPath,'utf8'));
 const transcription=useTranscription?JSON.parse(fs.readFileSync(transcriptionPath,'utf8')):null;
 const starter=JSON.parse(fs.readFileSync(path.join(root,'data/seed-catalog.json'),'utf8'));
+// Mascot animations: exact English name or listed alias, normalised like lib/exerciseAnimations.ts.
+const animations=JSON.parse(fs.readFileSync(path.join(root,'data/exercise-animations.json'),'utf8')).animations;
+const animKey=s=>s.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const animationByName=new Map(animations.flatMap(a=>[a.name_en,...a.aliases].map(n=>[animKey(n),a.id])));
+const animationFor=nameEn=>animationByName.get(animKey(nameEn))??null;
 
 // ---- normalisation helpers --------------------------------------------------
 const MEAL_MAP={before_breakfast:'fasting',breakfast:'breakfast',snack_1:'snack1',lunch:'lunch',snack_2:'snack2',dinner:'dinner',before_sleep:'bedtime'};
@@ -55,9 +61,9 @@ function libExercise(e){
  const key=`ex-${enKey(e.name_en)}`;
  if(!exerciseLib.has(key)){
   const s=starterByName.get(enKey(e.name_en));
-  // Starter-catalog cues/videos are already shipped in the app; nothing new is invented.
+  // Starter-catalog cues are already shipped in the app; animations link by exact name only.
   exerciseLib.set(key,{key,name_en:e.name_en.trim(),name_fa:e.name_fa.trim(),category:e.category==='cardio'?'cardio':'main',
-   instructions:s?.instructions??'',video_url:s?.video_url??null});
+   instructions:s?.instructions??'',animation_key:animationFor(e.name_en)});
  }
  return key;
 }
@@ -77,7 +83,7 @@ for(const p of seed.programs){
    const note=cleanNote(e.coach_note_fa);
    const pr=prescription(e);
    return {lib:libExercise(e),name_fa:e.name_fa,name_en:e.name_en,category:e.category==='cardio'?'cardio':'main',sort_order:e.order,
-    sets:fix?.sets??pr.sets,reps:fix?.reps??pr.reps,per_side:Boolean(e.per_side),instructions:note,rest_seconds:e.rest_seconds??null};
+    sets:fix?.sets??pr.sets,reps:fix?.reps??pr.reps,per_side:Boolean(e.per_side),instructions:note,rest_seconds:e.rest_seconds??null,animation_key:animationFor(e.name_en)};
   })}));
  for(const s of p.supplementary_training??[])for(const e of s.exercises)libExercise(e);
  for(const e of t?.supplementary?.extra_library_exercises??[])libExercise(e);
@@ -172,8 +178,8 @@ begin
   select id into v_id from public.coach_exercise_library where coach_id=v_coach
    and (external_key=r->>'key' or lower(btrim(name_en))=lower(r->>'name_en')) order by (external_key=r->>'key') desc nulls last limit 1;
   if v_id is null then
-   insert into public.coach_exercise_library(coach_id,external_key,name_fa,name_en,category,instructions,video_url)
-    values (v_coach,r->>'key',r->>'name_fa',r->>'name_en',r->>'category',coalesce(r->>'instructions',''),nullif(r->>'video_url',''))
+   insert into public.coach_exercise_library(coach_id,external_key,name_fa,name_en,category,instructions,animation_key)
+    values (v_coach,r->>'key',r->>'name_fa',r->>'name_en',r->>'category',coalesce(r->>'instructions',''),nullif(r->>'animation_key',''))
     returning id into v_id; v_ex_ins:=v_ex_ins+1;
    insert into import_report(section,action,detail) values ('exercise library','insert',(r->>'name_en')||' / '||(r->>'name_fa'));
   else v_ex_reuse:=v_ex_reuse+1;
@@ -210,9 +216,9 @@ begin
    for d in select value from jsonb_array_elements(r->'days') loop
     insert into public.workout_days(program_id,day_index,title,description) values (v_prog,(d->>'day_index')::smallint,d->>'title',d->>'description');
     for e in select value from jsonb_array_elements(d->'exercises') loop
-     insert into public.workout_exercises(program_id,day_index,sort_order,name_fa,name_en,sets,reps,instructions,category,rest_seconds,per_side,library_exercise_id)
+     insert into public.workout_exercises(program_id,day_index,sort_order,name_fa,name_en,sets,reps,instructions,category,rest_seconds,per_side,library_exercise_id,animation_key)
       values (v_prog,(d->>'day_index')::smallint,(e->>'sort_order')::int,e->>'name_fa',e->>'name_en',nullif(e->>'sets','')::smallint,e->>'reps',
-       e->>'instructions',e->>'category',nullif(e->>'rest_seconds','')::smallint,(e->>'per_side')::boolean,(select id from lib_map where key=e->>'lib'));
+       e->>'instructions',e->>'category',nullif(e->>'rest_seconds','')::smallint,(e->>'per_side')::boolean,(select id from lib_map where key=e->>'lib'),nullif(e->>'animation_key',''));
     end loop;
    end loop;
    for e in select value from jsonb_array_elements(r->'meals') loop

@@ -9,6 +9,8 @@ import {EmptyState,PageHeader,StatTile} from '@/components/ui/Page';
 import {FitIcon} from '@/components/ui/FitIcon';
 import {faNumber} from '@/lib/student/dates';
 import {activityLabel} from '@/lib/student/profile';
+import {MascotSetting} from '@/components/coach/MascotSetting';
+import {getExerciseMascot} from '@/lib/exerciseMascot';
 function Row({label,value}:{label:string;value:React.ReactNode}){return <div><dt>{label}</dt><dd>{value||'—'}</dd></div>;}
 const LOCATION:Record<string,string>={gym:'باشگاه',home:'خانه',both:'هر دو'};
 const NOTES:[string,string][]=[['injuries','آسیب و محدودیت‌ها'],['medications','داروها'],['allergies','حساسیت غذایی'],['food_restrictions','غذاهایی که نمی‌خورد'],['dietary_habits','عادت‌های غذایی'],['sleep_notes','وضعیت خواب'],['equipment','وسایل در دسترس'],['notes','توضیحات']];
@@ -16,12 +18,13 @@ export default async function CoachStudentDetail({params}:{params:Promise<{id:st
  const {id}=await params;const {supabase,profile}=await requireRole('coach');
  const {data:membership}=await supabase.from('coach_students').select('student_id').eq('coach_id',profile.id).eq('student_id',id).maybeSingle();
  if(!membership)notFound();
- const [{data:student},{data:base},{data:checks},{data:programs},{data:logs}]=await Promise.all([
+ const [{data:student},{data:base},{data:checks},{data:programs},{data:logs},mascot]=await Promise.all([
   supabase.from('profiles').select('full_name').eq('id',id).single(),
   supabase.from('student_profiles').select('*').eq('student_id',id).maybeSingle(),
   supabase.from('check_ins').select('*').eq('student_id',id).order('created_at',{ascending:false}).limit(12),
   supabase.from('programs').select('id,title,status,copied_from,created_at,published_at,source_document_date').eq('student_id',id).eq('coach_id',profile.id).order('created_at',{ascending:false}),
-  supabase.from('workout_logs').select('completed,performed_on').eq('student_id',id).order('performed_on',{ascending:false}).limit(100)
+  supabase.from('workout_logs').select('completed,performed_on').eq('student_id',id).order('performed_on',{ascending:false}).limit(100),
+  getExerciseMascot(supabase,id),
  ]);
  const current=checks?.[0],previous=checks?.[1];
  // Profiles are updated by each check-in, so the prior weight comes from the recorded change summary.
@@ -40,6 +43,8 @@ export default async function CoachStudentDetail({params}:{params:Promise<{id:st
    <StatTile icon="layers" label="نسخه‌های برنامه" value={faNumber(programs?.length??0)}/>
    <StatTile icon="check" label="حرکت انجام‌شده (۱۰۰ ثبت اخیر)" value={faNumber(done)}/>
   </section>
+
+  <MascotSetting studentId={id} initial={mascot.mascot} chosen={mascot.chosen}/>
 
   <section className="sa-card cp-programs" aria-labelledby="programs-title"><div className="sa-row-between"><div><h2 id="programs-title">برنامه‌ها</h2><p className="sa-muted-small">نسخه منتشرشده قفل می‌مونه؛ برای ماه جدید از نسخه قبلی کپی بگیر و فقط تفاوت‌ها رو تغییر بده.</p></div></div>
    {programs?.length?<ul className="cp-program-list">{programs.map(p=><li key={p.id}><Link href={`/coach/students/${id}/programs/${p.id}`}>
