@@ -376,9 +376,6 @@
 @media(max-width:420px){.role-switch{padding:6px 9px;font-size:11px}}
 
 /* Coach-side additions (program editor) */
-.review-box{margin:8px 0;padding:9px 12px;border-radius:12px;background:#FFF4E5;color:#7a4416;border:1px solid #F5DDBD;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.review-box p{margin:0}
-.review-summary{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#FFF8EE;border-color:#F5DDBD}
 .preserve-lines{white-space:pre-line}
 .library-target{border-color:var(--violet)!important;box-shadow:0 0 0 3px #694AD633}
 .sa-per-side{background:#FFF0E7!important;color:#8f4d2a!important;font-weight:700}

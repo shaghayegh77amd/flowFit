@@ -38,11 +38,9 @@ const fa=n=>String(n).replace(/\d/g,d=>FA_DIGITS[d]);
 const enKey=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const faKey=s=>s.normalize('NFC').replace(/[‌\s]+/g,' ').trim();
 const starterByName=new Map(starter.exercises.map(e=>[enKey(e.name_en),e]));
-/** Splits "[...]" reviewer remarks out of a coach note so students only see the coach's words. */
-function splitNote(note){
- if(!note)return {note:'',review:''};
- const review=[...note.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim());
- return {note:note.replace(/\s*\[[^\]]+\]\s*/g,' ').trim(),review:review.join(' · ')};
+/** Drops "[...]" source remarks from a coach note so students only see the coach's words. */
+function cleanNote(note){
+ return note?note.replace(/\s*\[[^\]]+\]\s*/g,' ').trim():'';
 }
 function prescription(e){
  if(e.prescription_text_fa)return {sets:e.sets??null,reps:e.prescription_text_fa};
@@ -63,10 +61,9 @@ function libExercise(e){
  }
  return key;
 }
-function libFood(title,food,approved){
+function libFood(title,food){
  const key=`food-${faKey(title)}`;
- if(!foodLib.has(key))foodLib.set(key,{key,name:title.trim(),source_text:food,approved});
- else if(!approved)foodLib.get(key).approved=false;
+ if(!foodLib.has(key))foodLib.set(key,{key,name:title.trim(),source_text:food});
  return key;
 }
 
@@ -77,11 +74,10 @@ for(const p of seed.programs){
  const days=p.workouts.map((d,i)=>({day_index:i,title:dayTitle(d.title_fa),description:`گرم‌کردن: ${d.warmup_fa}`,
   exercises:d.exercises.map(e=>{
    const fix=corrections.find(c=>c.day===i+1&&c.name_en===e.name_en);
-   const {note,review}=splitNote(e.coach_note_fa);
+   const note=cleanNote(e.coach_note_fa);
    const pr=prescription(e);
    return {lib:libExercise(e),name_fa:e.name_fa,name_en:e.name_en,category:e.category==='cardio'?'cardio':'main',sort_order:e.order,
-    sets:fix?.sets??pr.sets,reps:fix?.reps??pr.reps,per_side:Boolean(e.per_side),instructions:note,rest_seconds:e.rest_seconds??null,
-    review_note:[review,fix?.review_note].filter(Boolean).join(' · ')};
+    sets:fix?.sets??pr.sets,reps:fix?.reps??pr.reps,per_side:Boolean(e.per_side),instructions:note,rest_seconds:e.rest_seconds??null};
   })}));
  for(const s of p.supplementary_training??[])for(const e of s.exercises)libExercise(e);
  for(const e of t?.supplementary?.extra_library_exercises??[])libExercise(e);
@@ -89,13 +85,11 @@ for(const p of seed.programs){
  let meals;
  if(t){
   meals=t.meals.flatMap(m=>m.options.map((o,i)=>({meal_type:MEAL_MAP[m.meal_key],name:o.title,portion:o.food,instructions:o.note??'',
-   ingredients:o.food.replace(/\s*\+\s*/g,'\n'),lib:libFood(o.title,o.food,false),sort:i,
-   review_note:['از تصویر منبع بازنویسی شد؛ با منبع مقایسه و تأیید شود.',o.uncertain].filter(Boolean).join(' '),source_text:o.food})));
+   ingredients:o.food.replace(/\s*\+\s*/g,'\n'),lib:libFood(o.title,o.food),sort:i,source_text:o.food})));
  }else{
   meals=p.nutrition.flatMap(m=>m.alternatives.map((a,i)=>({meal_type:MEAL_MAP[m.meal_key],name:a.title_fa,
    portion:a.review_required?'':a.ingredients_or_description_fa,instructions:a.review_required?'':(a.coach_note_fa??''),
-   ingredients:a.ingredients_or_description_fa.replace(/\s*\+\s*/g,'\n'),lib:libFood(a.title_fa,a.ingredients_or_description_fa,!a.review_required),sort:i,
-   review_note:a.review_required?(a.coach_note_fa??'مقدار نیازمند بازبینی است.'):'',source_text:a.ingredients_or_description_fa,approved:!a.review_required})));
+   ingredients:a.ingredients_or_description_fa.replace(/\s*\+\s*/g,'\n'),lib:libFood(a.title_fa,a.ingredients_or_description_fa),sort:i,source_text:a.ingredients_or_description_fa})));
  }
  for(const m of meals)if(!m.meal_type)throw new Error(`Unknown meal key in ${p.seed_key}`);
  const notes=t?[...t.coach_notes.map((n,i)=>`${fa(i+1)}. ${n}`),'',`${t.supplementary.title}:`,...t.supplementary.rows.map(r=>`• ${r}`),'','مکمل‌ها و نکات تغذیه:',...t.nutrition_notes.map(n=>`• ${n}`)]
@@ -193,8 +187,8 @@ begin
   select id into v_id from public.coach_food_library where coach_id=v_coach
    and (external_key=r->>'key' or btrim(name)=r->>'name') limit 1;
   if v_id is null then
-   insert into public.coach_food_library(coach_id,external_key,name,portion,instructions,review_status,source_text)
-    values (v_coach,r->>'key',r->>'name','','',case when (r->>'approved')::boolean then 'approved' else 'needs_review' end,r->>'source_text')
+   insert into public.coach_food_library(coach_id,external_key,name,portion,instructions,source_text)
+    values (v_coach,r->>'key',r->>'name','','',r->>'source_text')
     returning id into v_id; v_food_ins:=v_food_ins+1;
    insert into import_report(section,action,detail) values ('food library','insert',r->>'name');
   else v_food_reuse:=v_food_reuse+1;
@@ -216,22 +210,20 @@ begin
    for d in select value from jsonb_array_elements(r->'days') loop
     insert into public.workout_days(program_id,day_index,title,description) values (v_prog,(d->>'day_index')::smallint,d->>'title',d->>'description');
     for e in select value from jsonb_array_elements(d->'exercises') loop
-     insert into public.workout_exercises(program_id,day_index,sort_order,name_fa,name_en,sets,reps,instructions,category,rest_seconds,per_side,review_note,library_exercise_id)
+     insert into public.workout_exercises(program_id,day_index,sort_order,name_fa,name_en,sets,reps,instructions,category,rest_seconds,per_side,library_exercise_id)
       values (v_prog,(d->>'day_index')::smallint,(e->>'sort_order')::int,e->>'name_fa',e->>'name_en',nullif(e->>'sets','')::smallint,e->>'reps',
-       e->>'instructions',e->>'category',nullif(e->>'rest_seconds','')::smallint,(e->>'per_side')::boolean,e->>'review_note',(select id from lib_map where key=e->>'lib'));
+       e->>'instructions',e->>'category',nullif(e->>'rest_seconds','')::smallint,(e->>'per_side')::boolean,(select id from lib_map where key=e->>'lib'));
     end loop;
    end loop;
    for e in select value from jsonb_array_elements(r->'meals') loop
-    insert into public.meal_options(program_id,meal_type,name,portion,instructions,ingredients,review_status,review_note,source_text,library_food_id,created_at)
-     values (v_prog,e->>'meal_type',e->>'name',e->>'portion',e->>'instructions',e->>'ingredients',
-      case when coalesce((e->>'approved')::boolean,false) then 'approved' else 'needs_review' end,e->>'review_note',e->>'source_text',
+    insert into public.meal_options(program_id,meal_type,name,portion,instructions,ingredients,source_text,library_food_id,created_at)
+     values (v_prog,e->>'meal_type',e->>'name',e->>'portion',e->>'instructions',e->>'ingredients',e->>'source_text',
       (select id from lib_map where key=e->>'lib'),now()+make_interval(secs=>(e->>'sort')::int));
    end loop;
    insert into import_report(section,action,detail) values ('program','insert',(r->>'external_key')||' → '||v_prog||' (draft) · '
     ||(select count(*) from public.workout_days where program_id=v_prog)||' days · '
     ||(select count(*) from public.workout_exercises where program_id=v_prog)||' exercise rows · '
-    ||(select count(*) from public.meal_options where program_id=v_prog)||' food options ('
-    ||(select count(*) from public.meal_options where program_id=v_prog and review_status='needs_review')||' need review)');
+    ||(select count(*) from public.meal_options where program_id=v_prog)||' food options');
   end loop;
  end if;
  insert into import_report(section,action,detail) values ('summary','libraries',

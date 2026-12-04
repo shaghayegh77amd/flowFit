@@ -33,8 +33,8 @@ try{
  // Dry-run: full report, nothing persisted.
  const dry=importer('--student-email','demo@example.com');
  assert.match(dry,/DRY-RUN/);assert.match(dry,/co\*\*\*@example\.com/);assert.doesNotMatch(dry,/coach@example\.com/);
- assert.match(dry,/fitflow-example-month-1 → .* \(draft\) · 3 days · 24 exercise rows · 27 food options \(27 need review\)/);
- assert.match(dry,/fitflow-example-month-2 → .* \(draft\) · 3 days · 21 exercise rows · 28 food options \(28 need review\)/);
+ assert.match(dry,/fitflow-example-month-1 → .* \(draft\) · 3 days · 24 exercise rows · 27 food options/m);
+ assert.match(dry,/fitflow-example-month-2 → .* \(draft\) · 3 days · 21 exercise rows · 28 food options/m);
  assert.match(dry,/exercise library\s*\|\s*reuse\s*\|\s*Leg Press/);
  assert.equal(q(`select count(*) from public.programs where external_key is not null`),'0','dry-run must not write');
 
@@ -61,7 +61,7 @@ try{
  assert.equal(q(`select coalesce(sets::text,'-')||'|'||category from public.workout_exercises where name_en='Treadmill' order by day_index limit 1`),'-|cardio');
  assert.equal(q(`select count(*) from public.workout_exercises where per_side`),'10');
  assert.equal(q(`select count(*) from public.workout_exercises where library_exercise_id is null`),'0','every row links to its library entry');
- assert.equal(q(`select count(*) from public.meal_options where library_food_id is null or review_status<>'needs_review'`),'0');
+ assert.equal(q(`select count(*) from public.meal_options where library_food_id is null`),'0','every food option links to its library entry');
  assert.equal(q(`select count(distinct meal_type) from public.meal_options m join public.programs p on p.id=m.program_id where p.external_key='fitflow-example-month-2'`),'7');
  assert.equal(q(`select count(*) from public.coach_exercise_library where name_en ilike 'leg press'`),'1','existing library entry reused, not duplicated');
  assert.equal(q(`select count(*) from public.coach_exercise_library where lower(name_en) in ('step-up','step up')`),'1','Step-Up / Step-up deduplicated');
@@ -73,11 +73,9 @@ try{
  assert.equal(as(C,`select count(*) from public.programs where external_key is not null;`),'2','coach sees both programs');
  assert.equal(as(O,`select count(*) from public.programs;`),'0','unrelated account sees nothing');
  assert.equal(as(S,`select count(*) from public.programs;`),'0','drafts hidden from the student');
- fails(()=>as(C,`select public.publish_program((select id from public.programs where external_key='fitflow-example-month-1'));`),/Review pending food options/);
- as(C,`update public.meal_options set review_status='approved' where program_id=(select id from public.programs where external_key='fitflow-example-month-1');`);
  as(C,`select public.publish_program((select id from public.programs where external_key='fitflow-example-month-1'));`);
  assert.equal(as(S,`select count(*) from public.programs;`),'1','student sees only the published month');
  assert.equal(as(S,`select count(*) from public.meal_options;`),'27');
  assert.equal(as(R,`select count(*) from public.programs;`),'0','another student of the same coach sees nothing');
- console.log('PASS: importer dry-run/apply/idempotence, structure (3+3 days, 24+21 rows, 27+28 foods), library dedupe, RLS and publish guard');
+ console.log('PASS: importer dry-run/apply/idempotence, structure (3+3 days, 24+21 rows, 27+28 foods), library dedupe, RLS and publishing');
 }finally{psql(admin,['-c',`drop database if exists ${db} with (force)`]);}

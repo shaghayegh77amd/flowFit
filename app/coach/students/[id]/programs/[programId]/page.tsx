@@ -16,9 +16,9 @@ export default async function EditProgram({ params }: { params: Promise<{ id: st
    supabase.from("profiles").select("full_name").eq("id",id).maybeSingle(),
  ]);
  const published=program.status==="published";
- return <AppShell role="coach" name={profile.full_name}><main className="page sa-page coach-page">
+ return <AppShell role="coach" name={profile.full_name}><main className="page sa-page coach-page pe-page">
   <PageHeader back={{href:`/coach/students/${id}`,label:student?.full_name||'بازگشت به شاگرد'}} eyebrow={published?"نسخه منتشرشده":"پیش‌نویس برنامه"} title={program.title}
-   subtitle={published?"این نسخه برای شاگرد نمایش داده می‌شود و قابل ویرایش نیست.":"غذاهای مجاز و حرکات هر روز را بچین؛ هر تغییر همان لحظه ذخیره می‌شود و تا انتشار، شاگرد آن را نمی‌بیند."}/>
-  <ProgramEditor programId={programId} status={program.status} initialMeals={meals||[]} initialWorkouts={workouts||[]} initialDays={days||[]} startsOn={program.starts_on} endsOn={program.ends_on} coachNotes={program.coach_notes??""} sourceDate={program.source_document_date} libraryFoods={libraryFoods||[]} libraryExercises={libraryExercises||[]} studentId={id}/>
+   subtitle={published?"این نسخه برای شاگرد نمایش داده می‌شود و قابل ویرایش نیست.":"وعده یا روز را انتخاب کن، از کتابخانه اضافه کن و مقدارها را همان‌جا ویرایش کن. تغییرات با «ذخیره» ثبت می‌شوند و تا انتشار، شاگرد آن‌ها را نمی‌بیند."}/>
+  <ProgramEditor programId={programId} coachId={profile.id} status={program.status} initialMeals={meals||[]} initialWorkouts={workouts||[]} initialDays={days||[]} startsOn={program.starts_on} endsOn={program.ends_on} coachNotes={program.coach_notes??""} sourceDate={program.source_document_date} libraryFoods={libraryFoods||[]} libraryExercises={libraryExercises||[]} studentId={id}/>
  </main></AppShell>;
 }

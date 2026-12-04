@@ -227,5 +227,36 @@ select public.accept_student_invite((select v::uuid from tests.ctx where k='fres
 reset role;
 select tests.ok((select role from public.profiles where id='00000000-0000-0000-0000-0000000000ee') = 'student', 'fresh invited account is student-only');
 
+-- 9. Library editing: owners edit their own entries; programs keep their copied values ----
+select tests.login('00000000-0000-0000-0000-00000000000c');
+insert into public.coach_food_library(coach_id, name, portion) values ('00000000-0000-0000-0000-00000000000c', 'مرغ گریل', '۱۰۰ گرم');
+insert into public.coach_exercise_library(coach_id, name_fa, name_en) values ('00000000-0000-0000-0000-00000000000c', 'پرس پا', 'Leg Press');
+insert into public.programs(coach_id, student_id, title) values ('00000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-00000000000a', 'نسخه کتابخانه');
+insert into tests.ctx select 'plib', id::text from public.programs where title='نسخه کتابخانه';
+insert into public.meal_options(program_id, meal_type, name, portion, library_food_id)
+ select (select v::uuid from tests.ctx where k='plib'), 'lunch', name, '۱۵۰ گرم', id from public.coach_food_library where name='مرغ گریل';
+insert into public.workout_exercises(program_id, day_index, sort_order, name_fa, name_en, sets, reps, library_exercise_id)
+ select (select v::uuid from tests.ctx where k='plib'), 0, 1, name_fa, name_en, 4, '۱۰', id from public.coach_exercise_library where name_en='Leg Press';
+-- Legacy review flags no longer block publishing.
+update public.meal_options set review_status='needs_review' where program_id=(select v::uuid from tests.ctx where k='plib');
+select public.publish_program((select v::uuid from tests.ctx where k='plib'));
+update public.coach_food_library set name='مرغ گریل لیمویی', portion='۲۰۰ گرم', description='پروتئین کم‌چرب', ingredients='سینه مرغ\nلیمو',
+  image_url='https://example.com/c.jpg', meal_type='lunch', updated_at=now() where name='مرغ گریل';
+update public.coach_exercise_library set name_fa='پرس پا ۴۵ درجه', muscle='چهارسر ران', equipment='دستگاه', description='حرکت پایه', image_url='https://example.com/l.jpg' where name_en='Leg Press';
+select tests.expect_error($$update public.coach_food_library set image_url='http://insecure.example/a.jpg' where name='مرغ گریل لیمویی'$$, 'coach_food_library_image_url_check');
+select tests.expect_error($$update public.coach_food_library set meal_type='brunch' where name='مرغ گریل لیمویی'$$, 'coach_food_library_meal_type_check');
+select tests.ok((select portion||'|'||name from public.meal_options where program_id=(select v::uuid from tests.ctx where k='plib')) = '۱۵۰ گرم|مرغ گریل', 'published food keeps its approved name and portion');
+select tests.ok((select sets||'|'||reps||'|'||name_fa from public.workout_exercises where program_id=(select v::uuid from tests.ctx where k='plib')) = '4|۱۰|پرس پا', 'published exercise keeps its sets, reps and name');
+-- Another coach can neither see nor change these entries.
+select tests.login('00000000-0000-0000-0000-00000000000d');
+select tests.ok(not exists(select 1 from public.coach_food_library where name like 'مرغ گریل%'), 'other coach cannot read the library');
+update public.coach_food_library set name='hijack' where name='مرغ گریل لیمویی';
+update public.coach_exercise_library set muscle='hijack' where name_en='Leg Press';
+select tests.login('00000000-0000-0000-0000-00000000000a');
+update public.coach_food_library set name='hijack' where name='مرغ گریل لیمویی';
+reset role;
+select tests.ok((select count(*) from public.coach_food_library where name='مرغ گریل لیمویی' and portion='۲۰۰ گرم' and meal_type='lunch') = 1, 'owner edit persisted; others changed nothing');
+select tests.ok((select muscle from public.coach_exercise_library where name_en='Leg Press') = 'چهارسر ران', 'exercise edit persisted; others changed nothing');
+
 reset role;
 select 'PASS: student app RLS/RPC suite' as result;

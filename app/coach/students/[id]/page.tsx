@@ -23,8 +23,6 @@ export default async function CoachStudentDetail({params}:{params:Promise<{id:st
   supabase.from('programs').select('id,title,status,copied_from,created_at,published_at,source_document_date').eq('student_id',id).eq('coach_id',profile.id).order('created_at',{ascending:false}),
   supabase.from('workout_logs').select('completed,performed_on').eq('student_id',id).order('performed_on',{ascending:false}).limit(100)
  ]);
- const {data:pending}=programs?.length?await supabase.from('meal_options').select('program_id').in('program_id',programs.map(p=>p.id)).eq('review_status','needs_review'):{data:[]};
- const pendingBy=new Map<string,number>();for(const m of pending??[])pendingBy.set(m.program_id,(pendingBy.get(m.program_id)??0)+1);
  const current=checks?.[0],previous=checks?.[1];
  // Profiles are updated by each check-in, so the prior weight comes from the recorded change summary.
  const priorWeight=current?.changes?.weight_kg?.from??previous?.weight_kg??(current?null:base?.weight_kg);
@@ -47,7 +45,7 @@ export default async function CoachStudentDetail({params}:{params:Promise<{id:st
    {programs?.length?<ul className="cp-program-list">{programs.map(p=><li key={p.id}><Link href={`/coach/students/${id}/programs/${p.id}`}>
     <span className={`cp-program-dot ${p.status}`} aria-hidden="true"/>
     <span className="cp-program-copy"><b>{p.title}</b><small>{p.published_at?`منتشرشده ${persianDate(p.published_at)}`:`ساخته‌شده ${persianDate(p.created_at)}`}{p.copied_from?' · کپی از نسخه قبل':''}{p.source_document_date?` · سند ${p.source_document_date}`:''}</small></span>
-    <span className="cp-program-tags">{pendingBy.get(p.id)?<span className="pill orange">{faNumber(pendingBy.get(p.id)!)} مورد نیازمند بازبینی</span>:null}<span className={`pill ${p.status==='published'?'green':'orange'}`}>{p.status==='published'?'منتشرشده':'پیش‌نویس'}</span></span>
+    <span className="cp-program-tags"><span className={`pill ${p.status==='published'?'green':'orange'}`}>{p.status==='published'?'منتشرشده':'پیش‌نویس'}</span></span>
     <span className="cp-program-open">{p.status==='draft'?'ادامه ویرایش':'مشاهده'} <FitIcon name="arrow-left" size={14}/></span>
    </Link></li>)}</ul>:<p className="sa-muted-small">هنوز برنامه‌ای ساخته نشده. اولین برنامه رو از فرم زیر بساز.</p>}
    <ProgramCreator studentId={id} programs={programs??[]}/>
