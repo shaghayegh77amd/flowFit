@@ -6,15 +6,17 @@ import {BarChart,Sparkline,WeightChart} from '@/components/student/Charts';
 import {requireStudent,getProgramHistory} from '@/lib/student/server';
 import {workoutDayTitle,type WorkoutDay} from '@/lib/catalog';
 import {addDays,faNumber,isoDate,longDate,shiftWeek,shortDate,timestampDate,weekStart} from '@/lib/student/dates';
-import {exerciseHistory,sessionHistory,weightSeries,type LogRow} from '@/lib/student/progress';
+import {baselineWeight,exerciseHistory,sessionHistory,weightSeries,type LogRow} from '@/lib/student/progress';
 
 export default async function ProgressPage(){
  const {supabase,profile,studentProfile}=await requireStudent();
  const today=isoDate(new Date());
- const [{data:logRows},{data:checks},programs]=await Promise.all([
+ const [{data:logRows},{data:checks},programs,{data:weekly}]=await Promise.all([
   supabase.from('workout_logs').select('exercise_id,program_id,performed_on,completed,weight_kg,actual_reps,set_logs').eq('student_id',profile.id).order('performed_on',{ascending:false}).limit(1000),
   supabase.from('check_ins').select('id,created_at,weight_kg,changes').eq('student_id',profile.id).order('created_at',{ascending:true}).limit(60),
   getProgramHistory(supabase,profile.id),
+  // Weekly weigh-ins (migration 0012); empty until it is applied.
+  supabase.from('weight_entries').select('measured_on,weight_kg').eq('student_id',profile.id).order('measured_on',{ascending:true}).limit(400),
  ]);
  const logs=(logRows??[]) as (LogRow&{program_id:string})[];
  const exerciseIds=[...new Set(logs.map(l=>l.exercise_id))];
@@ -24,11 +26,7 @@ export default async function ProgressPage(){
  ]);
  const exerciseInfo=new Map((exerciseRows??[]).map(e=>[e.id,e]));
 
- // The profile weight is overwritten by each check-in, so the onboarding baseline is the
- // `from` value recorded in the first check-in's change summary (when it differed).
- const firstCheck=checks?.[0] as {changes?:{weight_kg?:{from?:number|null}}}|undefined;
- const baselineWeight=checks?.length?firstCheck?.changes?.weight_kg?.from??null:studentProfile?.weight_kg??null;
- const weights=weightSeries({weight:baselineWeight===null?null:Number(baselineWeight),date:studentProfile?.onboarding_completed_at??null},checks??[]);
+ const weights=weightSeries({weight:baselineWeight(checks??[],studentProfile?.weight_kg),date:studentProfile?.onboarding_completed_at??null},checks??[],weekly??[]);
  const current=weights.at(-1),first=weights[0];
  const sessions=sessionHistory(logs).filter(s=>s.completed>0);
  const thisWeek=weekStart();
@@ -47,8 +45,8 @@ export default async function ProgressPage(){
   </section>
 
   <div className="sa-two-col">
-   <section className="sa-card"><SectionTitle title="روند وزن"/>{weights.length>=2?<WeightChart points={weights}/>:<EmptyState icon="scale" title={weights.length?'برای نمودار، یک ثبت دیگه لازمه':'هنوز وزنی ثبت نشده'} action={<Link className="button secondary small" href="/student/check-in">ثبت چک‌این</Link>}>وزن پرسشنامه اولیه و وزن هر چک‌این ماهانه اینجا کنار هم نمایش داده می‌شن.</EmptyState>}
-    {weights.length>0&&<ul className="sa-history-list">{[...weights].reverse().slice(0,6).map((w,i)=><li key={`${w.date}-${i}`}><span>{longDate(w.date)}</span><small>{w.source==='profile'?'پرسشنامه اولیه':'چک‌این'}</small><b>{faNumber(w.weight)} kg</b></li>)}</ul>}</section>
+   <section className="sa-card"><SectionTitle title="روند وزن"/>{weights.length>=2?<WeightChart points={weights}/>:<EmptyState icon="scale" title={weights.length?'برای نمودار، یک ثبت دیگه لازمه':'هنوز وزنی ثبت نشده'} action={<Link className="button secondary small" href="/student/check-in">ثبت چک‌این</Link>}>وزن پرسشنامه اولیه، چک‌این‌های ماهانه و ثبت‌های هفتگی خانه اینجا کنار هم نمایش داده می‌شن.</EmptyState>}
+    {weights.length>0&&<ul className="sa-history-list">{[...weights].reverse().slice(0,6).map((w,i)=><li key={`${w.date}-${i}`}><span>{longDate(w.date)}</span><small>{w.source==='profile'?'پرسشنامه اولیه':w.source==='weekly'?'ثبت هفتگی':'چک‌این'}</small><b>{faNumber(w.weight)} kg</b></li>)}</ul>}</section>
    <section className="sa-card"><SectionTitle title="روزهای تمرین در ۸ هفته اخیر"/>{sessions.length?<BarChart bars={bars} unit="روز تمرین"/>:<EmptyState icon="dumbbell" title="هنوز تمرینی ثبت نکردی" action={<Link className="button secondary small" href="/student/workouts">رفتن به تمرین‌ها</Link>}>بعد از ثبت ست‌ها و علامت «انجام دادم» در هر حرکت، سابقه‌ات اینجا ساخته می‌شه.</EmptyState>}
     {sessions.length>0&&<ul className="sa-history-list">{sessions.slice(0,6).map(s=><li key={s.date}><span>{longDate(s.date)}{s.date===today&&' · امروز'}</span><b>{faNumber(s.completed)} حرکت انجام‌شده</b></li>)}</ul>}</section>
   </div>

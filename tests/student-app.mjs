@@ -9,7 +9,7 @@ const studentFiles=[...walk('app/student'),...walk('components/student'),...walk
 const all=Object.fromEntries(studentFiles.map(f=>[f,read(f)]));
 
 const routes=['app/student/page.tsx','app/student/onboarding/page.tsx','app/student/meals/page.tsx','app/student/meals/food/[id]/page.tsx','app/student/meals/week/page.tsx',
- 'app/student/workouts/page.tsx','app/student/workouts/day/[day]/page.tsx','app/student/workouts/week/page.tsx','app/student/progress/page.tsx',
+ 'app/student/workouts/page.tsx','app/student/workouts/day/[day]/page.tsx','app/student/workouts/week/page.tsx','app/student/workouts/schedule/page.tsx','app/student/progress/page.tsx',
  'app/student/check-in/page.tsx','app/student/profile/page.tsx','app/student/profile/edit/page.tsx','app/student/form-check/page.tsx','app/student/loading.tsx','app/student/error.tsx'];
 for(const r of routes)assert.ok(fs.existsSync(path.join(root,r)),`Missing student route ${r}`);
 
@@ -63,4 +63,21 @@ assert.ok(!/service_role|SERVICE_ROLE/i.test(relay),'relay must forward the user
 const sql=read('supabase/migrations/20261203090006_student_app.sql');
 for(const t of ['create table public.workout_days','enable row level security','public.submit_monthly_check_in','public.save_exercise_log','public.complete_student_onboarding','public.get_invite_summary','revoke insert on public.check_ins'])assert.ok(sql.includes(t),`Student migration missing ${t}`);
 assert.ok(!/drop table|drop column|truncate|delete from/i.test(sql),'Student migration must be additive');
+
+// Time-aware Home: student zone, one scheduling model, RPC-only writes, no invented data.
+const home=read('app/student/page.tsx'),hero=read('components/student/home/WorkoutHero.tsx'),clockSrc=read('components/student/home/LiveClock.tsx');
+assert.match(home,/getStudentClock\(/,'Home computes today in the student zone');
+assert.ok(!/isoDate\(new Date\(\)\)|weekStart\(\)/.test(home),'Home must not use the server clock for today/week');
+assert.match(home,/resolveWeek\(/);assert.match(read('components/student/WorkoutScheduleEditor.tsx'),/resolveWeek\(/,'editor preview uses the same resolver');
+assert.match(read('components/student/WorkoutWeekPlanner.tsx'),/resolveWeek\(/,'weekly planner shares the scheduling model');
+assert.ok(hero.includes('شروع تمرین'),'hero offers شروع تمرین');
+for(const t of ['visibilitychange','pageshow','router.refresh'])assert.ok(clockSrc.includes(t),`LiveClock must refresh stale state: ${t}`);
+for(const [f,rpc] of [['components/student/WorkoutScheduleEditor.tsx','set_workout_schedule'],['components/student/MealTimesEditor.tsx','set_meal_times'],['components/student/home/WeightEntry.tsx','record_weight'],['components/student/home/WeightEntry.tsx','snooze_weight_reminder'],['components/student/home/NextMealCard.tsx','set_weekly_meal_choice']])assert.ok(read(f).includes(`rpc('${rpc}'`),`${f} must write through ${rpc}`);
+for(const [f,src] of Object.entries(all))assert.ok(!/from\('(student_workout_schedule|student_preferences|weight_entries)'\)\.(insert|update|upsert|delete)/.test(src),`${f} writes Home settings only via RPC`);
+const reminder=read('components/student/home/WeightEntry.tsx');
+for(const t of ['وقت ثبت وزن این هفته‌ست','ثبت وزن','بعداً','این هفته یادآوری نکن'])assert.ok(reminder.includes(t),`weight reminder missing: ${t}`);
+const homeSql=read('supabase/migrations/20261206090012_student_home_schedule.sql');
+for(const t of ['create table public.student_workout_schedule','create table public.weight_entries','create table public.student_preferences','enable row level security','public.set_workout_schedule','public.record_weight','public.snooze_weight_reminder','public.set_meal_times'])assert.ok(homeSql.includes(t),`Home migration missing ${t}`);
+assert.ok(!/drop table|drop column|truncate/i.test(homeSql),'Home migration must be additive');
+assert.ok(!/(insert into|update|delete from) public\.(programs|workout_exercises|meal_options|workout_days)\b/i.test(homeSql),'Home migration never writes coach-owned tables');
 console.log(`PASS: ${routes.length} student routes, persistence/privacy rules, planner states, coach-owned data protection`);

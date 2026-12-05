@@ -26,6 +26,7 @@ export default async function ProfilePage({searchParams}:{searchParams:Promise<{
   <nav className="sa-quick-grid" aria-label="بخش‌های حساب">
    <Link className="sa-quick" href="/student/check-in"><FitIcon name="calendar" size={20}/><span><b>چک‌این ماهانه</b><small>ثبت وزن و تغییرات</small></span></Link>
    <Link className="sa-quick" href="/student/form-check"><FitIcon name="video" size={20}/><span><b>ویدیوهای من</b><small>{faNumber(videos??0)} ویدیو · بازخورد مربی</small></span></Link>
+   <Link className="sa-quick" href="/student/workouts/schedule"><FitIcon name="clock" size={20}/><span><b>تنظیمات زمان تمرین</b><small>روزها، ساعت‌ها و زمان وعده‌ها</small></span></Link>
    <Link className="sa-quick" href="/student/progress#programs"><FitIcon name="layers" size={20}/><span><b>سابقه برنامه‌ها</b><small>نسخه‌های منتشرشده</small></span></Link>
   </nav>
   <div className="sa-profile-sections">{ONBOARDING_STEPS.map(step=><section key={step.key} className="sa-card"><div className="sa-row-between"><h2>{step.title}</h2><Link className="sa-text-link" href={`/student/profile/edit?section=${step.key}`}><FitIcon name="edit" size={14}/> ویرایش</Link></div>

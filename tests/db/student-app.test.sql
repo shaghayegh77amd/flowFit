@@ -131,7 +131,7 @@ select tests.ok((select weight_kg = 65 and actual_reps = '10، 8' and jsonb_arra
 select public.save_exercise_log((select v::uuid from tests.ctx where k='squat'), current_date, false, '[{"reps":"5","weight_kg":70,"done":true}]', '');
 select tests.ok((select count(*) = 1 and bool_and(not completed) and max(weight_kg) = 70 from public.workout_logs), 'same-day log is replaced, not duplicated');
 select tests.expect_error($$select public.save_exercise_log((select v::uuid from tests.ctx where k='squat'), current_date, true, '[{"weight_kg":5000}]')$$, 'Invalid weight');
-select tests.expect_error($$select public.save_exercise_log((select v::uuid from tests.ctx where k='squat'), current_date + 1, true)$$, 'Invalid session date');
+select tests.expect_error($$select public.save_exercise_log((select v::uuid from tests.ctx where k='squat'), current_date + 2, true)$$, 'Invalid session date');
 select tests.expect_error($$select public.save_exercise_log((select v::uuid from tests.ctx where k='squat'), current_date, true, '{"reps":1}')$$, 'Invalid sets');
 select tests.login('00000000-0000-0000-0000-00000000000b');
 select tests.expect_error($$select public.save_exercise_log((select v::uuid from tests.ctx where k='squat'), current_date, true)$$, 'not in your published program');
@@ -288,6 +288,60 @@ select tests.ok((select exercise_mascot from public.coach_students where student
 select tests.ok((select status from public.programs where id=(select v::uuid from tests.ctx where k='p1')) = 'published', 'published program stays published after a mascot change');
 select tests.ok((select string_agg(id::text||name_fa||sets||reps||coalesce(animation_key,''), ',' order by id) from public.workout_exercises where program_id=(select v::uuid from tests.ctx where k='p1'))
   = (select v from tests.ctx where k='p1_exercises'), 'published exercises are untouched by a mascot change');
+
+-- 10. Student Home: recurring workout times, weekly weigh-ins, preferences (migration 0012) ---
+select tests.login('00000000-0000-0000-0000-00000000000a');
+select public.set_workout_schedule('[{"day_of_week":0,"start_time":"09:00","workout_day_index":0},{"day_of_week":2,"start_time":"09:00","workout_day_index":null}]', 'Asia/Tehran');
+select tests.ok((select count(*) from public.student_workout_schedule where student_id='00000000-0000-0000-0000-00000000000a') = 2, 'schedule saved');
+select tests.ok((select start_time = '09:00' and workout_day_index = 0 from public.student_workout_schedule where day_of_week=0), 'time and preferred session stored');
+select tests.ok((select timezone from public.student_preferences) = 'Asia/Tehran', 'timezone saved with the schedule');
+select public.set_workout_schedule('[{"day_of_week":4,"start_time":"18:30"}]');
+select tests.ok((select count(*) from public.student_workout_schedule) = 1 and (select day_of_week from public.student_workout_schedule) = 4, 'saving replaces the whole schedule');
+select tests.expect_error($$select public.set_workout_schedule('[{"day_of_week":0,"start_time":"09:00","workout_day_index":0},{"day_of_week":1,"start_time":"10:00","workout_day_index":0}]')$$, 'Duplicate workout day');
+select tests.expect_error($$select public.set_workout_schedule('[{"day_of_week":0,"start_time":"09:00"},{"day_of_week":0,"start_time":"10:00"}]')$$, 'Duplicate schedule day');
+select tests.expect_error($$select public.set_workout_schedule('[{"day_of_week":0,"start_time":"9am"}]')$$, 'Invalid workout time');
+-- Session 1 exists only in an older program version, not in the active one.
+select tests.expect_error($$select public.set_workout_schedule('[{"day_of_week":0,"start_time":"09:00","workout_day_index":1}]')$$, 'not approved by coach');
+select tests.expect_error($$select public.set_workout_schedule('[]', 'Mars/Base')$$, 'Invalid timezone');
+select tests.ok((select count(*) from public.student_workout_schedule) = 1, 'failed saves leave the schedule unchanged');
+select tests.expect_error($$insert into public.student_workout_schedule(student_id, day_of_week, start_time) values ('00000000-0000-0000-0000-00000000000a', 1, '08:00')$$, 'permission denied');
+
+select public.record_weight(77.94, current_date);
+select tests.ok((select weight_kg from public.weight_entries where measured_on=current_date) = 77.9, 'weight recorded, rounded to 0.1');
+select public.record_weight(77.6, current_date);
+select tests.ok((select count(*) from public.weight_entries) = 1 and (select weight_kg from public.weight_entries) = 77.6, 'same day corrects instead of duplicating');
+select public.record_weight(78.1, current_date + 1);
+select tests.expect_error($$select public.record_weight(10, current_date)$$, 'Invalid body weight');
+select tests.expect_error($$select public.record_weight(70, current_date + 3)$$, 'Invalid measurement date');
+select tests.ok((select count(*) from public.check_ins) = 2, 'weekly weigh-ins do not create monthly check-ins');
+select tests.expect_error($$insert into public.weight_entries(student_id, measured_on, weight_kg) values ('00000000-0000-0000-0000-00000000000a', current_date - 2, 70)$$, 'permission denied');
+
+select public.snooze_weight_reminder(current_date + 2);
+select tests.ok((select weight_reminder_snoozed_until from public.student_preferences) = current_date + 2, 'reminder postponed');
+select tests.expect_error($$select public.snooze_weight_reminder(current_date + 40)$$, 'Invalid reminder date');
+select public.record_weight(77.5, current_date);
+select tests.ok((select weight_reminder_snoozed_until from public.student_preferences) is null, 'recording a weight clears the snooze');
+
+select public.set_meal_times('{"breakfast":"07:30","dinner":"21:00"}');
+select tests.ok((select meal_times->>'breakfast' from public.student_preferences) = '07:30', 'meal times saved');
+select tests.expect_error($$select public.set_meal_times('{"brunch":"10:00"}')$$, 'Invalid meal times');
+select tests.expect_error($$select public.set_meal_times('{"lunch":"25:00"}')$$, 'Invalid meal times');
+-- Logging "today" works for a zone one day ahead of the database clock.
+select public.save_exercise_log((select v::uuid from tests.ctx where k='squat'), current_date + 1, true, '[]', '');
+select tests.expect_error(format($$select public.save_exercise_log(%L, current_date + 2, true, '[]', '')$$, (select v from tests.ctx where k='squat')), 'Invalid session date');
+
+-- Coach reads; others cannot read or write.
+select tests.login('00000000-0000-0000-0000-00000000000c');
+select tests.ok((select count(*) from public.weight_entries) = 2 and (select count(*) from public.student_workout_schedule) = 1, 'linked coach reads weigh-ins and schedule');
+select tests.expect_error($$select public.record_weight(70, current_date)$$, 'Only students');
+select tests.login('00000000-0000-0000-0000-00000000000d');
+select tests.ok(not exists(select 1 from public.weight_entries) and not exists(select 1 from public.student_workout_schedule) and not exists(select 1 from public.student_preferences), 'unrelated coach sees nothing');
+select tests.login('00000000-0000-0000-0000-00000000000b');
+select tests.ok(not exists(select 1 from public.weight_entries), 'other student sees nothing');
+select tests.login(null);
+select tests.expect_error($$select public.record_weight(70, current_date)$$, 'permission denied');
+reset role;
+select tests.ok((select status from public.programs where id=(select v::uuid from tests.ctx where k='p1')) = 'published', 'coach program untouched by student scheduling');
 
 reset role;
 select 'PASS: student app RLS/RPC suite' as result;

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const sheets=['app/globals.css','app/visual-system.css','app/student-app.css','app/app-system.css'];
+const sheets=['app/globals.css','app/visual-system.css','app/student-app.css','app/app-system.css','app/student-home.css'];
 
 /** Top-level rules of a stylesheet with the media query (if any) that wraps them. */
 function rules(css){

@@ -1,0 +1,188 @@
+/* FitFlow student Home (time-aware dashboard) and the workout-schedule editor.
+   Loaded after app-system.css; only references the v2 semantic tokens. */
+
+/* Page + layout. Mobile order: workout (when relevant) → meal → progress → reminders. */
+.hm-page{gap:16px}
+.hm-head{display:flex;flex-direction:column;gap:2px}
+.hm-head h1{margin:0;font-size:25px;line-height:1.45;color:var(--c-text)}
+.hm-head p{margin:0;color:var(--c-text-muted);font-size:13px}
+.hm-head p .fit-icon{color:var(--c-brand);vertical-align:-2px;margin-inline-end:4px}
+.hm-layout{display:grid;gap:22px;grid-template-areas:"primary" "progress" "reminders";min-width:0}
+.hm-layout>*{min-width:0;display:flex;flex-direction:column;gap:10px}
+.hm-area-primary{grid-area:primary;gap:12px}.hm-area-progress{grid-area:progress}.hm-area-reminders{grid-area:reminders}
+.hm-layout .sa-section-title{margin-top:0}
+@media(min-width:960px){
+ .hm-layout{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"primary progress" "reminders progress";align-items:start}
+ .hm-area-progress{grid-row:1 / span 2}
+}
+.hm-label{font-size:11px;font-weight:800;color:#5c43b5;letter-spacing:.2px}
+
+/* Workout hero: one card, its weight grows with urgency. No decorative gradients. */
+.hm-hero{position:relative;display:flex;align-items:flex-start;gap:12px;padding:22px 20px;border-radius:var(--r-hero);border:1px solid var(--c-line);background:var(--c-surface);box-shadow:var(--shadow-card);overflow:hidden;transition:background .3s,border-color .3s}
+.hm-hero-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.hm-hero-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#5c43b5}
+.hm-hero h2{margin:0;font-size:22px;line-height:1.5;color:var(--c-text);overflow-wrap:anywhere}
+.hm-hero-meta{margin:0;font-size:13px;color:var(--c-text-muted)}
+.hm-hero-note{margin:2px 0 0;font-size:13px;color:var(--c-text-muted)}
+.hm-hero-next{margin:4px 0 0;font-size:12.5px;color:var(--c-text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hm-hero-next b{color:var(--c-text)}
+.hm-countdown{margin:4px 0 0;font-size:13px;color:var(--c-text-muted)}
+.hm-countdown span{font-size:19px;font-weight:900;color:var(--c-brand-strong)}
+.hm-countdown.strong span{font-size:24px}
+.hm-hero-actions{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:10px}
+.hm-hero-cta{min-height:46px}
+.hm-hero-link{display:inline-flex;align-items:center;gap:5px;min-height:36px;font-size:13px;color:var(--c-brand)}
+.hm-hero-mascot{position:relative;z-index:1;flex:0 0 auto;width:84px;height:84px;border-radius:50%;background:#ffffff1a;margin-top:2px}
+.hm-hero--soon{background:var(--c-brand-soft);border-color:var(--c-line-strong)}
+.hm-hero--soon .hm-hero-cta:not(.secondary){background:var(--c-brand-strong)}
+.hm-hero--due{background:var(--c-brand-strong);border-color:var(--c-brand-strong);color:#fff;box-shadow:0 14px 36px #39266c38}
+.hm-hero--due:after{content:"";position:absolute;inset:auto -40px -70px auto;width:170px;height:170px;border-radius:50%;background:#FFC6A826}
+.hm-hero--due .hm-hero-kicker{color:var(--c-accent)}
+.hm-hero--due h2{color:#fff;font-size:24px}
+.hm-hero--due .hm-hero-meta,.hm-hero--due .hm-hero-note,.hm-hero--due .hm-hero-progress{color:#E3D8FF}
+.hm-hero--due .hm-hero-link{color:#fff}
+.hm-hero-start{min-height:52px;padding:12px 26px;font-size:16px;font-weight:800;background:var(--c-accent);color:var(--c-brand-strong);border-radius:16px;gap:8px}
+.hm-hero-start:hover{background:#ffb892;text-decoration:none}
+.hm-hero--done{background:#F4F9F5;border-color:#D3EADB}
+.hm-hero--done .hm-hero-kicker{color:var(--c-success)}
+.hm-hero-progress{display:flex;flex-direction:column;gap:6px;font-size:13px;margin-top:4px;max-width:320px}
+.hm-hero-progress b{font-size:18px;color:#fff}
+.hm-track{display:block;height:8px;border-radius:99px;background:#ffffff2e;overflow:hidden}
+.hm-track>span{display:block;height:100%;border-radius:inherit;background:var(--c-accent);transition:width .5s ease}
+.hm-track.journey{background:var(--c-surface-tint)}.hm-track.journey>span{background:var(--c-brand-strong)}
+
+/* Progress */
+.hm-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hm-progress-grid>.hm-weight{grid-column:1 / -1}
+.hm-progress-grid>.sa-card{padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.hm-ring-row{display:flex;align-items:center;gap:10px}
+.hm-ring-row p{margin:0;display:flex;flex-direction:column;font-size:13px;line-height:1.55;min-width:0}
+.hm-ring-row small{color:var(--c-text-subtle);font-size:11px}
+.hm-ring{flex:0 0 auto}
+.hm-ring-track{fill:none;stroke:var(--c-surface-tint);stroke-width:7}
+.hm-ring-value{fill:none;stroke:var(--c-brand);stroke-width:7;stroke-linecap:round;animation:hm-ring 1s ease-out both}
+@keyframes hm-ring{from{stroke-dashoffset:var(--hm-ring-c)}}
+.hm-ring-text{font-size:19px;font-weight:900;fill:var(--c-brand-strong);font-family:inherit}
+.hm-ring-of{font-size:12px;font-weight:700;fill:var(--c-text-subtle)}
+.hm-journey-main{margin:0;font-size:14px;color:var(--c-text)}
+.hm-journey-main b{font-size:22px;color:var(--c-brand-strong)}
+.hm-weeks{list-style:none;margin:2px 0;padding:0;display:flex;gap:4px}
+.hm-weeks li{flex:1;height:10px;border-radius:4px;background:var(--c-surface-tint)}
+.hm-weeks li.past{background:var(--c-line-strong)}
+.hm-weeks li.now{background:var(--c-accent);box-shadow:inset 0 0 0 1.5px #e9a27c}
+@media(max-width:359px){.hm-progress-grid{grid-template-columns:1fr}.hm-ring-row{gap:10px}}
+
+.hm-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hm-weight-now{margin:0;line-height:1.3}.hm-weight-now b{font-size:26px;color:var(--c-text)}.hm-weight-now small{color:var(--c-text-muted);font-size:12px}
+.hm-weight-now.empty{font-size:24px;color:var(--c-text-subtle)}
+.hm-trend{margin:0}
+.hm-trend svg{display:block;width:100%;height:auto;direction:ltr;overflow:visible}
+.hm-trend-base{stroke:var(--c-line);stroke-width:1}
+.hm-trend-line{fill:none;stroke:var(--c-brand);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:hm-draw .9s ease-out both}
+@keyframes hm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hm-trend-dot{fill:#fff;stroke:var(--c-brand);stroke-width:1.6}
+.hm-trend-last{fill:var(--c-brand-strong);stroke:var(--c-accent);stroke-width:3}
+.hm-trend-axis{font-size:10.5px;fill:var(--c-text-subtle);font-family:inherit}
+.hm-weight-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--c-text-muted)}
+.hm-delta{font-weight:700;color:var(--c-text)}
+.hm-delta.aligned{color:var(--c-success)}
+.hm-segmented{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border-radius:12px;background:var(--c-surface-tint)}
+.hm-segmented button{min-height:32px;padding:4px 12px;font-size:12px;border-radius:9px;background:transparent;color:var(--c-text-muted)}
+.hm-segmented button[aria-pressed=true]{background:#fff;color:var(--c-brand-strong);box-shadow:0 1px 3px #32243e1f}
+.hm-weight-goal{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--c-text-muted);border-top:1px solid var(--c-line);padding-top:8px}
+.hm-weight-goal>span{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-empty-note{margin:0;padding:14px;border-radius:14px;background:var(--c-surface-muted);font-size:13px;color:var(--c-text-muted)}
+.hm-weight-form{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.hm-weight-form label{font-size:13px;font-weight:700}.hm-weight-form label small{color:var(--c-text-subtle);font-weight:500}
+.hm-weight-row{display:flex;gap:8px}
+.hm-weight-row input{flex:1;min-width:0;font-size:16px;text-align:left}
+.hm-weight-row button{flex:0 0 auto}
+.hm-weight-saved{margin:0;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--c-success)}
+
+/* Meal */
+.hm-meal{display:flex;flex-direction:column;gap:10px;padding:16px}
+.hm-meal-head{display:flex;align-items:center;gap:12px}
+.hm-meal-head h3{margin:0;font-size:17px;line-height:1.5}
+.hm-meal-emoji{width:40px;height:40px;flex:0 0 auto;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--c-accent-soft)}
+.hm-meal-chosen{display:flex;gap:14px;align-items:center}
+.hm-meal-chosen .sa-food-thumb.lg{width:76px;height:76px;border-radius:16px;font-size:32px}
+.hm-meal-food{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hm-meal-food b{font-size:16px;overflow-wrap:anywhere}
+.hm-portion{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#7d3f1f;background:var(--c-accent-soft);border-radius:10px;padding:2px 10px;align-self:flex-start}
+.hm-meal-links{display:flex;gap:4px 14px;flex-wrap:wrap}
+.hm-meal-options>p{margin:0}
+.hm-meal-options ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hm-meal-options li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;border:1px solid var(--c-line);border-radius:14px}
+.hm-option-link{flex:1;display:flex;align-items:center;gap:10px;min-width:0;color:var(--c-text)}
+.hm-option-link:hover{text-decoration:none}
+.hm-option-link .sa-food-thumb{width:44px;height:44px;border-radius:12px;font-size:19px}
+.hm-option-link>span{display:flex;flex-direction:column;min-width:0}
+.hm-option-link b{font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}.hm-option-link small{font-size:12px;color:var(--c-text-muted)}
+.hm-meal-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--c-line);padding-top:4px}
+.sa-card-link.quiet{color:var(--c-text-muted)}
+
+/* Meal leads when no workout is relevant: warm accent, no extra size. */
+.hm-meal--featured{border-color:#F6D3C0;box-shadow:0 10px 30px #8a452414;background:linear-gradient(180deg,#FFF7F2 0,#fff 120px)}
+.hm-meal--featured .hm-label{color:#8a4524}
+/* Workout card steps back to a compact strip on rest / done days. */
+.hm-hero--compact{padding:14px 16px;border-radius:var(--r-card);box-shadow:none}
+.hm-hero--compact .hm-hero-body{gap:3px}
+.hm-hero--compact h2{font-size:16px}
+.hm-hero--compact .hm-hero-meta,.hm-hero--compact .hm-hero-next{font-size:12px}
+.hm-hero--compact .hm-hero-actions{margin-top:4px}
+.hm-hero--compact .hm-hero-cta{min-height:38px;padding:6px 14px;font-size:13px}
+.hm-hero--compact.hm-hero--done .hm-hero-meta{display:none}
+@media(max-width:360px){.hm-meal-options li button{padding:6px 10px;min-height:36px}.hm-meal-options li{gap:6px}}
+
+/* Gentle reminders */
+.hm-reminders{display:flex;flex-direction:column;gap:10px}
+.hm-reminder{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:18px;background:var(--c-surface);border:1px solid var(--c-line)}
+.hm-reminder-icon{flex:0 0 auto;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--c-brand-soft);color:var(--c-brand-strong)}
+.hm-reminder-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-inline-end:28px}
+.hm-reminder-copy b{font-size:14px}.hm-reminder-copy p{margin:0;font-size:12.5px;color:var(--c-text-muted)}
+.hm-reminder-actions{display:flex;gap:6px;margin-top:4px}
+.hm-reminder-close{position:absolute;top:6px;inset-inline-end:6px;width:40px;min-height:40px;padding:0}
+
+/* Workout schedule editor */
+.ws-editor{display:flex;flex-direction:column;gap:14px}
+.ws-step h2{display:flex;align-items:center;gap:8px}
+.ws-num{width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--c-brand-soft);color:var(--c-brand-strong);font-size:13px}
+.ws-days{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ws-day{min-height:44px;padding:8px 14px;border-radius:14px;background:#fff;color:var(--c-text);border:1.5px solid var(--c-line);font-weight:700;gap:5px}
+.ws-day.on{background:var(--c-brand-strong);border-color:var(--c-brand-strong);color:#fff}
+.ws-day:not(.on):hover:not(:disabled){border-color:var(--c-line-strong);background:var(--c-surface-tint)}
+.ws-bulk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border-radius:14px;background:var(--c-surface-muted);margin-bottom:10px;font-size:13px}
+.ws-bulk input{width:auto;flex:0 1 130px}
+.ws-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ws-rows li{position:relative;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:10px 10px 10px 52px;border:1px solid var(--c-line);border-radius:16px}
+.ws-rows li.invalid{border-color:#E8B7C3;background:#FFFAFB}
+.ws-rows li>.sa-field-error{flex-basis:100%}
+.ws-row-day{flex:0 0 72px;align-self:center;font-size:14px}
+.ws-field{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--c-text-muted);flex:0 1 120px;min-width:0}
+.ws-field.grow{flex:1 1 160px}
+.ws-remove{position:absolute;top:6px;left:6px;width:40px;min-height:40px;padding:0}
+.ws-week{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ws-week li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--c-surface-muted);text-align:center;min-width:0}
+.ws-week li b{font-size:11px}.ws-week li span{font-size:13px;font-weight:800;color:var(--c-brand-strong)}
+.ws-week li small{font-size:10px;color:var(--c-text-subtle);line-height:1.4;overflow-wrap:anywhere;max-width:100%}
+.ws-week li.on{background:var(--c-brand-soft)}
+.ws-precedence{margin:12px 0 0;display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--c-text-muted)}
+.ws-precedence .fit-icon{flex:0 0 auto;margin-top:3px;color:var(--c-brand)}
+.ws-meals summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:44px}
+.ws-meals summary::-webkit-details-marker{display:none}
+.ws-meals summary>span{display:flex;flex-direction:column}.ws-meals summary small{color:var(--c-text-muted);font-size:12px}
+.ws-meal-rows{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ws-meal-rows li{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:2px 10px;align-items:center}
+.ws-meal-rows li small{grid-column:1 / -1;font-size:11px;color:var(--c-text-subtle)}
+.ws-meal-rows label{font-size:13px;font-weight:700}
+.ws-meal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:420px){
+ .ws-week{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ws-row-day{flex-basis:100%}
+ .ws-field{flex:1 1 110px}
+ .hm-hero{padding:20px 16px}
+ .hm-hero-mascot{width:64px;height:64px}
+ .hm-meal-chosen .sa-food-thumb.lg{width:80px;height:80px}
+}
+@media(prefers-reduced-motion:reduce){.hm-ring-value,.hm-trend-line{animation:none}.hm-hero,.hm-track>span{transition:none}}
+.hm-ring{direction:ltr}

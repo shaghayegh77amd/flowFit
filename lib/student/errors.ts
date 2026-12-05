@@ -9,7 +9,13 @@ const KNOWN:[RegExp,string][] = [
  [/not approved by coach|not part of your coach plan/i,'این جلسه در برنامه مربی وجود نداره.'],
  [/Published program not accessible|Program not available|not in your published program/i,'برنامه مربی تغییر کرده. صفحه رو تازه کن تا نسخه جدید رو ببینی.'],
  [/Invalid session date/i,'تاریخ تمرین نمی‌تونه در آینده یا بیشتر از یک سال قبل باشه.'],
- [/Invalid weight/i,'وزنه باید بین ۰ تا ۱۰۰۰ کیلوگرم باشه.'],
+ [/Invalid weight\b/i,'وزنه باید بین ۰ تا ۱۰۰۰ کیلوگرم باشه.'],
+ [/Invalid body weight/i,'وزن باید بین ۲۰ تا ۴۰۰ کیلوگرم باشه.'],
+ [/Invalid measurement date/i,'تاریخ ثبت وزن معتبر نیست.'],
+ [/Invalid workout time/i,'ساعت شروع تمرین رو درست وارد کن.'],
+ [/Duplicate schedule day/i,'هر روز هفته فقط یک بار قابل انتخابه.'],
+ [/Invalid timezone/i,'منطقه زمانی دستگاه شناخته نشد.'],
+ [/Could not find the function|schema cache|PGRST202/i,'این قابلیت هنوز روی سرور فعال نشده. بعداً دوباره امتحان کن.'],
  [/Current weight is required/i,'وزن فعلی رو وارد کن.'],
  [/Complete onboarding first/i,'اول پرسشنامه اولیه رو کامل کن.'],
  [/Onboarding is incomplete/i,'چند پاسخ ضروری هنوز خالیه. مراحل قبل رو بررسی کن.'],
@@ -23,6 +29,11 @@ const KNOWN:[RegExp,string][] = [
 export function isSessionError(error:ErrorLike){
  const m=error?.message??'';
  return error?.status===401||error?.code==='PGRST301'||/JWT|jwt expired|not authenticated|Auth session missing|refresh token/i.test(m);
+}
+/** The table or RPC is not deployed yet (migration not applied). */
+export function isMissingRelation(error:ErrorLike){
+ const m=error?.message??'';
+ return error?.code==='PGRST205'||error?.code==='PGRST202'||error?.code==='42P01'||error?.code==='42883'||/does not exist|schema cache|Could not find the (table|function)/i.test(m);
 }
 export function isNetworkError(error:ErrorLike){return /Failed to fetch|NetworkError|Load failed|network/i.test(error?.message??'');}
 

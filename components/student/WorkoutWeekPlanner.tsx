@@ -8,9 +8,15 @@ import {FitIcon} from '@/components/ui/FitIcon';
 import {EmptyState,Skeleton} from '@/components/student/ui';
 import {WeekSwitcher} from '@/components/student/WeekSwitcher';
 import {useWeeklyPlan} from '@/components/student/useWeeklyPlan';
+import {resolveWeek,type ScheduleSlot} from '@/lib/student/schedule';
+import {clockLabel} from '@/lib/student/time';
 
-/** Choices map a calendar day ("0".."6", Saturday first) to a coach session index. */
-export function WorkoutWeekPlanner({programId,studentId,exercises,days}:{programId:string;studentId:string;exercises:WorkoutExercise[];days:WorkoutDay[]}){
+/**
+ * Choices map a calendar day ("0".."6", Saturday first) to a coach session index.
+ * `template` is the recurring schedule (/student/workouts/schedule): it supplies each day's
+ * start time and prefills an empty week. A saved week here takes precedence over it.
+ */
+export function WorkoutWeekPlanner({programId,studentId,exercises,days,template=[]}:{programId:string;studentId:string;exercises:WorkoutExercise[];days:WorkoutDay[];template?:ScheduleSlot[]}){
  const sessions=useMemo(()=>[...new Set(exercises.map(w=>w.day_index))].sort((a,b)=>a-b),[exercises]);
  const load=useCallback(async(week:string)=>{
   const {data,error}=await createClient().from('weekly_workout_selections').select('day_of_week,workout_day_index')
@@ -28,6 +34,9 @@ export function WorkoutWeekPlanner({programId,studentId,exercises,days}:{program
  const title=(s:number)=>workoutDayTitle(days,s);
  const summary=(s:number)=>{const list=exercises.filter(e=>e.day_index===s);return `${faNumber(list.length)} حرکت · ${faNumber(list.reduce((n,e)=>n+(e.sets??0),0))} ست`;};
  const unassigned=(choices:Record<string,string>)=>sessions.filter(s=>!Object.values(choices).includes(String(s)));
+ const recurring=useMemo(()=>resolveWeek({weekStart:week,sessions,template,weekPlan:[]}),[week,sessions,template]);
+ const timeFor=(day:number)=>template.find(t=>t.day_of_week===day)?.start_time??null;
+ const startEdit=()=>{beginEdit();if(!Object.keys(saved).length&&recurring.length)setDraft(Object.fromEntries(recurring.map(o=>[String(o.dayOfWeek),String(o.session)])));};
 
  function choose(day:number,value:string){
   if(value&&!sessions.includes(Number(value))){setError('فقط جلسه‌های برنامه مربی قابل انتخاب‌اند.');return;}
@@ -46,7 +55,7 @@ export function WorkoutWeekPlanner({programId,studentId,exercises,days}:{program
    <p className="sa-muted-small">برای هر روز یکی از جلسه‌های مربی رو انتخاب کن. هر جلسه فقط یک بار در هفته قابل انتخابه و روزهای بدون جلسه، روز استراحت حساب می‌شن.</p>
    <div className="sa-calendar-edit">{WEEK_DAYS.map((day,i)=>{const date=dateOfWeekDay(week,i),value=draft[String(i)]??'';
     return <div key={day} className={`sa-calendar-row ${date===today?'today':''} ${value?'filled':''}`}>
-     <div className="sa-calendar-date"><b>{day}</b><small>{shortDate(date)}</small></div>
+     <div className="sa-calendar-date"><b>{day}</b><small>{shortDate(date)}{value&&timeFor(i)?` · ساعت ${clockLabel(timeFor(i)!)}`:''}</small></div>
      <select aria-label={`جلسه تمرینی ${day}`} value={value} disabled={saving} onChange={e=>choose(i,e.target.value)}>
       <option value="">استراحت / بدون جلسه</option>
       {sessions.map(s=>{const taken=Object.entries(draft).some(([k,v])=>k!==String(i)&&v===String(s));return <option key={s} value={s} disabled={taken}>{title(s)}{taken?' (انتخاب‌شده)':''}</option>;})}
@@ -54,12 +63,13 @@ export function WorkoutWeekPlanner({programId,studentId,exercises,days}:{program
    {unassigned(draft).length>0&&<p className="sa-unassigned"><FitIcon name="list" size={15}/> بدون روز: {unassigned(draft).map(title).join('، ')}</p>}
    <div className="sa-sticky-actions"><span>{faNumber(Object.keys(draft).length)} از {faNumber(sessions.length)} جلسه زمان‌بندی شده{dirty?' · ذخیره نشده':''}</span><div><button type="button" className="secondary" disabled={saving} onClick={cancelEdit}>انصراف</button><button type="button" disabled={saving} onClick={saveWeek}>{saving?'در حال ذخیره...':'ذخیره برنامه هفته'}</button></div></div>
   </section>
-  :Object.keys(saved).length===0?<EmptyState icon="dumbbell" title="هنوز برنامه تمرینی این هفته رو نچیدی" action={<button onClick={beginEdit}>چیدن برنامه تمرینی هفته</button>}>
-   اگه دوست داری، مشخص کن هر جلسه مربی رو کدوم روز انجام می‌دی. بدون این کار هم همه جلسه‌ها از <Link href="/student/workouts">برنامه تمرینی اصلی</Link> در دسترس‌اند.</EmptyState>
+  :Object.keys(saved).length===0?<EmptyState icon="dumbbell" title="هنوز برنامه تمرینی این هفته رو نچیدی" action={<button onClick={startEdit}>چیدن برنامه تمرینی هفته</button>}>
+   اگه دوست داری، مشخص کن هر جلسه مربی رو کدوم روز انجام می‌دی. بدون این کار هم همه جلسه‌ها از <Link href="/student/workouts">برنامه تمرینی اصلی</Link> در دسترس‌اند.
+   {recurring.length>0&&<p className="sa-muted-small">فعلاً این هفته طبق <Link href="/student/workouts/schedule">زمان‌بندی ثابتت</Link> پیش می‌ره: {recurring.map(o=>`${WEEK_DAYS[o.dayOfWeek]}${o.time?` ${clockLabel(o.time)}`:''} (${title(o.session)})`).join('، ')}. با چیدن برنامه این هفته، همین پیش‌فرض‌ها پر می‌شن و قابل تغییرن.</p>}</EmptyState>
   :<section className="sa-saved-plan" aria-label="برنامه ذخیره‌شده">
    <div className="sa-row-between"><div><span className="sa-eyebrow">برنامه ذخیره‌شده</span><h2>تقویم تمرینی این هفته</h2></div><button className="secondary" onClick={beginEdit}><FitIcon name="edit" size={16}/> ویرایش برنامه</button></div>
    <div className="sa-week-calendar">{WEEK_DAYS.map((day,i)=>{const date=dateOfWeekDay(week,i),s=saved[String(i)];
-    return <article key={day} className={`sa-cal-day ${date===today?'today':''} ${s!==undefined?'has-session':'rest'}`}><header><b>{day}</b><small>{shortDate(date)}</small></header>
+    return <article key={day} className={`sa-cal-day ${date===today?'today':''} ${s!==undefined?'has-session':'rest'}`}><header><b>{day}</b><small>{shortDate(date)}{s!==undefined&&timeFor(i)?` · ${clockLabel(timeFor(i)!)}`:''}</small></header>
      {s!==undefined?<Link href={`/student/workouts/day/${s}`}><b>{title(Number(s))}</b><small>{summary(Number(s))}</small><span>جزئیات <FitIcon name="arrow-left" size={13}/></span></Link>:<p>استراحت</p>}</article>;})}</div>
    {unassigned(saved).length>0&&<p className="sa-unassigned"><FitIcon name="list" size={15}/> این جلسه‌ها روزی ندارن ولی همیشه از برنامه اصلی در دسترس‌اند: {unassigned(saved).map(s=><Link key={s} href={`/student/workouts/day/${s}`}>{title(s)}</Link>)}</p>}
   </section>}

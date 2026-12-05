@@ -21,5 +21,5 @@ for(const content of ['FITFLOW STUDIO','این دمو ورود امن واقعی
 assert.match(read('app/layout.tsx'),/visual-system\.css/);
 assert.match(read('demo/index.html'),/visual-demo\.css/);
 assert.match(read('components/NavLinks.tsx'),/FitIcon/);
-assert.match(read('app/student/page.tsx'),/StatTile/);assert.match(read('components/student/ui.tsx'),/components\/ui\/Page/);
+assert.match(read('app/student/page.tsx'),/<HomePrimary/);assert.match(read('components/student/home/HomePrimary.tsx'),/<WorkoutHero /);assert.match(read('app/student/progress/page.tsx'),/StatTile/);assert.match(read('components/student/ui.tsx'),/components\/ui\/Page/);
 console.log('PASS: v2 token implementation, shared UI primitives, student/coach layouts, preserved weekly flows and bundled demo');
